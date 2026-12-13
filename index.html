@@ -433,6 +433,213 @@
 
     .btn-fine-copy:active { background-color: #fee2e2; }
 
+    .over-limit-alert.settled {
+      background-color: var(--bg-accent-soft);
+      border-color: #a7f3d0;
+      color: var(--primary-dark);
+    }
+
+    .over-limit-alert.settled .over-limit-alert-desc {
+      color: var(--primary-dark);
+      margin-bottom: 0;
+    }
+
+    /* ================= 然总查岗确认台 & 查岗批示 ================= */
+    .boss-note-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      color: #1e3a8a;
+    }
+
+    .boss-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--supervisor);
+      margin-bottom: 4px;
+    }
+
+    .boss-note-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #111827;
+    }
+
+    .workbench-card {
+      border: 1.5px solid #bfdbfe;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+
+    .workbench-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .workbench-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .workbench-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .workbench-badge.clear {
+      background-color: var(--bg-accent-soft);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+    }
+
+    .todo-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--supervisor);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .todo-item.fine { border-left-color: var(--danger); background-color: #fffafa; }
+    .todo-item.reward { border-left-color: var(--gold); background-color: #fffdf5; }
+    .todo-item.zero { border-left-color: var(--primary); background-color: #f7fdfb; }
+
+    .todo-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .todo-type-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .todo-type-tag.fine { background-color: var(--danger-soft); color: var(--danger-dark); }
+    .todo-type-tag.reward { background-color: var(--gold-soft); color: var(--gold-dark); }
+    .todo-type-tag.zero { background-color: var(--bg-accent-soft); color: var(--primary-dark); }
+
+    .todo-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .todo-item-desc {
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .todo-empty-box {
+      background-color: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .todo-empty-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .todo-empty-list {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .boss-note-composer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .boss-note-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .boss-note-row input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .boss-note-row input:focus { border-color: var(--supervisor); }
+
+    .btn-boss-send {
+      border: none;
+      background-color: var(--supervisor);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-boss-send:active { background-color: var(--supervisor-dark); }
+
+    .quick-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quick-chip {
+      border: 1px solid #dbeafe;
+      background-color: #eff6ff;
+      color: var(--supervisor);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .quick-chip:active { background-color: #dbeafe; }
+
+    .wb-footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     /* 超标 5 秒防冲动拦截弹窗 */
     .intercept-box {
       width: 100%;
@@ -491,7 +698,7 @@
     .tag-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
@@ -499,8 +706,8 @@
       border: none;
       background-color: var(--bg-muted);
       color: var(--text-body);
-      font-size: 13px;
-      padding: 8px 13px;
+      font-size: 12.5px;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -1388,7 +1595,7 @@
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
               <circle cx="12" cy="12" r="3" />
             </svg>
-            <span>然总查岗中 · 只读监督</span>
+            <span>然总查岗中 · 审批与追责</span>
           </div>
           <div id="supervisor-sync-time" class="supervisor-meta">口令：feige2026 · 上次刷新：--:--:--</div>
         </div>
@@ -1406,6 +1613,9 @@
     <main class="main-content">
       <!-- ==================== Tab 1: 今日记录 ==================== -->
       <section id="page-index" class="page-section">
+        <!-- 然总最新查岗批示（仅飞哥视角且有批示时可见） -->
+        <div id="boss-note-player-banner" class="boss-note-banner hidden"></div>
+
         <div id="hero-count-card" class="card">
           <div class="hero-header">
             <span id="today-date" class="hero-date"></span>
@@ -1461,6 +1671,9 @@
             <span>烟瘾犯了 · 扛 3 分钟</span>
           </button>
         </div>
+
+        <!-- 然总查岗确认台（仅然总视角可见，聚合所有待确认事项） -->
+        <div id="supervisor-workbench-card" class="card workbench-card hidden"></div>
 
         <!-- 今日明细 -->
         <div class="card">
@@ -1594,7 +1807,7 @@
           <path d="M12 20h9" />
           <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
-        <span>今日挨骂</span>
+        <span id="tab-index-label">今日挨骂</span>
       </button>
       <button id="tab-stats" type="button" class="tab-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1834,11 +2047,18 @@
         '手欠嘴痒纯犯贱',
         '饭后不抽浑身刺挠',
         '拉屎没烟拉不出',
+        '洗澡前后必整一根',
+        '睡前不抽翻来覆去',
+        '刚醒脑子没开机',
         '压力大（纯找借口）',
         '闲得蛋疼硬找事',
         '哥们递烟骨头软',
-        '刚醒脑子没开机',
-        '打游戏红温破防'
+        '打游戏红温破防',
+        '喝完酒脑子直接离线',
+        '开车堵路气得冒烟',
+        '熬夜干活强行续命',
+        '干完活奖励自己一口',
+        '深夜emo装深沉'
       ];
 
       const MILESTONES = [
@@ -1847,7 +2067,7 @@
           tierLabel: '第一档 · 破冰起步',
           title: '首次单日 0 根',
           prize: '1 杯奶茶或咖啡',
-          reqText: '门槛：累计核验零烟日 >= 1 天（终身限领 1 次）',
+          reqText: '门槛：累计核验零烟日 >= 1 天',
           metric: 'totalZero',
           target: 1
         },
@@ -1856,7 +2076,7 @@
           tierLabel: '第二档 · 初步戒断',
           title: '连续 3 天 0 根',
           prize: '1 顿便饭',
-          reqText: '门槛：历史最长连续核验零烟 >= 3 天（终身限领 1 次）',
+          reqText: '门槛：历史最长连续核验零烟 >= 3 天',
           metric: 'longestStreak',
           target: 3
         },
@@ -1865,7 +2085,7 @@
           tierLabel: '第三档 · 习惯重塑',
           title: '连续 7 天 0 根',
           prize: '1 顿正餐',
-          reqText: '门槛：历史最长连续核验零烟 >= 7 天（终身限领 1 次）',
+          reqText: '门槛：历史最长连续核验零烟 >= 7 天',
           metric: 'longestStreak',
           target: 7
         },
@@ -1874,7 +2094,7 @@
           tierLabel: '第四档 · 戒烟毕业',
           title: '连续 30 天 0 根',
           prize: '1 顿大餐（终身结项）',
-          reqText: '门槛：历史最长连续核验零烟 >= 30 天（终身限领 1 次，领完毕业）',
+          reqText: '门槛：历史最长连续核验零烟 >= 30 天（领完毕业）',
           metric: 'longestStreak',
           target: 30
         }
@@ -1996,6 +2216,41 @@
             '菜就多练！抽烟既不加攻速也不加暴击，操作稀烂就算了，还反手把自己的肺给打穿了，飞哥你是对面派来的卧底吗？！',
             '对面把你按在地上摩擦，你还急着掏钱点烟帮烟草局冲业绩！游戏输了、心态崩了、肺也黑了，三输局面让你玩明白了！',
             '打游戏红温就抽烟？队友坑你最多二十分钟，你拿尼古丁坑自己一辈子，飞哥你这数学是体育老师教的吧！'
+          ],
+          '洗澡前后必整一根': [
+            '刚把自己洗得香喷喷的，转头就给自己熏成二手烟腊肉！飞哥，你这沐浴露钱花得真是冤大头，不如直接拿烟灰搓澡算了！',
+            '进浴室前抽、出浴室还抽，水蒸气混着焦油往毛孔里灌，飞哥你这是在给自己的肺做高端桑拿烟熏 SPA 呢？！',
+            '洗个澡都要拿一根烟当仪式感，飞哥，水冲干净了皮囊，焦油糊黑了内脏，你这叫金玉其外、败絮其中！'
+          ],
+          '睡前不抽翻来覆去': [
+            '睡前抽烟？尼古丁明明是提神的，你搁这骗鬼呢飞哥！睡不着不是缺烟，是缺然总把你打火机扔楼下！',
+            '临睡前非得往被窝和肺里灌一口毒气，晚上做梦都在给肺泡吸尾气，飞哥你这哪是催眠，你这是连夜给自己下毒！',
+            '刷手机熬夜不肯睡，反手甩锅说没烟睡不着！飞哥，嘴里臭哄哄的钻被窝，枕头看了都想连夜离家出走！'
+          ],
+          '喝完酒脑子直接离线': [
+            '几杯猫尿一灌，戒烟誓言直接格式化清零！飞哥你这酒量没见涨，破戒的手速倒是练得炉火纯青！',
+            '烟酒齐下双倍伤害，肝在左边求饶、肺在右边报警，飞哥你是打算组团给医院体检科冲年度业绩啊？！',
+            '一喝酒就把然总抛脑后，平时装得人模狗样，沾点酒精立刻原形毕露，飞哥你这意志力还不如一瓶啤酒值钱！'
+          ],
+          '开车堵路气得冒烟': [
+            '前面堵车你急着给车厢里制造重度雾霾，尾气在外面排、毒气在里面吸，飞哥你这是嫌空气太干净了想搞内外双循环？！',
+            '堵车抽烟就能飞过去吗飞哥？车没往前挪一米，车里熏得像十年老网吧，顺带还把副驾和自己肺一块儿霍霍了！',
+            '路怒症配老烟枪，堵十分钟抽半盒，油费没省下、烟钱花光光，飞哥你是真会给自己找气受！'
+          ],
+          '熬夜干活强行续命': [
+            '靠抽烟提神纯属饮鸩止渴！飞哥，熬夜本来就伤身，你还非得叠个焦油 Debuff，真当自己血条是无限的啊？！',
+            '活没干完多少，烟灰缸先堆成珠穆朗玛峰！飞哥，老板不给你发肺部工伤补贴，然总倒是给你记了一笔大账！',
+            '困了就去洗把冷水脸或者睡觉，拿烟硬顶纯粹是透支明天的命来干今天的活，飞哥你这买卖亏到姥姥家了！'
+          ],
+          '干完活奖励自己一口': [
+            '别人干完活奖励自己吃顿好的，飞哥干完活奖励自己吸口毒气！你这自我犒劳的方式真是清新脱俗得让人想报警！',
+            '忙完一件事就急着给自己上刑，把抽烟当奖品，飞哥你被尼古丁洗脑得连好赖都分不清了！',
+            '正经奖励在「然总赏单」那儿挂着呢，放着奶茶大餐不要，非要花钱奖励自己一口焦油，大聪明本聪就是你！'
+          ],
+          '深夜emo装深沉': [
+            '别搁这对着窗户吐烟圈演苦情剧男主了飞哥！在旁人眼里你不是忧郁王子，你是半夜在阳台制造 PM2.5 的烟熏大叔！',
+            'emo 就去听歌睡觉，抽完烟烦心事一件没少，还多了一嘴苦味和然总的一顿毒打，图啥呢飞哥？！',
+            '把矫情当深沉、把点烟当解药，飞哥你这文艺病治起来可简单了——把烟掐了多喝热水，明天照样生龙活虎！'
           ]
         }
       };
@@ -2508,14 +2763,63 @@
 
         // 核验零烟日集合：必须在 smoke_rewards 中有 valid 的 zero_day 且当日无抽烟记录
         const verifiedZeroSet = new Set();
+        let todayZeroRow = null;
         for (let i = 0; i < stateRewards.length; i++) {
           const w = stateRewards[i];
           if (w.reward_type === 'zero_day' && w.status === 'valid' && w.title) {
             if ((countByDate[w.title] || 0) === 0) {
               verifiedZeroSet.add(w.title);
+              if (w.title === todayStr && !todayZeroRow) {
+                todayZeroRow = w;
+              }
             }
           }
         }
+        const todayZeroVerifiedByBoss = !!(todayZeroRow && String(todayZeroRow.note || '').indexOf('然总已复核') !== -1);
+
+        // 超标罚单认罚结算统计（近 7 天含今日）
+        const settledFineByDate = {};
+        for (let i = 0; i < stateRewards.length; i++) {
+          const w = stateRewards[i];
+          if (w.reward_type === 'fine_settled' && w.status === 'done' && w.title) {
+            settledFineByDate[w.title] = (settledFineByDate[w.title] || 0) + Math.max(0, Number(w.points) || 0);
+          }
+        }
+
+        const pendingFines = [];
+        for (let idx = last7Days.length - 1; idx >= 0; idx--) {
+          const dItem = last7Days[idx];
+          if (dItem.count > stateSettings.daily_limit) {
+            const totalOver = dItem.count - stateSettings.daily_limit;
+            const settled = settledFineByDate[dItem.dateStr] || 0;
+            const unsettled = Math.max(0, totalOver - settled);
+            if (unsettled > 0) {
+              pendingFines.push({
+                dateStr: dItem.dateStr,
+                isToday: dItem.dateStr === todayStr,
+                totalCount: dItem.count,
+                totalOver: totalOver,
+                settled: settled,
+                unsettled: unsettled,
+                pushups: unsettled * OVER_LIMIT_PUSHUPS_PER_CIG,
+                redPacket: unsettled * OVER_LIMIT_YUAN_PER_CIG
+              });
+            }
+          }
+        }
+
+        const todayTotalOver = Math.max(0, todayCount - stateSettings.daily_limit);
+        const todaySettledOver = settledFineByDate[todayStr] || 0;
+        const todayFine = {
+          totalOver: todayTotalOver,
+          settled: todaySettledOver,
+          unsettled: Math.max(0, todayTotalOver - todaySettledOver)
+        };
+
+        // 然总最新查岗批示
+        const latestBossNote = stateRewards.find(function (w) {
+          return w.reward_type === 'boss_note' && w.status === 'valid' && w.note;
+        }) || null;
 
         const sortedZeroDates = Array.from(verifiedZeroSet).sort();
         const totalZeroDays = sortedZeroDates.length;
@@ -2562,6 +2866,8 @@
           longestStreak: longestStreak,
           longestRange: longestRange,
           todayConfirmed: verifiedZeroSet.has(todayStr),
+          todayZeroRow: todayZeroRow,
+          todayZeroVerifiedByBoss: todayZeroVerifiedByBoss,
           yesterdayCanMakeup: (countByDate[yesterdayStr] || 0) === 0 && !verifiedZeroSet.has(yesterdayStr)
         };
 
@@ -2615,7 +2921,10 @@
           triggerList: triggerList,
           zeroStats: zeroStats,
           milestoneStates: milestoneStates,
-          doneCount: doneCount
+          doneCount: doneCount,
+          pendingFines: pendingFines,
+          todayFine: todayFine,
+          latestBossNote: latestBossNote
         };
       }
 
@@ -3403,7 +3712,7 @@
         if (!st || !st.qualified || st.activeRow) return;
         pendingClaimMilestone = st.def;
         document.getElementById('claim-modal-title').textContent = '申领：' + st.def.title;
-        document.getElementById('claim-modal-prize-desc').textContent = '本档奖品：' + st.def.prize + '（终身限领 1 次）';
+        document.getElementById('claim-modal-prize-desc').textContent = '本档奖品：' + st.def.prize;
         document.getElementById('input-claim-wish').value = '';
         document.getElementById('claim-modal').classList.remove('hidden');
       }
@@ -3448,28 +3757,311 @@
         }
       }
 
-      // ================= 页面渲染 =================
-      function switchTab(tab) {
-        activeTab = tab;
-        document.getElementById('page-index').classList.toggle('hidden', tab !== 'index');
-        document.getElementById('page-stats').classList.toggle('hidden', tab !== 'stats');
-        document.getElementById('page-rewards').classList.toggle('hidden', tab !== 'rewards');
-
-        document.getElementById('tab-index').classList.toggle('active', tab === 'index');
-        document.getElementById('tab-stats').classList.toggle('active', tab === 'stats');
-        document.getElementById('tab-rewards').classList.toggle('active', tab === 'rewards');
-        renderAll();
+      // ================= 然总端专属确认操作（审批 / 认罚结清 / 零烟复核 / 下达批示） =================
+      async function handleMilestoneDecision(id, action, cmtInputId) {
+        if (userRole !== 'supervisor' || isSubmitting) return;
+        const row = stateRewards.find(function (w) { return w.id === id; });
+        if (!row) return;
+        isSubmitting = true;
+        try {
+          if (action === 'redeem') {
+            await patchRewardRow(id, { status: 'done' });
+            showToast('已确认请客核销，本档永久结项！');
+          } else {
+            const parsed = parseNoteJson(row.note);
+            const cmtEl = cmtInputId ? document.getElementById(cmtInputId) : null;
+            const cmt = cmtEl ? cmtEl.value.trim() : '';
+            const isApprove = action === 'approve';
+            const newStatus = isApprove ? 'approved' : 'rejected';
+            const defaultCmt = isApprove ? '准了，安排兑现！' : '核验存疑，驳回重来';
+            await patchRewardRow(id, {
+              status: newStatus,
+              note: encodeNoteJson(parsed.wish, cmt || defaultCmt, parsed.range)
+            });
+            showToast(isApprove ? '已确认批复发券！' : '已驳回该赏单');
+          }
+        } finally {
+          isSubmitting = false;
+        }
       }
 
-      function renderTriggerTags() {
-        const container = document.getElementById('trigger-tags');
-        container.innerHTML = TRIGGERS.map(function (t) {
-          const active = selectedTrigger === t ? ' active' : '';
-          return '<button type="button" class="tag-btn' + active + '" data-trigger="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
-        }).join('');
+      async function handleSettleFine(dateStr, unsettledCount, methodLabel) {
+        if (userRole !== 'supervisor' || isSubmitting) return;
+        const countNum = Math.max(1, Number(unsettledCount) || 1);
+        isSubmitting = true;
+        try {
+          const row = {
+            id: nextUniqueId(),
+            room_code: roomCode,
+            reward_type: 'fine_settled',
+            title: dateStr,
+            points: countNum,
+            status: 'done',
+            note: encodeNoteJson(
+              methodLabel,
+              '然总确认已认罚结清（超标 ' + countNum + ' 根：' + methodLabel + '）',
+              dateStr + ' 罚单已结清'
+            ),
+            created_at: new Date().toISOString()
+          };
+          await pushRewardRow(row);
+          showToast('已确认飞哥认罚结清（' + methodLabel + '）');
+        } finally {
+          isSubmitting = false;
+        }
+      }
+
+      async function handleBossZeroAction(action) {
+        if (userRole !== 'supervisor' || isSubmitting) return;
+        const data = computeAllData();
+        const todayStr = data.todayStr;
+        isSubmitting = true;
+        try {
+          if (action === 'verify') {
+            if (data.todayCount > 0) {
+              showToast('飞哥今日已有抽烟记录，不能确认零烟');
+              return;
+            }
+            if (data.zeroStats.todayZeroRow) {
+              const oldNote = data.zeroStats.todayZeroRow.note || '当日确认零烟';
+              const nextNote = oldNote.indexOf('然总已复核') !== -1 ? oldNote : (oldNote + '｜然总已复核');
+              await patchRewardRow(data.zeroStats.todayZeroRow.id, { note: nextNote });
+              showToast('已复核确认飞哥今日零烟！');
+            } else {
+              const row = {
+                id: nextUniqueId(),
+                room_code: roomCode,
+                reward_type: 'zero_day',
+                title: todayStr,
+                points: 0,
+                status: 'valid',
+                note: '然总直接确认零烟｜然总已复核',
+                created_at: new Date().toISOString()
+              };
+              await pushRewardRow(row);
+              showToast('然总已直接确认今日零烟日！');
+            }
+          } else if (action === 'void') {
+            if (!data.zeroStats.todayZeroRow) {
+              showToast('今日暂无可打回的零烟记录');
+              return;
+            }
+            await patchRewardRow(data.zeroStats.todayZeroRow.id, {
+              status: 'void',
+              note: '然总核验存疑，已打回作废'
+            });
+            // 若打回导致待审赏单不再达标，同步作废
+            const recalc = computeAllData();
+            for (let i = 0; i < recalc.milestoneStates.length; i++) {
+              const ms = recalc.milestoneStates[i];
+              if (ms.activeRow && ms.activeRow.status === 'pending' && !ms.qualified) {
+                const p = parseNoteJson(ms.activeRow.note);
+                await patchRewardRow(ms.activeRow.id, {
+                  status: 'void',
+                  note: encodeNoteJson(p.wish, '然总打回今日零烟确认，连胜不足自动作废', p.range)
+                });
+              }
+            }
+            showToast('已打回作废飞哥今日零烟确认！');
+          }
+        } finally {
+          isSubmitting = false;
+        }
+      }
+
+      async function handleSendBossNote(rawText) {
+        if (userRole !== 'supervisor' || isSubmitting) return;
+        const text = String(rawText || '').trim();
+        if (!text) {
+          showToast('先写一句给飞哥的查岗批示吧');
+          return;
+        }
+        isSubmitting = true;
+        try {
+          const now = new Date();
+          const row = {
+            id: nextUniqueId(),
+            room_code: roomCode,
+            reward_type: 'boss_note',
+            title: formatLocalDate(now) + ' ' + formatTime(now),
+            points: 0,
+            status: 'valid',
+            note: text.slice(0, 60),
+            created_at: now.toISOString()
+          };
+          await pushRewardRow(row);
+          showToast('查岗批示已下达，飞哥打开即可看到！');
+        } finally {
+          isSubmitting = false;
+        }
+      }
+
+      // ================= 页面渲染 =================
+      function renderSupervisorWorkbench(data) {
+        const container = document.getElementById('supervisor-workbench-card');
+        if (!container) return;
+
+        const todoHtmlList = [];
+
+        // 1. 待审批 / 待核销赏单
+        for (let i = 0; i < data.milestoneStates.length; i++) {
+          const ms = data.milestoneStates[i];
+          if (ms.phase === 'pending' && ms.activeRow) {
+            const p = parseNoteJson(ms.activeRow.note);
+            todoHtmlList.push(
+              '<div class="todo-item reward">' +
+                '<div class="todo-item-top">' +
+                  '<span class="todo-type-tag reward">待然总审批赏单</span>' +
+                  '<span style="font-size:11px;color:var(--text-sub);">' + escapeHtml(ms.def.tierLabel) + '</span>' +
+                '</div>' +
+                '<div class="todo-item-title">' + escapeHtml(ms.def.title) + ' → ' + escapeHtml(ms.def.prize) + '</div>' +
+                '<div class="todo-item-desc">' +
+                  '飞哥心愿：<strong>' + escapeHtml(p.wish || ms.def.prize) + '</strong>' +
+                  (p.range ? ('<br>系统核验：' + escapeHtml(p.range)) : '') +
+                '</div>' +
+                '<input id="wb-cmt-' + ms.activeRow.id + '" type="text" class="ms-comment-input" placeholder="写句然总批语（如：准了，周末安排！）" maxlength="40" />' +
+                '<div class="ms-actions">' +
+                  '<button type="button" class="btn-ms-blue" data-wb-approve-id="' + ms.activeRow.id + '">确认准了（发券）</button>' +
+                  '<button type="button" class="btn-ms-danger" data-wb-reject-id="' + ms.activeRow.id + '">驳回</button>' +
+                '</div>' +
+              '</div>'
+            );
+          } else if (ms.phase === 'approved' && ms.activeRow) {
+            const p = parseNoteJson(ms.activeRow.note);
+            todoHtmlList.push(
+              '<div class="todo-item reward">' +
+                '<div class="todo-item-top">' +
+                  '<span class="todo-type-tag reward">已批复 · 待核销</span>' +
+                  '<span style="font-size:11px;color:var(--text-sub);">' + escapeHtml(ms.def.tierLabel) + '</span>' +
+                '</div>' +
+                '<div class="todo-item-title">' + escapeHtml(ms.def.title) + ' → ' + escapeHtml(ms.def.prize) + '</div>' +
+                '<div class="todo-item-desc">心愿：' + escapeHtml(p.wish || ms.def.prize) + '（请客兑现后点下方确认核销）</div>' +
+                '<div class="ms-actions">' +
+                  '<button type="button" class="btn-ms-primary" data-wb-redeem-id="' + ms.activeRow.id + '">确认已请客核销（永久结项）</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        }
+
+        // 2. 超标待认罚账单（今日及近 7 天）
+        for (let i = 0; i < data.pendingFines.length; i++) {
+          const f = data.pendingFines[i];
+          todoHtmlList.push(
+            '<div class="todo-item fine">' +
+              '<div class="todo-item-top">' +
+                '<span class="todo-type-tag fine">超标罚单 · 待确认认罚</span>' +
+                '<span style="font-size:11px;color:var(--danger);font-weight:700;">' + escapeHtml(f.isToday ? '今日' : f.dateStr) + '</span>' +
+              '</div>' +
+              '<div class="todo-item-title">超标待结 ' + f.unsettled + ' 根（当日共抽 ' + f.totalCount + ' 根）</div>' +
+              '<div class="todo-item-desc">应付惩罚：<strong>' + f.pushups + ' 个俯卧撑</strong> 或 <strong>¥' + f.redPacket + ' 惩罚红包</strong>。飞哥履约后请点下方确认结清：</div>' +
+              '<div class="ms-actions">' +
+                '<button type="button" class="btn-ms-primary" data-settle-date="' + escapeHtml(f.dateStr) + '" data-settle-count="' + f.unsettled + '" data-settle-method="已收 ¥' + f.redPacket + ' 红包">确认已收红包</button>' +
+                '<button type="button" class="btn-ms-blue" data-settle-date="' + escapeHtml(f.dateStr) + '" data-settle-count="' + f.unsettled + '" data-settle-method="已做 ' + f.pushups + ' 个俯卧撑">确认已做俯卧撑</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        // 3. 今日零烟日核验确认（仅今日 0 根且然总尚未复核时出现）
+        if (data.todayCount === 0 && !data.zeroStats.todayZeroVerifiedByBoss) {
+          if (data.zeroStats.todayConfirmed) {
+            todoHtmlList.push(
+              '<div class="todo-item zero">' +
+                '<div class="todo-item-top">' +
+                  '<span class="todo-type-tag zero">零烟日 · 待然总复核</span>' +
+                  '<span style="font-size:11px;color:var(--primary);">' + escapeHtml(data.todayStr) + '</span>' +
+                '</div>' +
+                '<div class="todo-item-title">飞哥已自报今日 0 根</div>' +
+                '<div class="todo-item-desc">核实没偷抽可点「确认属实」盖章；若抓包偷抽可一键打回作废！</div>' +
+                '<div class="ms-actions">' +
+                  '<button type="button" class="btn-ms-primary" data-boss-zero-action="verify">确认属实 ✓</button>' +
+                  '<button type="button" class="btn-ms-danger" data-boss-zero-action="void">抓包打回作废</button>' +
+                '</div>' +
+              '</div>'
+            );
+          } else {
+            todoHtmlList.push(
+              '<div class="todo-item zero">' +
+                '<div class="todo-item-top">' +
+                  '<span class="todo-type-tag zero">零烟日 · 可代确认</span>' +
+                  '<span style="font-size:11px;color:var(--primary);">' + escapeHtml(data.todayStr) + '</span>' +
+                '</div>' +
+                '<div class="todo-item-title">飞哥今日暂为 0 根（尚未自报）</div>' +
+                '<div class="todo-item-desc">如果今天确定他一根没抽，然总可以直接替他确认并盖章计入连胜。</div>' +
+                '<div class="ms-actions">' +
+                  '<button type="button" class="btn-ms-primary" data-boss-zero-action="verify">然总直接确认今日零烟 ✓</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        }
+
+        const pendingNum = todoHtmlList.length;
+        const badgeHtml = pendingNum > 0
+          ? ('<span class="workbench-badge">待确认 ' + pendingNum + ' 项</span>')
+          : '<span class="workbench-badge clear">当前无待办 ✓</span>';
+
+        const listBodyHtml = pendingNum > 0
+          ? todoHtmlList.join('')
+          : (
+            '<div class="todo-empty-box">' +
+              '<div class="todo-empty-title">所有事项都已确认完毕，暂无需操作</div>' +
+              '<div class="todo-empty-list">' +
+                '• <strong>赏单确认</strong>：飞哥达标申领后，这里直接弹「准了 / 驳回 / 核销」<br>' +
+                '• <strong>罚单确认</strong>：飞哥超上限后，这里直接弹「确认收红包 / 俯卧撑」<br>' +
+                '• <strong>零烟复核</strong>：飞哥今日 0 根时，这里可直接「确认属实 / 打回」' +
+              '</div>' +
+            '</div>'
+          );
+
+        const latestNoteTip = data.latestBossNote
+          ? ('<div style="font-size:11.5px;color:var(--text-sub);margin-bottom:8px;">当前展示给飞哥的批示（' + escapeHtml(data.latestBossNote.title) + '）：<strong style="color:var(--text-main);">' + escapeHtml(data.latestBossNote.note) + '</strong></div>')
+          : '';
+
+        container.innerHTML =
+          '<div class="workbench-head">' +
+            '<div class="workbench-title">然总查岗确认台</div>' +
+            badgeHtml +
+          '</div>' +
+          listBodyHtml +
+          '<div class="boss-note-composer">' +
+            '<div style="font-size:12.5px;font-weight:700;color:var(--text-main);margin-bottom:6px;">给飞哥下达查岗批示（实时置顶显示在飞哥首页）</div>' +
+            latestNoteTip +
+            '<div class="boss-note-row">' +
+              '<input id="input-boss-note" type="text" placeholder="如：今晚敢超标直接发红包！" maxlength="60" />' +
+              '<button id="btn-send-boss-note" type="button" class="btn-boss-send">发布批示</button>' +
+            '</div>' +
+            '<div class="quick-chip-row">' +
+              '<button type="button" class="quick-chip" data-quick-note="然总正在后台盯着呢，老实点别偷抽！">盯着呢别偷抽</button>' +
+              '<button type="button" class="quick-chip" data-quick-note="今天稳住别超标，表现好给你批赏单！">稳住有赏</button>' +
+              '<button type="button" class="quick-chip" data-quick-note="超标罚单赶紧履约，发红包还是拍俯卧撑？">催交超标罚单</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="wb-footer-actions">' +
+            '<button id="btn-wb-copy-report" type="button" class="btn-ms-blue" style="font-size:12.5px;padding:9px 8px;">一键复制查岗通牒</button>' +
+            '<button id="btn-wb-go-rewards" type="button" class="btn-secondary" style="font-size:12.5px;padding:9px 8px;">查看 4 档赏单</button>' +
+          '</div>';
       }
 
       function renderIndexPage(data, isSup) {
+        const tabIdxLabel = document.getElementById('tab-index-label');
+        if (tabIdxLabel) tabIdxLabel.textContent = isSup ? '今日查岗' : '今日挨骂';
+
+        // 飞哥端展示然总最新批示
+        const bossNoteBanner = document.getElementById('boss-note-player-banner');
+        if (!isSup && data.latestBossNote) {
+          bossNoteBanner.innerHTML =
+            '<div class="boss-note-head">' +
+              '<span>然总最新查岗批示</span>' +
+              '<span>' + escapeHtml(data.latestBossNote.title) + '</span>' +
+            '</div>' +
+            '<div class="boss-note-text">「' + escapeHtml(data.latestBossNote.note) + '」</div>';
+          bossNoteBanner.classList.remove('hidden');
+        } else {
+          bossNoteBanner.classList.add('hidden');
+        }
+
         const weekDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
         document.getElementById('today-date').textContent = data.todayStr + ' ' + weekDays[data.now.getDay()];
         document.getElementById('hero-streak-num').textContent = data.zeroStats.currentStreak;
@@ -3495,13 +4087,16 @@
         if (data.todayCount > 0) {
           zeroEl.innerHTML = '<div class="zero-banner-broken">今日已破戒 ' + data.todayCount + ' 根，今日无法确认零烟日</div>';
         } else if (data.zeroStats.todayConfirmed) {
+          const bossStamp = data.zeroStats.todayZeroVerifiedByBoss
+            ? '今日零烟日已获然总复核确认 ✓'
+            : (isSup ? '飞哥已自报今日零烟，请在下方确认台复核' : '今日零烟日已核验确认（再抽将当场作废！）');
           zeroEl.innerHTML =
             '<div class="zero-banner-ok">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>' +
-              '<span>今日零烟日已核验确认（再抽将当场作废！）</span>' +
+              '<span>' + bossStamp + '</span>' +
             '</div>';
         } else if (isSup) {
-          zeroEl.innerHTML = '<div class="zero-banner-broken">飞哥今日暂未抽烟，尚未点击「确认零烟日」</div>';
+          zeroEl.innerHTML = '<div class="zero-banner-broken">飞哥今日暂未抽烟，可在下方「然总查岗确认台」直接确认</div>';
         } else {
           zeroEl.innerHTML =
             '<button id="btn-confirm-zero-today" type="button" class="btn-zero-confirm">' +
@@ -3513,24 +4108,39 @@
         // 超标追责罚单提醒
         const overAlertEl = document.getElementById('over-limit-alert');
         if (isOver) {
-          const overBy = data.todayCount - stateSettings.daily_limit;
-          const pushups = overBy * OVER_LIMIT_PUSHUPS_PER_CIG;
-          const redPacket = overBy * OVER_LIMIT_YUAN_PER_CIG;
-          overAlertEl.innerHTML =
-            '<div class="over-limit-alert-title">已突破今日红线 · 超标 ' + overBy + ' 根！</div>' +
-            '<div class="over-limit-alert-desc">然总追责罚单：罚做 <strong>' + pushups + ' 个俯卧撑</strong>，或自觉给然总发 <strong>¥' + redPacket + ' 惩罚红包</strong>（仍需如实记录，严禁瞒报）。</div>' +
-            '<button id="btn-copy-overlimit-fine" type="button" class="btn-fine-copy">' +
-              (isSup ? '复制超标追责罚单拷打飞哥' : '复制超标认罚检讨发给然总') +
-            '</button>';
+          const overBy = data.todayFine.totalOver;
+          const unsettled = data.todayFine.unsettled;
+          if (unsettled === 0) {
+            overAlertEl.className = 'over-limit-alert settled';
+            overAlertEl.innerHTML =
+              '<div class="over-limit-alert-title">今日超标 ' + overBy + ' 根罚单已获然总确认认罚结清 ✓</div>' +
+              '<div class="over-limit-alert-desc">罚单已两清，今天可别再继续加抽了，再抽会重新生成新罚单！</div>';
+          } else {
+            const pushups = unsettled * OVER_LIMIT_PUSHUPS_PER_CIG;
+            const redPacket = unsettled * OVER_LIMIT_YUAN_PER_CIG;
+            overAlertEl.className = 'over-limit-alert';
+            overAlertEl.innerHTML =
+              '<div class="over-limit-alert-title">已突破今日红线 · 待认罚 ' + unsettled + ' 根' + (data.todayFine.settled > 0 ? ('（已结 ' + data.todayFine.settled + ' 根）') : '') + '！</div>' +
+              '<div class="over-limit-alert-desc">然总追责罚单：罚做 <strong>' + pushups + ' 个俯卧撑</strong>，或自觉给然总发 <strong>¥' + redPacket + ' 惩罚红包</strong>' + (isSup ? '（收款后请在下方确认台点结清）' : '（仍需如实记录，严禁瞒报）') + '。</div>' +
+              '<button id="btn-copy-overlimit-fine" type="button" class="btn-fine-copy">' +
+                (isSup ? '复制超标追责罚单拷打飞哥' : '复制超标认罚检讨发给然总') +
+              '</button>';
+          }
           overAlertEl.classList.remove('hidden');
         } else {
           overAlertEl.classList.add('hidden');
           overAlertEl.innerHTML = '';
         }
 
-        // 飞哥操作区
+        // 飞哥操作区 vs 然总查岗确认台
         document.getElementById('player-action-card').classList.toggle('hidden', isSup);
-        if (!isSup) renderTriggerTags();
+        const wbCard = document.getElementById('supervisor-workbench-card');
+        wbCard.classList.toggle('hidden', !isSup);
+        if (isSup) {
+          renderSupervisorWorkbench(data);
+        } else {
+          renderTriggerTags();
+        }
 
         // 今日明细
         document.getElementById('today-list-count').textContent = data.todayRecords.length;
@@ -3732,27 +4342,13 @@
               }
             }
           }
-
-          return (
-            '<div class="milestone-card' + cardCls + '">' +
-              '<div class="milestone-head">' +
-                '<div>' +
-                  '<div class="milestone-tier">' + escapeHtml(def.tierLabel) + '</div>' +
-                  '<div class="milestone-prize">' + escapeHtml(def.title) + ' → ' + escapeHtml(def.prize) + '</div>' +
-                '</div>' +
-                '<span class="status-chip ' + ms.phase + '">' + statusLabelMap[ms.phase] + '</span>' +
-              '</div>' +
-              '<div class="milestone-req">' + escapeHtml(def.reqText) + '</div>' +
-              bodyHtml +
-            '</div>'
-          );
-        }).join('');
-
-        // 历史赏单记录
-        const msHistory = stateRewards.filter(function (w) { return w.reward_type !== 'zero_day'; });
+        // 历史赏单与超标认罚记录
+        const msHistory = stateRewards.filter(function (w) {
+          return w.reward_type.indexOf('milestone_') === 0 || w.reward_type === 'fine_settled';
+        });
         const histEl = document.getElementById('rewards-history-list');
         if (msHistory.length === 0) {
-          histEl.innerHTML = '<div class="empty-tip">暂无赏单申领记录，先拿下第一个零烟日吧！</div>';
+          histEl.innerHTML = '<div class="empty-tip">暂无赏单或认罚记录，先拿下第一个零烟日吧！</div>';
         } else {
           const histStatusText = {
             pending: '待审批',
@@ -3763,8 +4359,22 @@
           };
           histEl.innerHTML = msHistory.map(function (w) {
             const p = parseNoteJson(w.note);
+            const isFine = w.reward_type === 'fine_settled';
             const chipCls = w.status === 'void' ? 'rejected' : w.status;
             const dateTxt = String(w.created_at || '').slice(0, 10);
+            if (isFine) {
+              return (
+                '<div class="history-item">' +
+                  '<div class="history-top">' +
+                    '<span class="history-title">超标罚单结清（' + escapeHtml(w.title) + ' · ' + w.points + ' 根）</span>' +
+                    '<span class="status-chip done">已认罚</span>' +
+                  '</div>' +
+                  '<div class="history-meta">' +
+                    '确认日期：' + escapeHtml(dateTxt) + ' · ' + escapeHtml(p.comment || p.wish || '然总已确认') +
+                  '</div>' +
+                '</div>'
+              );
+            }
             return (
               '<div class="history-item">' +
                 '<div class="history-top">' +
@@ -3810,7 +4420,7 @@
 
         // 赏单红点提示
         const hasActionDot = isSup
-          ? data.milestoneStates.some(function (m) { return m.phase === 'pending'; })
+          ? data.milestoneStates.some(function (m) { return m.phase === 'pending' || m.phase === 'approved'; })
           : data.milestoneStates.some(function (m) { return m.phase === 'ready' || m.phase === 'approved'; });
         document.getElementById('tab-rewards-dot').classList.toggle('hidden', !hasActionDot);
 
@@ -3822,7 +4432,7 @@
       // ================= 战报与催兑文案 =================
       function buildOverlimitFineText() {
         const data = computeAllData();
-        const overBy = Math.max(1, data.todayCount - stateSettings.daily_limit);
+        const overBy = Math.max(1, data.todayFine.unsettled || (data.todayCount - stateSettings.daily_limit));
         const pushups = overBy * OVER_LIMIT_PUSHUPS_PER_CIG;
         const redPacket = overBy * OVER_LIMIT_YUAN_PER_CIG;
         if (userRole === 'supervisor') {
@@ -4142,6 +4752,72 @@
         fetchAllFromSupabase(true);
       });
 
+      // 然总查岗确认台事件委托
+      document.getElementById('supervisor-workbench-card').addEventListener('click', async function (e) {
+        const appBtn = e.target.closest('[data-wb-approve-id]');
+        if (appBtn) {
+          const id = Number(appBtn.getAttribute('data-wb-approve-id'));
+          await handleMilestoneDecision(id, 'approve', 'wb-cmt-' + id);
+          return;
+        }
+
+        const rejBtn = e.target.closest('[data-wb-reject-id]');
+        if (rejBtn) {
+          const id = Number(rejBtn.getAttribute('data-wb-reject-id'));
+          await handleMilestoneDecision(id, 'reject', 'wb-cmt-' + id);
+          return;
+        }
+
+        const redBtn = e.target.closest('[data-wb-redeem-id]');
+        if (redBtn) {
+          const id = Number(redBtn.getAttribute('data-wb-redeem-id'));
+          await handleMilestoneDecision(id, 'redeem', '');
+          return;
+        }
+
+        const settleBtn = e.target.closest('[data-settle-date]');
+        if (settleBtn) {
+          await handleSettleFine(
+            settleBtn.getAttribute('data-settle-date'),
+            Number(settleBtn.getAttribute('data-settle-count')),
+            settleBtn.getAttribute('data-settle-method')
+          );
+          return;
+        }
+
+        const zeroBtn = e.target.closest('[data-boss-zero-action]');
+        if (zeroBtn) {
+          await handleBossZeroAction(zeroBtn.getAttribute('data-boss-zero-action'));
+          return;
+        }
+
+        const chipBtn = e.target.closest('[data-quick-note]');
+        if (chipBtn) {
+          const inputEl = document.getElementById('input-boss-note');
+          if (inputEl) {
+            inputEl.value = chipBtn.getAttribute('data-quick-note');
+            inputEl.focus();
+          }
+          return;
+        }
+
+        if (e.target.closest('#btn-send-boss-note')) {
+          const inputEl = document.getElementById('input-boss-note');
+          await handleSendBossNote(inputEl ? inputEl.value : '');
+          return;
+        }
+
+        if (e.target.closest('#btn-wb-copy-report')) {
+          const ok = copyText(buildReportText());
+          showToast(ok ? '已复制查岗通牒，快去微信拷打飞哥！' : '复制失败');
+          return;
+        }
+
+        if (e.target.closest('#btn-wb-go-rewards')) {
+          switchTab('rewards');
+        }
+      });
+
       // 里程碑卡片按钮事件委托
       document.getElementById('milestones-list').addEventListener('click', async function (e) {
         const claimBtn = e.target.closest('[data-claim-type]');
@@ -4177,36 +4853,15 @@
         const appBtn = e.target.closest('[data-approve-id]');
         const rejBtn = e.target.closest('[data-reject-id]');
         if (appBtn || rejBtn) {
-          if (isSubmitting) return;
           const id = Number((appBtn || rejBtn).getAttribute(appBtn ? 'data-approve-id' : 'data-reject-id'));
-          const row = stateRewards.find(function (w) { return w.id === id; });
-          if (!row) return;
-          const parsed = parseNoteJson(row.note);
-          const cmtEl = document.getElementById('sup-cmt-' + id);
-          const cmt = cmtEl ? cmtEl.value.trim() : '';
-          const newStatus = appBtn ? 'approved' : 'rejected';
-          const defaultCmt = appBtn ? '准了，安排兑现！' : '核验存疑，驳回重来';
-          isSubmitting = true;
-          try {
-            await patchRewardRow(id, { status: newStatus, note: encodeNoteJson(parsed.wish, cmt || defaultCmt, parsed.range) });
-            showToast(appBtn ? '已批复发券！' : '已驳回该赏单');
-          } finally {
-            isSubmitting = false;
-          }
+          await handleMilestoneDecision(id, appBtn ? 'approve' : 'reject', 'sup-cmt-' + id);
           return;
         }
 
         const redBtn = e.target.closest('[data-redeem-id]');
         if (redBtn) {
-          if (isSubmitting) return;
           const id = Number(redBtn.getAttribute('data-redeem-id'));
-          isSubmitting = true;
-          try {
-            await patchRewardRow(id, { status: 'done' });
-            showToast('已请客核销，本档永久结项！');
-          } finally {
-            isSubmitting = false;
-          }
+          await handleMilestoneDecision(id, 'redeem', '');
         }
       });
 
