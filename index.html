@@ -124,47 +124,50 @@
       font-size: 11px;
       color: var(--text-sub);
       max-width: 140px;
+      cursor: pointer;
+      font-family: inherit;
     }
+
+    .sync-pill:active { background-color: var(--border-light); }
 
     .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background-color: #9ca3af;
+      background-color: var(--gold);
       flex-shrink: 0;
     }
 
-    .sync-dot.online { background-color: var(--primary); }
-    .sync-dot.syncing { background-color: var(--gold); }
+    .sync-dot.online { background-color: #16a34a; }
     .sync-dot.offline { background-color: var(--danger); }
+    .sync-dot.syncing { background-color: var(--gold); }
 
     .sync-text {
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn-room-entry {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background-color: var(--bg-muted);
-      color: var(--text-body);
       border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 500;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .btn-room-entry:active { background-color: var(--border); }
+    .btn-room-entry:active { background-color: var(--bg-muted); }
     .btn-room-entry svg { width: 14px; height: 14px; }
 
-    /* 然总查岗固定蓝色横幅 */
     .supervisor-banner {
-      background-color: var(--supervisor);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
       color: #ffffff;
       padding: 10px 14px;
       display: flex;
@@ -173,47 +176,43 @@
       gap: 10px;
     }
 
-    .supervisor-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
+    .supervisor-info { min-width: 0; }
 
     .supervisor-title {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .supervisor-title svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .supervisor-meta { font-size: 11px; color: rgba(255, 255, 255, 0.88); }
+    .supervisor-meta { font-size: 11px; opacity: 0.88; margin-top: 2px; }
 
     .btn-refresh {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background-color: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      gap: 5px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 8px;
-      padding: 7px 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       font-size: 12px;
       font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .btn-refresh:active { background-color: rgba(255, 255, 255, 0.28); }
+    .btn-refresh:active { background-color: rgba(255, 255, 255, 0.24); }
     .btn-refresh svg { width: 13px; height: 13px; }
 
-    /* ================= 主内容区 ================= */
     .main-content {
       flex: 1;
-      padding: 14px 14px calc(78px + var(--safe-bottom));
+      padding: 14px 14px calc(76px + var(--safe-bottom));
     }
+
+    .page-section { width: 100%; }
 
     .card {
       background-color: var(--bg-card);
@@ -224,9 +223,32 @@
     }
 
     .card-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .diag-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-body);
+      line-height: 1.6;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+
+    .diag-advice {
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #92400e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
       margin-bottom: 12px;
     }
 
@@ -326,9 +348,7 @@
     .interval-val { font-size: 14px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
 
     /* 今日零烟日确认区 */
-    .zero-confirm-wrap {
-      margin-top: 12px;
-    }
+    .zero-confirm-wrap { margin-top: 12px; }
 
     .btn-zero-confirm {
       width: 100%;
@@ -1290,10 +1310,10 @@
       <div class="top-nav-inner">
         <div class="top-nav-left">
           <h1 class="top-nav-title">飞哥戒烟</h1>
-          <div class="sync-pill">
+          <button id="btn-sync-diag" type="button" class="sync-pill" title="点击查看云端连接诊断">
             <span id="sync-dot" class="sync-dot"></span>
             <span id="sync-status-text" class="sync-text">同步中...</span>
-          </div>
+          </button>
         </div>
         <button id="btn-open-room" type="button" class="btn-room-entry">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1688,8 +1708,25 @@
 
       <!-- 一键导出部署单文件 -->
       <div class="divider"></div>
-      <div class="section-subtitle">部署文件导出（放入空文件夹即可上传上线）</div>
-      <button id="btn-download-deploy-html" type="button" class="btn-primary-green" style="width:100%;">一键下载部署版 index.html</button>
+      <div class="section-subtitle">部署源码一键获取（直接粘贴到 GitHub）</div>
+      <button id="btn-copy-deploy-html" type="button" class="btn-primary-green" style="width:100%;margin-bottom:8px;">一键复制完整 index.html 源码</button>
+      <button id="btn-download-deploy-html" type="button" class="btn-secondary" style="width:100%;">下载部署版 index.html 文件</button>
+    </div>
+  </div>
+
+  <!-- 云端连接诊断弹窗 -->
+  <div id="diag-modal" class="modal-mask hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">云端连接诊断</h3>
+        <button id="btn-close-diag" type="button" class="modal-close" aria-label="关闭">&times;</button>
+      </div>
+      <div id="diag-detail-box" class="diag-box">正在检测...</div>
+      <div id="diag-advice-box" class="diag-advice hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-diag-close-bottom" type="button" class="btn-secondary">关闭</button>
+        <button id="btn-diag-retry" type="button" class="btn-primary-green" style="flex:1;">立即重测同步</button>
+      </div>
     </div>
   </div>
 
@@ -1774,116 +1811,129 @@
           type: 'milestone_4',
           tierLabel: '第四档 · 戒烟毕业',
           title: '连续 30 天 0 根',
-          prize: '1 顿毕业大餐',
-          reqText: '门槛：历史最长连续核验零烟 >= 30 天（终身限领 1 次，领完结项）',
+          prize: '1 顿大餐（终身结项）',
+          reqText: '门槛：历史最长连续核验零烟 >= 30 天（终身限领 1 次，领完毕业）',
           metric: 'longestStreak',
           target: 30
         }
       ];
 
-      // ================= 然总毒舌语录池（60+ 条，按场景分池防重） =================
+      // ================= 然总毒舌语录池（杀人诛心狠骂版，按场景分池防重） =================
       const ROAST_POOLS = {
         selfDestruct: [
-          '刚才谁拍胸脯说今天一根没抽的？脸疼不疼？然总差点把奶茶钱掏出来了，多亏你手快自爆帮然总省钱！',
-          '装逼不过三秒，当场翻车！飞哥，你刚点的零烟确认墨水还没干呢，这就急着把连胜送进火葬场？',
-          '然总都准备给你鼓掌了，结果你反手就是一个自我爆破！行，这波操作把然总的钱包护得死死的。',
-          '嘴上说着一根没抽，身体诚实地掏出打火机！飞哥，你这诚信度比二手车贩子还让人心寒。'
+          '飞哥，你刚才点「今日零烟」那股大义凛然的劲儿呢？怎么连半天都没撑住就亲手把脸抽肿了？变脸大师见了你都得跪下来叫祖师爷！',
+          '装完圣人反手破戒，你这信用评级已经跌穿地心了！然总差点把奶茶钱掏出来了，感谢飞哥用实际行动表演了一出「原地自爆省钱术」！',
+          '嘴上立着戒烟牌坊，背地里狂按打火机！飞哥，你点零烟确认比渣男发毒誓还敷衍，连胜记录直接当场火化！',
+          '前脚刚给自己发奖状，后脚直接给自己掘坟！飞哥，你这自我打脸的手速，去少林寺练铁砂掌都屈才了！',
+          '刚才谁拍着胸脯说今天一根没抽的？现在脸皮掉了一地捡都捡不起来！然总已经笑得直不起腰，4 档赏单彻底跟你绝缘！'
         ],
         firstToday: [
-          '飞哥，今天第一根就这么交代了？然总刚看好的奶茶店直接关了页面！',
-          '今日份零烟连胜当场阵亡！飞哥，然总在后台笑得眼泪都出来了。',
-          '破戒来得太快就像龙卷风，飞哥，然总今天又稳稳省下一笔预算！',
-          '第一根一点，连胜清零！飞哥，你这口烟吸得挺香，就是把里程碑吸碎了。',
-          '刚开局就缴械投降？然总表示非常感谢飞哥替他守住钱包。'
+          '这就破功了？飞哥，你这戒烟决心比早高峰的共享单车还脆，太阳还没落山你就先给尼古丁跪下了！',
+          '今天第一根点得这么痛快，连胜当场清零！然总刚打开的外卖软件又默默关上了，谢谢飞哥替然总死守钱包！',
+          '才忍了这么点时间就缴械投降？飞哥你这意志力拿去当防盗门，估计连一只苍蝇都拦不住！',
+          '第一根一进嘴，前面憋的劲儿全喂了狗！飞哥，你这戒烟就像你办的健身卡——除了花钱和吹牛，屁用没有！',
+          '恭喜飞哥今日份人设正式崩塌！然总在后台看着你这 +1，笑得差点把保温杯里的枸杞全喷屏幕上！',
+          '别人是一天之计在于晨，飞哥是一天之贱在于点第一根！继续抽，然总一毛钱赏单都不用掏！'
         ],
         regular: [
-          '飞哥，打火机是焊死在你手上了吗？然总隔着屏幕都闻到焦油味了。',
-          '刚立的戒烟 Flag 坟头草都两米高了，飞哥，然总都替你脸红！',
-          '又抽？飞哥你这是拿真金白银给肺刷沥青呢，然总看得直摇头。',
-          '飞哥这意志力比湿卫生纸还脆，一碰就烂，然总钱包稳如泰山。',
-          '烟盒上写着有害健康，飞哥你是当说明书照着练呢？然总已截图留证。',
-          '飞哥，咱这戒烟是按秒算的吗？然总喝口水的功夫你又点了一根。',
-          '你以为吞云吐雾很帅，其实然总在查岗后台笑得直拍大腿。',
-          '又贡献一根！飞哥，烟草局年底不给你发锦旗发年终奖，然总第一个不服。',
-          '忍一忍就能从然总手里赢 4 档大礼，飞哥偏要花钱买烟抽，纯属大冤种。',
-          '手比脑子快，飞哥刚在朋友圈发完誓，然总就收到你 +1 的推送了。',
-          '飞哥你这戒烟只活在嘴上和朋友圈里，现实中一根接一根比谁都积极！',
-          '喘气都快像老式拖拉机了还抽呢飞哥？然总听着都替你肺叶发抖。',
-          '别人攒钱买房买车，飞哥攒钱买焦油给肺做全黑涂装，真有品位！',
-          '飞哥，你这自律程度，连闹钟都懒得叫你，然总更是彻底看穿你了。',
-          '又点一根！飞哥你是不是觉得自己的肺有九条命，能随便霍霍？',
-          '烟草公司股东大会没请你飞哥坐主桌，然总都觉得他们不懂事！',
-          '每次点 +1 都在替然总省饭钱，飞哥你真是当代活菩萨，然总给你磕一个。',
-          '嘴上喊着戒烟，手里忙着点烟，飞哥你这精神分裂症状挺严重啊！',
-          '飞哥，你这烟瘾一上来，脑子直接下线，只剩爪子本能掏打火机了是吧？',
-          '别挣扎了飞哥，照你这抽法，4 档大礼这辈子都只能活在你的梦里！'
+          '飞哥，你这张嘴是跟烟屁股签了终身卖身契吗？离了那点尼古丁连喘气都不会了？',
+          '又抽？！飞哥你这自律水平，连小区门口拴着的二哈见了都得摇头说一句「这哥们彻底没救了」！',
+          '花自己血汗钱买焦油往肺里糊沥青，完事还得被然总在线拷打，飞哥你这大冤种人设真是立得稳如泰山！',
+          '打火机是不是焊死在你爪子上了？飞哥，你这手速要是有当年抢红包一半快，也不至于管不住自己点烟！',
+          '嘴里天天喊着「最后几根」，你这「最后」比裹脚布还长，然总耳朵都听出老茧了！',
+          '飞哥，照你这抽法，以后去拍胸片都不用打光，直接自带高级哑光纯黑滤镜，医生看了都得夸你肺部涂装均匀！',
+          '别人攒钱买车买房，飞哥攒钱给烟草局盖大楼！年底烟草局表彰大会没请你上台戴大红花，然总第一个替你鸣不平！',
+          '你以为吞云吐雾像电影男主？醒醒吧飞哥，在旁人眼里你就是个浑身二手烟臭味、牙齿发黄的移动烟灰缸！',
+          '意志力薄得像保鲜膜，一捅就破！飞哥，以后别在群里吹牛说自己能戒烟了，然总替你尴尬得脚趾都能抠出三室一厅！',
+          '又 +1 了！飞哥你是不是怕然总请不起那 4 档赏单，故意天天破戒帮然总省钱？你可真是个感动中国的活菩萨！',
+          '刚才不是还挺硬气吗？烟瘾一上来，膝盖比脑子软得还快，噗通一下就给尼古丁磕头认爹了！',
+          '飞哥，你这戒烟纯属行为艺术：嘴上戒得轰轰烈烈，肺里抽得热火朝天，精神分裂都没你演得这么逼真！',
+          '一口烟抽进去，脑子没清醒，钱包瘪了，肺黑了，连胜碎了，尊严也没了——飞哥你是懂怎么把人生过成负资产的！',
+          '每点一次 +1，你就离白嫖然总的大餐又远了十万八千里！继续抽，然总已经在算今年又净赚多少钱了！',
+          '飞哥，连一根几毛钱的小破烟草都能把你拿捏得死死的，让你掏钱就掏钱、让你吸毒就吸毒，当尼古丁的狗腿子很光荣吗？',
+          '少找那些狗屁借口了，什么压力大、什么应酬多，说白了就是馋、就是贱、就是管不住自己这张破嘴！',
+          '你那两个肺泡天天在胸口拉防空警报，结果你反手又往里灌了一口浓烟，飞哥你对自己下手可真够毒的！',
+          '飞哥，你这些年发过的戒烟毒誓要是能拿去发电，全小区的空调都能免费吹到明年夏天！',
+          '烟盒上白纸黑字印着「吸烟有害健康」，飞哥你是认字不认理，非得拿自己身子骨给医院创收是吧？',
+          '看你点 +1 点得这么丝滑，然总合理怀疑你把「飞哥戒烟」当成「飞哥抽烟冲榜大赛」在刷分了！',
+          '上个楼梯喘得像老式拖拉机，咳嗽起来像要吐肺，就这还舍不得掐烟呢飞哥？真打算跟焦油白头偕老啊！',
+          '别人戒烟靠毅力，飞哥戒烟纯靠意淫！发誓的时候像战神，点烟的时候像孙子，真有你的！',
+          '飞哥，你这自控力拿去当闸门，洪水还没来自己先垮了！赶紧照照镜子看看你现在这副烟鬼嘴脸！',
+          '又给自己肺里添了一层新炭灰！飞哥，再抽几年你呼出来的气都能直接当驱蚊液卖了！'
         ],
         rapid: [
-          '半小时内连抽？飞哥你这是在赶 KPI 还是准备把肺直接熏成腊肉？',
-          '上一根烟屁股还没凉透呢飞哥！然总强烈怀疑你在用嘴当抽油烟机。',
-          '不到 30 分钟又点一根，飞哥你这频率，打火机都要申请工伤赔偿了！',
-          '连抽警告！飞哥，然总刚喝完半杯茶，你已经连烧两根了。'
+          '半小时不到连干两根？！飞哥，你是肺部着火需要浓烟灭火，还是赶着给阎王爷冲季度 KPI 啊？！',
+          '上一根的烟灰还没凉透呢又点上了！飞哥，你嘴里装的是涡轮增压抽油烟机吗？抽这么急赶投胎啊！',
+          '连抽警告！打火机滚轮都让你搓出火星子了！飞哥再这么一根接一根续杯，然总真要给你众筹一台呼吸机了！',
+          '不到 30 分钟连炫两根，飞哥你这不是烟瘾犯了，你这是把香烟当氧气管在续命吧？！',
+          '慢点抽行吗飞哥，不知道的还以为明天全国烟草停产，你急着今天把下半辈子的焦油全囤肺里呢！'
         ],
         lateNight: [
-          '大半夜不睡觉当人体加湿器吐黑烟？飞哥，肺都要下班了你还拉它加班！',
-          '熬夜配抽烟，飞哥你是嫌人生进度条太慢，想提前结算吗？然总都看不下去了！',
-          '深夜偷抽以为然总看不见？云端同步秒到账，明天一早就找你算账！',
-          '凌晨抽烟，飞哥你是准备修仙还是准备帮然总省下毕业大餐？'
+          '大半夜不睡觉在这吞云吐雾，飞哥你是嫌自己血条太厚，熬夜配抽烟想走 VIP 通道提前结算人生吗？！',
+          '凌晨偷抽以为然总睡了看不见？云端后台精准抓现行！熬最晚的夜、抽最毒的烟，飞哥你是真拿命在开玩笑！',
+          '黑灯瞎火一个人叭叭抽烟，不知道的还以为屋里供着两根大号檀香呢！飞哥赶紧滚去睡觉，别折磨你那可怜的肺了！',
+          '半夜肺部都要下班休息了，你非得一脚踹开门拉它通宵加班吸尾气！飞哥，资本家见了你都得流泪自愧不如！',
+          '三更半夜还爬起来点烟，飞哥你这是跟健康有多大深仇大恨，非得连夜把自己往医院里送？！'
         ],
         overLimit: [
-          '超标处刑！连自己定的底线都能踩得稀碎，飞哥你这肺快成抽油烟机滤网了！',
-          '立的 Flag 倒得比多米诺骨牌还快！飞哥超标了，然总今晚能笑醒，一顿饭都不用请！',
-          '再抽下去体检报告得单开一页加长版，飞哥收手吧，然总真怕你把肺熏成炭。',
-          '抽这么多，飞哥你是准备靠一己之力拉动烟草 GDP 吗？然总彻底服了。',
-          '红线都被你踩成红地毯了！飞哥，已晋升烟草局黑卡 VIP，然总准备发群里公开处刑了！'
+          '【超标处刑】连你自己定下的狗屁底线都踩得稀巴烂！飞哥，你定这个上限纯粹是为了每天亲手把它撕碎找乐子是吧？！',
+          '红线都被你踩成红地毯了！飞哥，照你今天这造法，过两年体检报告肺部那一栏医生得直接写「建议重开」！',
+          '彻底摆烂了是吧飞哥？！超标还往死里抽，你这意志力简直是人类退化的活化石，然总正式宣布你终身蹭不到饭！',
+          '抽超标了还美滋滋点 +1 呢？飞哥，烟草公司不给你颁发「终身荣誉大冤种」纯金勋章，然总都觉得他们良心被狗吃了！',
+          '今天彻底没救了！飞哥你现在浑身上下散发着一股「我就是管不住自己你能拿我咋滴」的摆烂恶臭，然总笑得合不拢嘴！',
+          '突破上限！飞哥，你今天的肺已经正式升级为「工业级排烟管道」，然总建议你以后出门自带空气净化器，别污染地球！',
+          '超标狂魔上线！飞哥，你这烟量别说戒烟了，能别把自己熏成腊肉都算祖宗显灵！赶紧把烟盒扔垃圾桶吧！'
         ],
         talkback: [
-          '还敢顶嘴？飞哥你抽烟的理直气壮劲儿要是用在戒烟上，早就毕业吃大餐了！',
-          '不服？不服你倒是别点 +1 啊！手欠抽了还不让然总骂，天底下哪有这好事！',
-          '越顶嘴越心虚！飞哥，然总隔着网线都能看见你手指头熏得发黄！',
-          '还想再挨一句？行！飞哥你这意志力连三岁小孩抢糖都比不过，赶紧把烟掐了！',
-          '顶嘴管用吗？顶嘴能把你清零的连胜天数顶回来吗？然总劝你赶紧老实认错！'
+          '嘿，抽了烟还敢点顶嘴？！飞哥你这厚脸皮拿去给航母当装甲，导弹都打不穿！',
+          '不服气？不服气你倒是把嘴缝上别抽啊！自己手欠点了 +1 还委屈上了，谁惯的你这臭毛病！',
+          '越点越上瘾是吧？挨骂都要找存在感！飞哥，有这跟然总顶嘴的精力，刚才去扛 3 分钟早就保住连胜了！',
+          '还顶嘴？！看看你今天抽了几根、连胜清零几次，心里没点逼数吗飞哥？老老实实跪下认错！',
+          '行，你嘴硬，你的肺有你嘴硬吗？等哪天上三楼喘得像老黄牛，看你还敢不敢在这跟然总叫板！',
+          '真以为猛戳「不服顶嘴」就能把抽进去的焦油吐出来？做梦吧飞哥，错就是错，立正站好挨喷！',
+          '嘴硬王者、戒烟青铜！飞哥你这死鸭子嘴硬的本事，要是分一半给自律，然总早就破产请客了！',
+          '再敢点一下顶嘴，然总直接把你今天抽烟截图转发到兄弟群公开处刑！服不服，飞哥？！'
         ],
         byTrigger: {
           '手欠嘴痒纯犯贱': [
-            '自我认知挺清晰，就是管不住这双爪子！飞哥，嘴闲去啃桌子腿，别啃过滤嘴！',
-            '手欠嘴痒纯犯贱？飞哥你这意志力不如湿卫生纸，然总建议直接给你戴防咬手套！',
-            '知道自己犯贱还点打火机，飞哥你是把“明知故犯”四个字刻脑门上了吧？'
+            '算你还有点自知之明，知道自己纯犯贱！嘴闲得慌去啃桌子腿、嚼口香糖，非得啃过滤嘴吸毒气，贱不贱啊飞哥！',
+            '手欠嘴痒纯犯贱？飞哥你这双爪子要是实在闲不住，然总建议直接买副防咬手套给你焊手上！',
+            '明知自己犯贱还偏要掏打火机，飞哥你是把「知错就改，改完再犯，千锤百炼」演到极致了！'
           ],
           '饭后不抽浑身刺挠': [
-            '刚吃完好饭马上给自己灌尾气？飞哥你这是把胃当烟灰缸使呢！',
-            '饭后一根烟赛过活神仙？别做梦了飞哥，抽多了直接提前送走自己！',
-            '刚放下筷子就浑身刺挠，飞哥这条件反射，然总看了都想给你塞一把薄荷糖！'
+            '刚往肚子里塞完好饭好菜，反手就给自己灌一口工业尾气！飞哥，你这是拿胃当垃圾桶、拿肺当烟灰缸呢！',
+            '还信「饭后一根烟赛过活神仙」？别做梦了飞哥，饭后血液循环快，你这是加速给自己送走当真神仙！',
+            '筷子一放就浑身刺挠，飞哥你这条件反射比巴甫洛夫的狗还精准，然总看了都替你害臊！'
           ],
           '拉屎没烟拉不出': [
-            '飞哥，你肠道是烧柴油的还是必须吸尼古丁才开闸？没有烟连屎都拉不动了？',
-            '在厕所抽烟搞生化武器双倍叠加！飞哥，你是嫌厕所里味儿不够冲吗？',
-            '蹲坑必点烟，飞哥你这是把马桶当VIP吸烟区了，然总隔着屏幕都要窒息了！'
+            '飞哥，你肠道是烧柴油的还是必须吸尼古丁才开闸？离了烟连屎都拉不动，你这菊花是装了烟雾感应器吗？！',
+            '在厕所抽烟搞生化武器双倍叠加！飞哥，你是嫌厕所里味儿不够冲，非得把臭气和二手烟搅匀了往肺里吸？！',
+            '蹲坑必点烟，飞哥你这是把马桶当 VIP 吸烟室了！外面的人进不去，里面的你在吸毒，真是绝配！'
           ],
           '压力大（纯找借口）': [
-            '地球没你照样转，别拿压力当挡箭牌！飞哥，烟抽完了问题解决了吗，除了肺更黑？',
-            '借口找得比工作方案还快！飞哥，尼古丁不帮你干活，只会帮你提前透支健康！',
-            '压力大就抽烟？飞哥，压力还在原地笑你，然总在后台也笑你，只有肺在哭！'
+            '地球离了你照样转，少拿压力当挡箭牌！烟抽完了烂摊子解决了吗？除了肺更黑、钱更少、脑子更懵，屁用没有！',
+            '找借口的速度比写工作方案还快！飞哥，尼古丁不帮你扛事，只会帮你把本就不富裕的健康提前透支光！',
+            '压力大就抽烟？飞哥，抽完压力还在原地嘲笑你，然总在后台也嘲笑你，只有你那发黑的肺在默默流泪！'
           ],
           '闲得蛋疼硬找事': [
-            '闲得蛋疼不会去搬砖做俯卧撑吗飞哥？非得霍霍自己的肺，纯属给自己找病受！',
-            '手里没活就只会点打火机，飞哥你这无聊程度连小区门口大爷都比你充实！',
-            '闲着没事干就点烟，飞哥，然总建议你把买烟的钱直接转给我，我帮你找点事干！'
+            '闲得蛋疼不会去做二十个俯卧撑、去搬两块砖吗飞哥？非得霍霍自己的肺，纯属吃饱了撑的给自己找病受！',
+            '手里一闲下来就只会点打火机，飞哥你这空虚程度连村口晒太阳的大爷都比你活得充实！',
+            '闲着没事干就烧钱抽烟，飞哥，然总建议你直接把买烟钱转我支付宝，我保证让你忙到没空蛋疼！'
           ],
           '哥们递烟骨头软': [
-            '别人递烟你就接，别人递毒药你也一口闷吗飞哥？耳根子比煮烂的面条还软！',
-            '真哥们劝你戒烟，只有塑料哥们害你破戒！飞哥你这骨头软得然总都替你着急！',
-            '递根烟就把持不住，飞哥你这立场比墙头草还飘，然总教你四个字：老子戒了！'
+            '别人递烟你就接，那别人递瓶敌敌畏你也一口闷吗飞哥？你这耳根子和骨头比煮烂的面条还软！',
+            '真哥们都盼着你长命百岁，只有塑料损友才递烟害你破戒！飞哥你连句「老子戒了」都不敢说，怂不怂啊！',
+            '一根破烟就把你防线击穿了，飞哥你这立场比墙头草还飘！下回谁再递烟，直接把然总请客的大餐账单甩他脸上！'
           ],
           '刚醒脑子没开机': [
-            '睁眼第一件事不是喘气是吸毒气！飞哥，太阳刚出来你就开始制造雾霾了？',
-            '早起抽烟是在给阎王爷打卡早退呢飞哥？肺部刚开机直接给你熏蓝屏了！',
-            '别人起床靠咖啡，飞哥起床靠焦油灌顶，一天还没开始连胜先阵亡了！'
+            '睁眼第一件事不是吸新鲜空气而是猛吸一口毒气！飞哥，太阳刚上班你就急着给自己制造重度雾霾了？',
+            '空腹早起抽烟是在给阎王爷打卡早退呢飞哥？肺部刚通电开机，直接让你一口焦油干到蓝屏死机！',
+            '别人起床靠咖啡提神，飞哥起床靠尼古丁灌顶，一天还没开始连胜先阵亡，真是个狠人！'
           ],
           '打游戏红温破防': [
-            '菜就多练！抽烟既不加攻速也不加暴击，操作没上去肺先给打穿了飞哥！',
-            '对面把你打爆，你还反手点根烟帮烟草公司冲业绩，飞哥你这是双倍挨揍啊！',
-            '打游戏红温就抽烟？飞哥，队友坑你一局，你拿尼古丁坑自己一辈子，划算吗？'
+            '菜就多练！抽烟既不加攻速也不加暴击，操作稀烂就算了，还反手把自己的肺给打穿了，飞哥你是对面派来的卧底吗？！',
+            '对面把你按在地上摩擦，你还急着掏钱点烟帮烟草局冲业绩！游戏输了、心态崩了、肺也黑了，三输局面让你玩明白了！',
+            '打游戏红温就抽烟？队友坑你最多二十分钟，你拿尼古丁坑自己一辈子，飞哥你这数学是体育老师教的吧！'
           ]
         }
       };
@@ -1894,34 +1944,20 @@
         '烟瘾峰值都扛过去了，飞哥这波操作让然总刮目相看。',
         '肺泡集体起立给飞哥鼓掌，离白嫖然总的 4 档大礼又近了一步！',
         '飞哥这波克制稳如老狗，然总不得不承认你今天确实有点东西。',
-        '忍一时风平浪静，熬到睡前就能名正言顺点下今日零烟确认！'
+        '忍一时风平浪静，少抽这一根，肺部少遭一茬罪！'
       ];
 
       const ROAST_CLOSE_BTNS = [
-        '我错了，然总息怒',
-        '挨骂完毕，明天一定稳住',
-        '已老实，然总别发群里',
-        '收到训话，这就收起打火机'
+        '我错了然总，我这就扇自己嘴',
+        '别骂了别骂了，脸皮磨穿了',
+        '跪安认错，马上藏打火机',
+        '骂得太脏了但我无力反驳'
       ];
 
-      const deckCache = {};
-      function drawFromDeck(key, list) {
-        if (!list || list.length === 0) return '';
-        if (!deckCache[key] || deckCache[key].length === 0) {
-          const copy = list.slice();
-          for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const t = copy[i]; copy[i] = copy[j]; copy[j] = t;
-          }
-          deckCache[key] = copy;
-        }
-        return deckCache[key].pop();
-      }
-
-      // ================= 运行时状态 =================
+      // ================= 全局运行状态 =================
       let roomCode = DEFAULT_ROOM_CODE;
-      let userRole = 'player'; // 'player' | 'supervisor'
-      let modalDraftRole = 'player';
+      let userRole = 'player';
+      let modalRoleDraft = 'player';
       let activeTab = 'index';
       let selectedTrigger = '';
       let pendingClaimMilestone = null;
@@ -1931,16 +1967,45 @@
       let stateRewards = [];
       let rewardsCloudDegraded = false;
       let lastSyncTimeStr = '--:--:--';
+      let lastCloudDiag = { ok: false, code: 'INIT', raw: '尚未完成首次同步', advice: '' };
       let isSubmitting = false;
       let toastTimer = null;
 
       let breathInterval = null;
-      let breathRemainSec = 180;
+      let breathEndTime = 0;
+      let breathActive = false;
+
+      let mutationVersion = 0;
+      let lastGeneratedId = 0;
+      let lastRenderedDateStr = '';
+      let talkbackCount = 0;
+      const deckCache = {};
+
+      let pendingSync = {
+        recAdds: {},
+        recDeletes: {},
+        rewAdds: {},
+        rewPatches: {},
+        rewDeletes: {},
+        settingsDirty: false
+      };
 
       // ================= 本地日期与工具函数 =================
       function pad(n) { return n < 10 ? '0' + n : '' + n; }
       function formatLocalDate(d) {
         return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+      function parseLocalDateStr(str) {
+        const parts = String(str || '').split('-');
+        if (parts.length !== 3) return null;
+        const y = Number(parts[0]);
+        const m = Number(parts[1]);
+        const day = Number(parts[2]);
+        if (!y || !m || !day) return null;
+        return new Date(y, m - 1, day);
+      }
+      function shiftLocalDate(baseDate, deltaDays) {
+        return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + deltaDays);
       }
       function formatTime(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
       function formatFullTime(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
@@ -1950,82 +2015,260 @@
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function sanitizeRoomCode(raw) {
-        const cleaned = String(raw || '').trim().replace(/[^a-zA-Z0-9\-]/g, '');
-        return cleaned || DEFAULT_ROOM_CODE;
-      }
-
-      function sanitizeSettings(obj) {
-        const src = obj && typeof obj === 'object' ? obj : {};
-        return {
-          daily_limit: Math.max(1, parseInt(src.daily_limit != null ? src.daily_limit : src.dailyLimit, 10) || DEFAULT_SETTINGS.daily_limit),
-          baseline_daily: Math.max(1, parseInt(src.baseline_daily != null ? src.baseline_daily : src.baselineDaily, 10) || DEFAULT_SETTINGS.baseline_daily),
-          pack_price: Math.max(1, parseFloat(src.pack_price != null ? src.pack_price : src.packPrice) || DEFAULT_SETTINGS.pack_price),
-          pack_size: Math.max(1, parseInt(src.pack_size != null ? src.pack_size : src.packSize, 10) || DEFAULT_SETTINGS.pack_size)
-        };
-      }
-
-      function normalizeRecord(r) {
-        const id = Number(r.id);
-        const d = new Date(id || Date.now());
-        return {
-          id: id,
-          room_code: r.room_code || roomCode,
-          date_str: r.date_str || r.date || formatLocalDate(d),
-          time_str: r.time_str || r.time || formatTime(d),
-          hour: typeof r.hour === 'number' ? r.hour : d.getHours(),
-          trigger_tag: r.trigger_tag || r.trigger || '未标记'
-        };
-      }
-
-      function normalizeReward(r) {
-        const id = Number(r.id);
-        const d = r.created_at ? new Date(r.created_at) : new Date(id || Date.now());
-        return {
-          id: id,
-          room_code: r.room_code || roomCode,
-          reward_type: r.reward_type || 'zero_day',
-          title: r.title || formatLocalDate(d),
-          points: parseInt(r.points, 10) || 0,
-          status: r.status || 'valid',
-          note: r.note || '',
-          created_at: r.created_at || d.toISOString()
-        };
-      }
-
-      function parseNoteJson(noteStr) {
-        const raw = String(noteStr || '').trim();
-        if (!raw) return { wish: '', comment: '', range: '' };
-        if (raw.startsWith('{')) {
-          try {
-            const obj = JSON.parse(raw);
-            return {
-              wish: obj.wish || '',
-              comment: obj.comment || '',
-              range: obj.range || ''
-            };
-          } catch (e) {}
-        }
-        return { wish: raw, comment: '', range: '' };
-      }
-
-      function encodeNoteJson(wish, comment, range) {
-        return JSON.stringify({
-          wish: (wish || '').trim(),
-          comment: (comment || '').trim(),
-          range: (range || '').trim()
-        });
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function showToast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('shake');
+        void el.offsetWidth;
+        el.classList.add('shake');
+      }
+
+      function drawFromDeck(key, list) {
+        if (!Array.isArray(list) || list.length === 0) return '';
+        if (!deckCache[key] || deckCache[key].length === 0) {
+          const copy = list.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          deckCache[key] = copy;
+        }
+        return deckCache[key].pop();
+      }
+
+      function sanitizeRoomCode(raw) {
+        const cleaned = String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+        return cleaned || DEFAULT_ROOM_CODE;
+      }
+
+      function sanitizeSettings(raw) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        return {
+          daily_limit: Math.max(1, Math.round(Number(src.daily_limit) || DEFAULT_SETTINGS.daily_limit)),
+          baseline_daily: Math.max(1, Math.round(Number(src.baseline_daily) || DEFAULT_SETTINGS.baseline_daily)),
+          pack_price: Math.max(1, Number(src.pack_price) || DEFAULT_SETTINGS.pack_price),
+          pack_size: Math.max(1, Math.round(Number(src.pack_size) || DEFAULT_SETTINGS.pack_size))
+        };
+      }
+
+      function normalizeRecord(r) {
+        const src = r && typeof r === 'object' ? r : {};
+        const idNum = Number(src.id) || Date.now();
+        const fallbackDate = new Date(idNum);
+        const validDate = !isNaN(fallbackDate.getTime()) ? fallbackDate : new Date();
+        return {
+          id: idNum,
+          room_code: String(src.room_code || roomCode),
+          date_str: String(src.date_str || formatLocalDate(validDate)),
+          time_str: String(src.time_str || formatTime(validDate)),
+          hour: Number.isFinite(Number(src.hour)) ? Number(src.hour) : validDate.getHours(),
+          trigger_tag: String(src.trigger_tag || '闷声作大死')
+        };
+      }
+
+      function normalizeReward(w) {
+        const src = w && typeof w === 'object' ? w : {};
+        const idNum = Number(src.id) || Date.now();
+        return {
+          id: idNum,
+          room_code: String(src.room_code || roomCode),
+          reward_type: String(src.reward_type || ''),
+          title: String(src.title || ''),
+          points: Number(src.points) || 0,
+          status: String(src.status || 'valid'),
+          note: String(src.note || ''),
+          created_at: String(src.created_at || new Date(idNum).toISOString())
+        };
+      }
+
+      function encodeNoteJson(wish, comment, range) {
+        return JSON.stringify({
+          wish: String(wish || ''),
+          comment: String(comment || ''),
+          range: String(range || '')
+        });
+      }
+
+      function parseNoteJson(raw) {
+        if (!raw) return { wish: '', comment: '', range: '' };
+        try {
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj === 'object') {
+            return {
+              wish: String(obj.wish || ''),
+              comment: String(obj.comment || ''),
+              range: String(obj.range || '')
+            };
+          }
+        } catch (e) {}
+        return { wish: String(raw), comment: '', range: '' };
+      }
+
+      function formatDuration(ms) {
+        if (ms == null || !Number.isFinite(ms)) return '暂无抽烟记录';
+        const totalMin = Math.floor(ms / 60000);
+        if (totalMin < 1) return '不到 1 分钟';
+        const days = Math.floor(totalMin / 1440);
+        const hours = Math.floor((totalMin % 1440) / 60);
+        const mins = totalMin % 60;
+        if (days > 0) return days + ' 天 ' + hours + ' 小时';
+        if (hours > 0) return hours + ' 小时 ' + mins + ' 分钟';
+        return mins + ' 分钟';
+      }
+
+      function nextUniqueId() {
+        let maxId = lastGeneratedId;
+        for (let i = 0; i < stateRecords.length; i++) {
+          if (stateRecords[i].id > maxId) maxId = stateRecords[i].id;
+        }
+        for (let i = 0; i < stateRewards.length; i++) {
+          if (stateRewards[i].id > maxId) maxId = stateRewards[i].id;
+        }
+        const nowTs = Date.now();
+        lastGeneratedId = nowTs > maxId ? nowTs : maxId + 1;
+        return lastGeneratedId;
+      }
+
+      function createEmptyPendingSync() {
+        return {
+          recAdds: {},
+          recDeletes: {},
+          rewAdds: {},
+          rewPatches: {},
+          rewDeletes: {},
+          settingsDirty: false
+        };
+      }
+
+      function hasPendingChanges() {
+        return (
+          Object.keys(pendingSync.recAdds).length > 0 ||
+          Object.keys(pendingSync.recDeletes).length > 0 ||
+          Object.keys(pendingSync.rewAdds).length > 0 ||
+          Object.keys(pendingSync.rewPatches).length > 0 ||
+          Object.keys(pendingSync.rewDeletes).length > 0 ||
+          !!pendingSync.settingsDirty
+        );
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ms = timeoutMs || 15000;
+        if (typeof AbortController === 'undefined') {
+          return fetch(url, options);
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, ms);
+        try {
+          return await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function buildCloudDiagFromHttp(status, rawText) {
+        const snippet = (rawText || '').slice(0, 220);
+        const lower = snippet.toLowerCase();
+        if (lower.includes('42501') || lower.includes('row-level security') || lower.includes('permission denied')) {
+          return {
+            ok: false,
+            code: 'HTTP ' + status + '（数据库拒绝写入）',
+            raw: snippet,
+            advice: '数据库开启了 RLS 或缺少写入权限！请打开 Supabase 左侧 SQL Editor，运行关闭 RLS 和 grant 授权 SQL 即可立刻恢复云端写入。'
+          };
+        }
+        if (status === 401) {
+          return {
+            ok: false,
+            code: 'HTTP 401',
+            raw: snippet || 'Invalid API key / Unauthorized',
+            advice: '密钥或 RLS 权限校验未通过：请在 Supabase 的 SQL Editor 运行关闭 RLS 与 grant 权限语句，并核对 Publishable key。'
+          };
+        }
+        if (status === 403) {
+          return {
+            ok: false,
+            code: 'HTTP 403',
+            raw: snippet || 'Forbidden',
+            advice: '数据库表权限不足：请到 Supabase 的 SQL Editor 执行 alter table ... disable row level security 和 grant 授权语句。'
+          };
+        }
+        if (status === 404) {
+          return {
+            ok: false,
+            code: 'HTTP 404',
+            raw: snippet || 'Not Found',
+            advice: '找不到项目或数据表：请核对 Project URL 是否正确，以及 3 张表是否建在 public schema 下。'
+          };
+        }
+        return {
+          ok: false,
+          code: 'HTTP ' + status,
+          raw: snippet || '请求失败',
+          advice: '云端返回异常状态码，请把这段诊断信息截图发给我。'
+        };
+      }
+
+      function buildCloudDiagFromError(err) {
+        const msg = (err && err.message) ? String(err.message) : String(err || '未知错误');
+        if (err && err.name === 'AbortError') {
+          return {
+            ok: false,
+            code: '请求超时（15 秒）',
+            raw: '连接 ' + SUPABASE_URL + ' 超时',
+            advice: '当前手机网络访问 supabase.co 过慢或被拦截。国内网络建议切换 Wi-Fi / 流量、开启代理，或用 Cloudflare 免费反代中转即可全员免梯子直连。'
+          };
+        }
+        return {
+          ok: false,
+          code: '网络无法连通',
+          raw: msg,
+          advice: '浏览器无法连接到 supabase.co（常见于国内运营商拦截、未开代理，或项目处于暂停状态）。请切换网络/开启代理后点下方重试。'
+        };
+      }
+
+      function renderDiagModal() {
+        const box = document.getElementById('diag-detail-box');
+        const adviceEl = document.getElementById('diag-advice-box');
+        if (!box || !adviceEl) return;
+        const keyPreview = SUPABASE_ANON_KEY ? (SUPABASE_ANON_KEY.slice(0, 18) + '...') : '未配置';
+        const pendingCount = Object.keys(pendingSync.recAdds).length +
+          Object.keys(pendingSync.recDeletes).length +
+          Object.keys(pendingSync.rewAdds).length +
+          Object.keys(pendingSync.rewPatches).length +
+          Object.keys(pendingSync.rewDeletes).length +
+          (pendingSync.settingsDirty ? 1 : 0);
+
+        box.innerHTML =
+          '<div><strong>当前状态：</strong>' + escapeHtml(lastCloudDiag.ok ? '已连通云端' : ('连接失败（' + lastCloudDiag.code + '）')) + '</div>' +
+          '<div><strong>项目地址：</strong>' + escapeHtml(SUPABASE_URL) + '</div>' +
+          '<div><strong>密钥前缀：</strong>' + escapeHtml(keyPreview) + '</div>' +
+          '<div><strong>房间口令：</strong>' + escapeHtml(roomCode) + '</div>' +
+          '<div><strong>待补传操作：</strong>' + pendingCount + ' 条</div>' +
+          '<div><strong>上次成功：</strong>' + escapeHtml(lastSyncTimeStr) + '</div>' +
+          '<div><strong>详细信息：</strong>' + escapeHtml(lastCloudDiag.raw || '无') + '</div>';
+
+        if (lastCloudDiag.advice) {
+          adviceEl.textContent = lastCloudDiag.advice;
+          adviceEl.classList.remove('hidden');
+        } else {
+          adviceEl.classList.add('hidden');
+        }
       }
 
       function copyText(text) {
@@ -2035,6 +2278,7 @@
         textarea.style.position = 'fixed';
         textarea.style.top = '-9999px';
         textarea.style.left = '-9999px';
+        textarea.style.fontSize = '16px';
         document.body.appendChild(textarea);
         textarea.select();
         textarea.setSelectionRange(0, text.length);
@@ -2049,16 +2293,72 @@
         document.getElementById('sync-status-text').textContent = text;
       }
 
-      // ================= 本地缓存 =================
+      // ================= 口令与视角初始化 =================
+      function initRoomAndRole() {
+        let urlRoom = '';
+        let urlRole = '';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          urlRoom = params.get('room') || '';
+          urlRole = params.get('role') || '';
+        } catch (e) {}
+
+        let savedRoom = '';
+        let savedRole = '';
+        try {
+          savedRoom = localStorage.getItem(STORAGE_ROOM_KEY) || '';
+          savedRole = localStorage.getItem(STORAGE_ROLE_KEY) || '';
+        } catch (e) {}
+
+        roomCode = sanitizeRoomCode(urlRoom || savedRoom || DEFAULT_ROOM_CODE);
+        const rawRole = (urlRole || savedRole || 'player').toLowerCase();
+        userRole = rawRole === 'supervisor' ? 'supervisor' : 'player';
+        modalRoleDraft = userRole;
+
+        try {
+          localStorage.setItem(STORAGE_ROOM_KEY, roomCode);
+          localStorage.setItem(STORAGE_ROLE_KEY, userRole);
+        } catch (e) {}
+      }
+
+      function buildShareUrl(code, role) {
+        try {
+          const base = window.location.origin && window.location.origin !== 'null'
+            ? (window.location.origin + window.location.pathname)
+            : 'https://sheepchi.github.io/feigejieyan/';
+          return base + '?room=' + encodeURIComponent(code) + '&role=' + encodeURIComponent(role);
+        } catch (e) {
+          return '?room=' + encodeURIComponent(code) + '&role=' + encodeURIComponent(role);
+        }
+      }
+
+      function updateUrlQuery() {
+        try {
+          if (window.history && window.history.replaceState && window.location.protocol.startsWith('http')) {
+            const nextUrl = window.location.pathname + '?room=' + encodeURIComponent(roomCode) + '&role=' + encodeURIComponent(userRole);
+            window.history.replaceState(null, '', nextUrl);
+          }
+        } catch (e) {}
+      }
+
+      // ================= 本地缓存与离线待同步队列 =================
       function keyRec() { return 'feige_ms_rec_' + roomCode; }
       function keySet() { return 'feige_ms_set_' + roomCode; }
       function keyRew() { return 'feige_ms_rew_' + roomCode; }
+      function keyPending() { return 'feige_ms_pending_' + roomCode; }
+
+      function sortStateDesc() {
+        stateRecords.sort(function (a, b) { return b.id - a.id; });
+        stateRewards.sort(function (a, b) { return b.id - a.id; });
+      }
 
       function saveLocalCache() {
+        sortStateDesc();
         try {
           localStorage.setItem(keyRec(), JSON.stringify(stateRecords));
           localStorage.setItem(keySet(), JSON.stringify(stateSettings));
           localStorage.setItem(keyRew(), JSON.stringify(stateRewards));
+          localStorage.setItem(keyPending(), JSON.stringify(pendingSync));
         } catch (e) {}
       }
 
@@ -2075,479 +2375,615 @@
           const w = JSON.parse(localStorage.getItem(keyRew()) || '[]');
           stateRewards = Array.isArray(w) ? w.map(normalizeReward) : [];
         } catch (e) { stateRewards = []; }
+        try {
+          const p = JSON.parse(localStorage.getItem(keyPending()) || 'null');
+          pendingSync = Object.assign(createEmptyPendingSync(), p && typeof p === 'object' ? p : {});
+        } catch (e) { pendingSync = createEmptyPendingSync(); }
+        sortStateDesc();
       }
 
-      // ================= URL 与视角初始化 =================
-      function initRoomAndRole() {
-        const params = new URLSearchParams(window.location.search);
-        const urlRoom = params.get('room');
-        const urlRole = params.get('role');
+      // ================= 核心统计与里程碑核验计算 =================
+      function computeAllData() {
+        const now = new Date();
+        const todayStr = formatLocalDate(now);
+        const yesterdayStr = formatLocalDate(shiftLocalDate(now, -1));
+        const unitPrice = stateSettings.pack_price / Math.max(1, stateSettings.pack_size);
 
-        let savedRoom = '';
-        let savedRole = '';
-        try {
-          savedRoom = localStorage.getItem(STORAGE_ROOM_KEY) || '';
-          savedRole = localStorage.getItem(STORAGE_ROLE_KEY) || '';
-        } catch (e) {}
+        const countByDate = {};
+        const todayRecords = [];
+        let monthCount = 0;
+        const monthPrefix = todayStr.slice(0, 7);
 
-        roomCode = sanitizeRoomCode(urlRoom || savedRoom || DEFAULT_ROOM_CODE);
-        const rawRole = (urlRole || savedRole || 'player').toLowerCase();
-        userRole = (rawRole === 'supervisor' || rawRole === 'watcher') ? 'supervisor' : 'player';
+        const slotCounts = [
+          { label: '早晨 (05:00-11:59)', count: 0 },
+          { label: '午后 (12:00-17:59)', count: 0 },
+          { label: '晚间 (18:00-22:59)', count: 0 },
+          { label: '深夜 (23:00-04:59)', count: 0 }
+        ];
+        const triggerMap = {};
 
-        try {
-          localStorage.setItem(STORAGE_ROOM_KEY, roomCode);
-          localStorage.setItem(STORAGE_ROLE_KEY, userRole);
-        } catch (e) {}
-      }
+        for (let i = 0; i < stateRecords.length; i++) {
+          const r = stateRecords[i];
+          countByDate[r.date_str] = (countByDate[r.date_str] || 0) + 1;
+          if (r.date_str === todayStr) todayRecords.push(r);
+          if (r.date_str.slice(0, 7) === monthPrefix) monthCount++;
 
-      function updateUrlSafely() {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set('room', roomCode);
-          url.searchParams.set('role', userRole);
-          window.history.replaceState({}, '', url.toString());
-        } catch (e) {}
-      }
+          const h = r.hour;
+          if (h >= 5 && h <= 11) slotCounts[0].count++;
+          else if (h >= 12 && h <= 17) slotCounts[1].count++;
+          else if (h >= 18 && h <= 22) slotCounts[2].count++;
+          else slotCounts[3].count++;
 
-      function buildShareUrl(code, role) {
-        const clean = sanitizeRoomCode(code);
-        try {
-          return window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(clean) + '&role=' + role;
-        } catch (e) {
-          return '?room=' + encodeURIComponent(clean) + '&role=' + role;
+          const tag = r.trigger_tag || '闷声作大死';
+          triggerMap[tag] = (triggerMap[tag] || 0) + 1;
         }
+
+        const todayCount = todayRecords.length;
+        const todaySpent = todayCount * unitPrice;
+        const monthSpent = monthCount * unitPrice;
+
+        // 近 7 天与前 7 天
+        const last7Days = [];
+        let sumLast7 = 0;
+        let sumPrev7 = 0;
+        for (let offset = -6; offset <= 0; offset++) {
+          const d = shiftLocalDate(now, offset);
+          const ds = formatLocalDate(d);
+          const cnt = countByDate[ds] || 0;
+          sumLast7 += cnt;
+          last7Days.push({
+            dateStr: ds,
+            label: (d.getMonth() + 1) + '/' + d.getDate(),
+            count: cnt
+          });
+        }
+        for (let offset = -13; offset <= -7; offset++) {
+          const ds = formatLocalDate(shiftLocalDate(now, offset));
+          sumPrev7 += (countByDate[ds] || 0);
+        }
+        const avg7 = sumLast7 / 7;
+
+        // 核验零烟日集合：必须在 smoke_rewards 中有 valid 的 zero_day 且当日无抽烟记录
+        const verifiedZeroSet = new Set();
+        for (let i = 0; i < stateRewards.length; i++) {
+          const w = stateRewards[i];
+          if (w.reward_type === 'zero_day' && w.status === 'valid' && w.title) {
+            if ((countByDate[w.title] || 0) === 0) {
+              verifiedZeroSet.add(w.title);
+            }
+          }
+        }
+
+        const sortedZeroDates = Array.from(verifiedZeroSet).sort();
+        const totalZeroDays = sortedZeroDates.length;
+
+        // 计算历史最长连胜
+        let longestStreak = 0;
+        let longestRange = '暂无';
+        if (sortedZeroDates.length > 0) {
+          let runLen = 1;
+          let runStart = sortedZeroDates[0];
+          longestStreak = 1;
+          longestRange = runStart;
+
+          for (let i = 1; i < sortedZeroDates.length; i++) {
+            const prevD = parseLocalDateStr(sortedZeroDates[i - 1]);
+            const expectedNext = prevD ? formatLocalDate(shiftLocalDate(prevD, 1)) : '';
+            if (sortedZeroDates[i] === expectedNext) {
+              runLen++;
+            } else {
+              runLen = 1;
+              runStart = sortedZeroDates[i];
+            }
+            if (runLen >= longestStreak) {
+              longestStreak = runLen;
+              longestRange = runLen === 1 ? sortedZeroDates[i] : (runStart + ' ~ ' + sortedZeroDates[i]);
+            }
+          }
+        }
+
+        // 计算当前连续零烟天数
+        let currentStreak = 0;
+        if (todayCount === 0) {
+          let cursor = verifiedZeroSet.has(todayStr) ? now : shiftLocalDate(now, -1);
+          while (verifiedZeroSet.has(formatLocalDate(cursor))) {
+            currentStreak++;
+            cursor = shiftLocalDate(cursor, -1);
+          }
+        }
+
+        const zeroStats = {
+          verifiedZeroSet: verifiedZeroSet,
+          totalZeroDays: totalZeroDays,
+          currentStreak: currentStreak,
+          longestStreak: longestStreak,
+          longestRange: longestRange,
+          todayConfirmed: verifiedZeroSet.has(todayStr),
+          yesterdayCanMakeup: (countByDate[yesterdayStr] || 0) === 0 && !verifiedZeroSet.has(yesterdayStr)
+        };
+
+        // 4 档里程碑状态
+        const milestoneStates = MILESTONES.map(function (def) {
+          const curVal = def.metric === 'totalZero' ? totalZeroDays : longestStreak;
+          const qualified = curVal >= def.target;
+          const relatedRows = stateRewards.filter(function (w) { return w.reward_type === def.type; });
+          const activeRow = relatedRows.find(function (w) {
+            return w.status === 'done' || w.status === 'approved' || w.status === 'pending';
+          }) || null;
+          const lastRejected = relatedRows.find(function (w) {
+            return w.status === 'rejected' || w.status === 'void';
+          }) || null;
+
+          let phase = 'locked';
+          if (activeRow) phase = activeRow.status;
+          else if (qualified) phase = 'ready';
+
+          return {
+            def: def,
+            curVal: curVal,
+            qualified: qualified,
+            activeRow: activeRow,
+            lastRejected: lastRejected,
+            phase: phase
+          };
+        });
+
+        const doneCount = milestoneStates.filter(function (m) { return m.phase === 'done'; }).length;
+        const triggerList = Object.keys(triggerMap)
+          .map(function (k) { return { name: k, count: triggerMap[k] }; })
+          .sort(function (a, b) { return b.count - a.count; });
+
+        return {
+          now: now,
+          todayStr: todayStr,
+          yesterdayStr: yesterdayStr,
+          unitPrice: unitPrice,
+          countByDate: countByDate,
+          todayRecords: todayRecords,
+          todayCount: todayCount,
+          todaySpent: todaySpent,
+          monthCount: monthCount,
+          monthSpent: monthSpent,
+          last7Days: last7Days,
+          sumLast7: sumLast7,
+          sumPrev7: sumPrev7,
+          avg7: avg7,
+          slotCounts: slotCounts,
+          triggerList: triggerList,
+          zeroStats: zeroStats,
+          milestoneStates: milestoneStates,
+          doneCount: doneCount
+        };
       }
 
-      // ================= Supabase API 封装 =================
-      async function fetchAllFromSupabase(showFeedback) {
-        setSyncBadge('syncing', '同步中...');
+      // ================= Supabase API 封装（防竞态覆盖 + 断网补传） =================
+      async function flushPendingSync() {
         const encRoom = encodeURIComponent(roomCode);
-        const recUrl = `${SUPABASE_URL}/rest/v1/smoke_records?room_code=eq.${encRoom}&order=id.desc`;
-        const setUrl = `${SUPABASE_URL}/rest/v1/smoke_settings?room_code=eq.${encRoom}&limit=1`;
-        const rewUrl = `${SUPABASE_URL}/rest/v1/smoke_rewards?room_code=eq.${encRoom}&order=id.desc`;
+        let changed = false;
+
+        // 1. 补传本地新增的抽烟记录
+        const recAddIds = Object.keys(pendingSync.recAdds);
+        for (let i = 0; i < recAddIds.length; i++) {
+          const id = recAddIds[i];
+          const row = pendingSync.recAdds[id];
+          if (!row) continue;
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_records?on_conflict=id', {
+              method: 'POST',
+              headers: getHeaders({ 'Prefer': 'resolution=ignore-duplicates,return=minimal' }),
+              body: JSON.stringify(row)
+            });
+            if (res.ok) {
+              delete pendingSync.recAdds[id];
+              changed = true;
+            } else {
+              let errText = '';
+              try { errText = await res.text(); } catch (err) {}
+              lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            }
+          } catch (e) {
+            lastCloudDiag = buildCloudDiagFromError(e);
+          }
+        }
+
+        // 2. 补传本地删除的抽烟记录
+        const recDelIds = Object.keys(pendingSync.recDeletes);
+        for (let i = 0; i < recDelIds.length; i++) {
+          const id = recDelIds[i];
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_records?id=eq.' + id + '&room_code=eq.' + encRoom, {
+              method: 'DELETE',
+              headers: getHeaders()
+            });
+            if (res.ok) {
+              delete pendingSync.recDeletes[id];
+              changed = true;
+            }
+          } catch (e) {}
+        }
+
+        // 3. 补传设置
+        if (pendingSync.settingsDirty) {
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_settings?on_conflict=room_code', {
+              method: 'POST',
+              headers: getHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+              body: JSON.stringify({
+                room_code: roomCode,
+                daily_limit: stateSettings.daily_limit,
+                baseline_daily: stateSettings.baseline_daily,
+                pack_price: stateSettings.pack_price,
+                pack_size: stateSettings.pack_size,
+                updated_at: new Date().toISOString()
+              })
+            });
+            if (res.ok) {
+              pendingSync.settingsDirty = false;
+              changed = true;
+            }
+          } catch (e) {}
+        }
+
+        // 4. 补传赏单/零烟新增
+        const rewAddIds = Object.keys(pendingSync.rewAdds);
+        for (let i = 0; i < rewAddIds.length; i++) {
+          const id = rewAddIds[i];
+          const row = pendingSync.rewAdds[id];
+          if (!row) continue;
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_rewards?on_conflict=id', {
+              method: 'POST',
+              headers: getHeaders({ 'Prefer': 'resolution=ignore-duplicates,return=minimal' }),
+              body: JSON.stringify(row)
+            });
+            if (res.ok) {
+              delete pendingSync.rewAdds[id];
+              changed = true;
+            }
+          } catch (e) {}
+        }
+
+        // 5. 补传赏单状态变更
+        const rewPatchIds = Object.keys(pendingSync.rewPatches);
+        for (let i = 0; i < rewPatchIds.length; i++) {
+          const id = rewPatchIds[i];
+          const patchBody = pendingSync.rewPatches[id];
+          if (!patchBody) continue;
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_rewards?id=eq.' + id + '&room_code=eq.' + encRoom, {
+              method: 'PATCH',
+              headers: getHeaders({ 'Prefer': 'return=minimal' }),
+              body: JSON.stringify(patchBody)
+            });
+            if (res.ok) {
+              delete pendingSync.rewPatches[id];
+              changed = true;
+            }
+          } catch (e) {}
+        }
+
+        // 6. 补传赏单删除
+        const rewDelIds = Object.keys(pendingSync.rewDeletes);
+        for (let i = 0; i < rewDelIds.length; i++) {
+          const id = rewDelIds[i];
+          try {
+            const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_rewards?id=eq.' + id + '&room_code=eq.' + encRoom, {
+              method: 'DELETE',
+              headers: getHeaders()
+            });
+            if (res.ok) {
+              delete pendingSync.rewDeletes[id];
+              changed = true;
+            }
+          } catch (e) {}
+        }
+
+        if (changed) saveLocalCache();
+      }
+
+      function mergeRemoteRecords(remoteList) {
+        const map = new Map();
+        (Array.isArray(remoteList) ? remoteList : []).forEach(function (r) {
+          const norm = normalizeRecord(r);
+          if (!pendingSync.recDeletes[norm.id]) {
+            map.set(norm.id, norm);
+          }
+        });
+        Object.keys(pendingSync.recAdds).forEach(function (id) {
+          const localRow = pendingSync.recAdds[id];
+          if (localRow && !pendingSync.recDeletes[localRow.id]) {
+            map.set(localRow.id, normalizeRecord(localRow));
+          }
+        });
+        return Array.from(map.values()).sort(function (a, b) { return b.id - a.id; });
+      }
+
+      function mergeRemoteRewards(remoteList) {
+        const map = new Map();
+        (Array.isArray(remoteList) ? remoteList : []).forEach(function (w) {
+          const norm = normalizeReward(w);
+          if (!pendingSync.rewDeletes[norm.id]) {
+            map.set(norm.id, norm);
+          }
+        });
+        Object.keys(pendingSync.rewAdds).forEach(function (id) {
+          const localRow = pendingSync.rewAdds[id];
+          if (localRow && !pendingSync.rewDeletes[localRow.id]) {
+            map.set(localRow.id, normalizeReward(localRow));
+          }
+        });
+        Object.keys(pendingSync.rewPatches).forEach(function (id) {
+          const numId = Number(id);
+          if (map.has(numId)) {
+            Object.assign(map.get(numId), pendingSync.rewPatches[id]);
+          }
+        });
+        return Array.from(map.values()).sort(function (a, b) { return b.id - a.id; });
+      }
+
+      async function fetchAllFromSupabase(showFeedback) {
+        const reqRoom = roomCode;
+        setSyncBadge('syncing', '同步中...');
+
+        await flushPendingSync();
+        if (reqRoom !== roomCode) return;
+
+        const startVer = mutationVersion;
+        const encRoom = encodeURIComponent(reqRoom);
+        const recUrl = SUPABASE_URL + '/rest/v1/smoke_records?room_code=eq.' + encRoom + '&order=id.desc';
+        const setUrl = SUPABASE_URL + '/rest/v1/smoke_settings?room_code=eq.' + encRoom + '&limit=1';
+        const rewUrl = SUPABASE_URL + '/rest/v1/smoke_rewards?room_code=eq.' + encRoom + '&order=id.desc';
 
         let coreOk = false;
+        let recData = null;
+        let setData = null;
+        let rewData = null;
+        let rewOk = false;
+        let coreDiag = null;
+
         try {
           const [recRes, setRes] = await Promise.all([
-            fetch(recUrl, { method: 'GET', headers: getHeaders() }),
-            fetch(setUrl, { method: 'GET', headers: getHeaders() })
+            fetchWithTimeout(recUrl, { method: 'GET', headers: getHeaders() }),
+            fetchWithTimeout(setUrl, { method: 'GET', headers: getHeaders() })
           ]);
-          if (!recRes.ok || !setRes.ok) throw new Error('core fetch failed');
-          const recData = await recRes.json();
-          const setData = await setRes.json();
-          stateRecords = Array.isArray(recData) ? recData.map(normalizeRecord) : [];
-          stateSettings = (Array.isArray(setData) && setData.length > 0)
-            ? sanitizeSettings(setData[0])
-            : Object.assign({}, DEFAULT_SETTINGS);
-          coreOk = true;
+          if (!recRes.ok || !setRes.ok) {
+            const badRes = !recRes.ok ? recRes : setRes;
+            let errText = '';
+            try { errText = await badRes.text(); } catch (e) {}
+            coreDiag = buildCloudDiagFromHttp(badRes.status, errText);
+            coreOk = false;
+          } else {
+            recData = await recRes.json();
+            setData = await setRes.json();
+            coreOk = true;
+          }
         } catch (e) {
-          loadLocalCache();
+          coreDiag = buildCloudDiagFromError(e);
+          coreOk = false;
         }
 
         try {
-          const rewRes = await fetch(rewUrl, { method: 'GET', headers: getHeaders() });
+          const rewRes = await fetchWithTimeout(rewUrl, { method: 'GET', headers: getHeaders() });
           if (!rewRes.ok) throw new Error('rewards fetch ' + rewRes.status);
-          const rewData = await rewRes.json();
-          stateRewards = Array.isArray(rewData) ? rewData.map(normalizeReward) : [];
-          rewardsCloudDegraded = false;
+          rewData = await rewRes.json();
+          rewOk = true;
         } catch (e) {
-          rewardsCloudDegraded = true;
-          try {
-            const cachedW = JSON.parse(localStorage.getItem(keyRew()) || '[]');
-            stateRewards = Array.isArray(cachedW) ? cachedW.map(normalizeReward) : [];
-          } catch (err) { stateRewards = []; }
+          rewOk = false;
+        }
+
+        if (reqRoom !== roomCode || mutationVersion !== startVer) {
+          renderAll();
+          return;
+        }
+
+        if (coreOk) {
+          stateRecords = mergeRemoteRecords(recData);
+          if (!pendingSync.settingsDirty) {
+            stateSettings = (Array.isArray(setData) && setData.length > 0)
+              ? sanitizeSettings(setData[0])
+              : Object.assign({}, DEFAULT_SETTINGS);
+          }
+          rewardsCloudDegraded = !rewOk;
+          if (rewOk) {
+            stateRewards = mergeRemoteRewards(rewData);
+          }
+          lastCloudDiag = {
+            ok: true,
+            code: 'HTTP 200',
+            raw: rewardsCloudDegraded ? '主表已连通，但 smoke_rewards 暂不可用' : '3 张云端表均已正常读写',
+            advice: rewardsCloudDegraded ? '请在 Supabase SQL Editor 确认 smoke_rewards 表已关闭 RLS 并完成授权。' : ''
+          };
+        } else {
+          if (coreDiag) lastCloudDiag = coreDiag;
+          if (rewOk) {
+            stateRewards = mergeRemoteRewards(rewData);
+            rewardsCloudDegraded = false;
+          } else {
+            rewardsCloudDegraded = true;
+          }
         }
 
         saveLocalCache();
         if (coreOk) {
           lastSyncTimeStr = formatFullTime(new Date());
-          setSyncBadge('online', rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步');
+          if (hasPendingChanges()) {
+            setSyncBadge('offline', '待补传云端');
+          } else {
+            setSyncBadge('online', rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步');
+          }
           if (showFeedback) showToast('已刷新云端最新数据');
         } else {
           setSyncBadge('offline', '本地模式');
-          if (showFeedback) showToast('云端暂不可用，当前显示本地数据');
+          if (showFeedback) showToast('连接失败：' + (lastCloudDiag.code || '本地模式'));
         }
+        renderDiagModal();
         renderAll();
       }
 
       async function pushRewardRow(row) {
+        mutationVersion++;
         stateRewards.unshift(row);
+        pendingSync.rewAdds[row.id] = row;
+        delete pendingSync.rewDeletes[row.id];
         saveLocalCache();
         renderAll();
         try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/smoke_rewards`, {
+          const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_rewards', {
             method: 'POST',
-            headers: getHeaders({ 'Prefer': 'return=representation' }),
+            headers: getHeaders({ 'Prefer': 'return=minimal' }),
             body: JSON.stringify(row)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (err) {}
+            lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            throw new Error(lastCloudDiag.code);
+          }
+          delete pendingSync.rewAdds[row.id];
           rewardsCloudDegraded = false;
+          saveLocalCache();
           lastSyncTimeStr = formatFullTime(new Date());
-          setSyncBadge('online', '云端已同步');
+          setSyncBadge(hasPendingChanges() ? 'offline' : 'online', hasPendingChanges() ? '待补传云端' : '云端已同步');
+          renderDiagModal();
           renderAll();
           return true;
         } catch (e) {
+          if (!lastCloudDiag || lastCloudDiag.ok) lastCloudDiag = buildCloudDiagFromError(e);
           rewardsCloudDegraded = true;
-          setSyncBadge('offline', '本地模式');
+          setSyncBadge('offline', '本地暂存');
+          renderDiagModal();
           renderAll();
           return false;
         }
       }
 
       async function patchRewardRow(id, patchBody) {
+        mutationVersion++;
         const target = stateRewards.find(function (w) { return w.id === id; });
         if (target) Object.assign(target, patchBody);
+        if (pendingSync.rewAdds[id]) {
+          Object.assign(pendingSync.rewAdds[id], patchBody);
+        } else {
+          pendingSync.rewPatches[id] = Object.assign({}, pendingSync.rewPatches[id] || {}, patchBody);
+        }
         saveLocalCache();
         renderAll();
         try {
-          const url = `${SUPABASE_URL}/rest/v1/smoke_rewards?id=eq.${id}&room_code=eq.${encodeURIComponent(roomCode)}`;
-          const res = await fetch(url, {
+          const url = SUPABASE_URL + '/rest/v1/smoke_rewards?id=eq.' + id + '&room_code=eq.' + encodeURIComponent(roomCode);
+          const res = await fetchWithTimeout(url, {
             method: 'PATCH',
-            headers: getHeaders(),
+            headers: getHeaders({ 'Prefer': 'return=minimal' }),
             body: JSON.stringify(patchBody)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (err) {}
+            lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            throw new Error(lastCloudDiag.code);
+          }
+          delete pendingSync.rewPatches[id];
           rewardsCloudDegraded = false;
+          saveLocalCache();
           lastSyncTimeStr = formatFullTime(new Date());
-          setSyncBadge('online', '云端已同步');
+          setSyncBadge(hasPendingChanges() ? 'offline' : 'online', hasPendingChanges() ? '待补传云端' : '云端已同步');
+          renderDiagModal();
           return true;
         } catch (e) {
+          if (!lastCloudDiag || lastCloudDiag.ok) lastCloudDiag = buildCloudDiagFromError(e);
           rewardsCloudDegraded = true;
+          renderDiagModal();
           return false;
         }
       }
 
       async function deleteRewardRow(id) {
+        mutationVersion++;
         stateRewards = stateRewards.filter(function (w) { return w.id !== id; });
+        delete pendingSync.rewAdds[id];
+        delete pendingSync.rewPatches[id];
+        pendingSync.rewDeletes[id] = true;
         saveLocalCache();
         renderAll();
         try {
-          const url = `${SUPABASE_URL}/rest/v1/smoke_rewards?id=eq.${id}&room_code=eq.${encodeURIComponent(roomCode)}`;
-          const res = await fetch(url, { method: 'DELETE', headers: getHeaders() });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const url = SUPABASE_URL + '/rest/v1/smoke_rewards?id=eq.' + id + '&room_code=eq.' + encodeURIComponent(roomCode);
+          const res = await fetchWithTimeout(url, { method: 'DELETE', headers: getHeaders() });
+          if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (err) {}
+            lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            throw new Error(lastCloudDiag.code);
+          }
+          delete pendingSync.rewDeletes[id];
           rewardsCloudDegraded = false;
+          saveLocalCache();
+          renderDiagModal();
           return true;
         } catch (e) {
+          if (!lastCloudDiag || lastCloudDiag.ok) lastCloudDiag = buildCloudDiagFromError(e);
           rewardsCloudDegraded = true;
+          renderDiagModal();
           return false;
         }
       }
 
-      // ================= 核心统计与连胜引擎 =================
-      function formatDuration(ms) {
-        if (ms == null) return '暂无抽烟记录';
-        if (ms < 60000) return '刚灭不到 1 分钟';
-        const totalMin = Math.floor(ms / 60000);
-        const days = Math.floor(totalMin / 1440);
-        const hours = Math.floor((totalMin % 1440) / 60);
-        const mins = totalMin % 60;
-        if (days > 0) return days + ' 天 ' + hours + ' 小时';
-        if (hours > 0) return hours + ' 小时 ' + mins + ' 分钟';
-        return mins + ' 分钟';
-      }
-
-      function computeZeroDayStats(countByDate, rewards, now) {
-        const todayStr = formatLocalDate(now);
-        const validSet = new Set();
-
-        rewards.forEach(function (w) {
-          if (w.reward_type === 'zero_day' && w.status === 'valid') {
-            const dStr = String(w.title || '').slice(0, 10);
-            if (/^\d{4}-\d{2}-\d{2}$/.test(dStr) && (countByDate[dStr] || 0) === 0) {
-              validSet.add(dStr);
-            }
-          }
-        });
-
-        const sortedDates = Array.from(validSet).sort();
-
-        // 计算历史最长连续核验零烟天数及对应日期范围
-        let longestStreak = 0;
-        let longestRange = '';
-        let runLen = 0;
-        let runStart = '';
-        let prevTime = null;
-
-        sortedDates.forEach(function (dStr) {
-          const parts = dStr.split('-');
-          const t = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getTime();
-          if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
-            runLen++;
-          } else {
-            runLen = 1;
-            runStart = dStr;
-          }
-          if (runLen >= longestStreak) {
-            longestStreak = runLen;
-            longestRange = runStart + ' 至 ' + dStr;
-          }
-          prevTime = t;
-        });
-
-        // 计算当前连续零烟天数（从今天或昨天向前连续）
-        let currentStreak = 0;
-        let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const todayConfirmed = validSet.has(todayStr);
-
-        if (!todayConfirmed) {
-          // 若今天已破戒则当前连胜直接为 0；若今天未抽也未确认，则从昨天起算当前连胜
-          if ((countByDate[todayStr] || 0) > 0) {
-            currentStreak = 0;
-            cursor = null;
-          } else {
-            cursor = new Date(cursor.getTime() - 86400000);
-          }
-        }
-
-        if (cursor) {
-          while (validSet.has(formatLocalDate(cursor))) {
-            currentStreak++;
-            cursor = new Date(cursor.getTime() - 86400000);
-          }
-        }
-
-        return {
-          validSet: validSet,
-          sortedDates: sortedDates,
-          totalZeroDays: sortedDates.length,
-          currentStreak: currentStreak,
-          longestStreak: longestStreak,
-          longestRange: longestRange,
-          todayConfirmed: todayConfirmed
-        };
-      }
-
-      function computeAllData() {
-        const records = stateRecords;
-        const settings = stateSettings;
-        const rewards = stateRewards;
-        const unitPrice = settings.pack_price / (settings.pack_size || 20);
-        const now = new Date();
-        const todayStr = formatLocalDate(now);
-        const yesterdayStr = formatLocalDate(new Date(now.getTime() - 86400000));
-        const monthPrefix = todayStr.slice(0, 7);
-
-        const countByDate = {};
-        let monthTotal = 0;
-        records.forEach(function (r) {
-          countByDate[r.date_str] = (countByDate[r.date_str] || 0) + 1;
-          if (r.date_str.startsWith(monthPrefix)) monthTotal++;
-        });
-
-        const todayCount = countByDate[todayStr] || 0;
-        const todaySpent = (todayCount * unitPrice).toFixed(2);
-        const monthSpent = (monthTotal * unitPrice).toFixed(1);
-
-        const zeroStats = computeZeroDayStats(countByDate, rewards, now);
-
-        // 近 7 天与前 7 天
-        const last7Dates = [];
-        const prev7Dates = [];
-        for (let i = 6; i >= 0; i--) last7Dates.push(formatLocalDate(new Date(now.getTime() - i * 86400000)));
-        for (let i = 13; i >= 7; i--) prev7Dates.push(formatLocalDate(new Date(now.getTime() - i * 86400000)));
-
-        const last7Counts = last7Dates.map(function (d) { return countByDate[d] || 0; });
-        const last7Total = last7Counts.reduce(function (a, b) { return a + b; }, 0);
-        const prev7Total = prev7Dates.reduce(function (s, d) { return s + (countByDate[d] || 0); }, 0);
-        const avg7 = (last7Total / 7).toFixed(1);
-
-        let trendText = '数据积累中';
-        let trendType = 'neutral';
-        if (prev7Total > 0) {
-          const rate = Math.round(((last7Total - prev7Total) / prev7Total) * 100);
-          if (rate < 0) { trendText = '下降 ' + Math.abs(rate) + '%'; trendType = 'good'; }
-          else if (rate > 0) { trendText = '上升 ' + rate + '%'; trendType = 'warn'; }
-          else { trendText = '持平'; }
-        }
-
-        const maxBar = Math.max.apply(null, [settings.daily_limit, 5].concat(last7Counts));
-        const trendBars = last7Dates.map(function (d) {
-          const c = countByDate[d] || 0;
-          const isZeroVerified = zeroStats.validSet.has(d);
-          return {
-            date: d,
-            label: d.slice(5),
-            count: c,
-            isZeroVerified: isZeroVerified,
-            isOver: c > settings.daily_limit,
-            heightPercent: c === 0 ? (isZeroVerified ? 8 : 3) : Math.max(Math.round((c / maxBar) * 100), 10)
-          };
-        });
-
-        // 时段分布
-        const slotDefs = [
-          { label: '上午 (06-11点)', min: 6, max: 11, count: 0 },
-          { label: '午间 (12-14点)', min: 12, max: 14, count: 0 },
-          { label: '下午 (15-18点)', min: 15, max: 18, count: 0 },
-          { label: '晚间 (19-23点)', min: 19, max: 23, count: 0 },
-          { label: '深夜 (00-05点)', min: 0, max: 5, count: 0 }
-        ];
-        records.forEach(function (r) {
-          const s = slotDefs.find(function (x) { return r.hour >= x.min && r.hour <= x.max; });
-          if (s) s.count++;
-        });
-        const totalRecs = records.length || 1;
-        const timeSlots = slotDefs.map(function (s) {
-          return { label: s.label, count: s.count, percent: records.length ? Math.round((s.count / totalRecs) * 100) : 0 };
-        });
-
-        // 诱因分布
-        const triggerMap = {};
-        records.forEach(function (r) {
-          const t = r.trigger_tag || '未标记';
-          triggerMap[t] = (triggerMap[t] || 0) + 1;
-        });
-        const triggerStats = Object.keys(triggerMap)
-          .map(function (k) {
-            return { name: k, count: triggerMap[k], percent: Math.round((triggerMap[k] / totalRecs) * 100) };
-          })
-          .sort(function (a, b) { return b.count - a.count; });
-
-        // 4 档里程碑状态计算
-        const activeStatuses = ['pending', 'approved', 'done'];
-        const milestoneStates = MILESTONES.map(function (ms) {
-          const allForType = rewards.filter(function (w) { return w.reward_type === ms.type; });
-          const activeRow = allForType.find(function (w) { return activeStatuses.indexOf(w.status) !== -1; }) || null;
-          const currentVal = ms.metric === 'totalZero' ? zeroStats.totalZeroDays : zeroStats.longestStreak;
-          const qualified = currentVal >= ms.target;
-          return {
-            def: ms,
-            activeRow: activeRow,
-            currentVal: currentVal,
-            qualified: qualified
-          };
-        });
-
-        const claimedOrApprovedCount = milestoneStates.filter(function (m) { return !!m.activeRow; }).length;
-        const doneCount = milestoneStates.filter(function (m) { return m.activeRow && m.activeRow.status === 'done'; }).length;
-        const pendingCount = milestoneStates.filter(function (m) { return m.activeRow && m.activeRow.status === 'pending'; }).length;
-        const readyToClaimCount = milestoneStates.filter(function (m) { return !m.activeRow && m.qualified; }).length;
-
-        const canMakeupYesterday = (countByDate[yesterdayStr] || 0) === 0 && !zeroStats.validSet.has(yesterdayStr);
-
-        // 历史申领与核销记录
-        const milestoneHistory = rewards.filter(function (w) {
-          return w.reward_type && w.reward_type.startsWith('milestone_');
-        });
-
-        // 近 14 天日历
-        const last14Calendar = [];
-        for (let i = 13; i >= 0; i--) {
-          const dStr = formatLocalDate(new Date(now.getTime() - i * 86400000));
-          last14Calendar.push({
-            date: dStr,
-            short: dStr.slice(5),
-            count: countByDate[dStr] || 0,
-            zeroVerified: zeroStats.validSet.has(dStr)
-          });
-        }
-
-        // 然总毒舌诊断与控烟建议
-        const adviceList = [];
-        if (records.length === 0) {
-          adviceList.push('飞哥目前履历清白，然总暂时挑不出毛病。记得每天睡前点一下零烟确认，4 档大礼稳稳拿下！');
-        } else {
-          const topSlot = timeSlots.slice().sort(function (a, b) { return b.count - a.count; })[0];
-          if (topSlot && topSlot.count > 0) {
-            adviceList.push('然总查岗发现你的嘴瘾高发期在「' + topSlot.label + '」（占比 ' + topSlot.percent + '%），这会儿提前喝水或用 3 分钟呼吸急救顶过去。');
-          }
-          if (triggerStats.length > 0 && triggerStats[0].name !== '未标记') {
-            adviceList.push('头号破戒诱因是「' + triggerStats[0].name + '」（' + triggerStats[0].count + ' 次）。避开这个场景，连胜天数立刻起飞。');
-          }
-          adviceList.push('当前连续零烟 ' + zeroStats.currentStreak + ' 天，历史最长 ' + zeroStats.longestStreak + ' 天，已解锁进度 ' + claimedOrApprovedCount + '/4 档。' +
-            (doneCount === 4 ? '4 档全通毕业，然总正式退位！' : '别让然总钱包太安逸，继续冲下一档里程碑！'));
-        }
-
-        return {
-          todayStr, yesterdayStr, todayCount, todaySpent, monthTotal, monthSpent,
-          avg7, trendText, trendType, trendBars, timeSlots, triggerStats, adviceList,
-          settings, unitPrice, countByDate,
-          sinceLastMs: records.length ? Math.max(0, Date.now() - records[0].id) : null,
-          zeroStats, milestoneStates, claimedOrApprovedCount, doneCount,
-          pendingCount, readyToClaimCount, canMakeupYesterday, milestoneHistory, last14Calendar
-        };
-      }
-
-      // ================= 弹窗反馈 =================
-      function pickRoastQuote(todayCount, triggerTag, prevRecordMs, nowHour, isSelfDestruct) {
-        const limit = stateSettings.daily_limit;
-        if (isSelfDestruct) {
-          return { tag: '装逼翻车', severe: true, text: drawFromDeck('selfDestruct', ROAST_POOLS.selfDestruct) };
-        }
-        if (todayCount > limit) {
-          return { tag: '超标处刑', severe: true, text: drawFromDeck('overLimit', ROAST_POOLS.overLimit) };
-        }
-        if (nowHour >= 0 && nowHour <= 5) {
-          return { tag: '深夜补刀', severe: true, text: drawFromDeck('lateNight', ROAST_POOLS.lateNight) };
-        }
-        if (triggerTag && ROAST_POOLS.byTrigger[triggerTag]) {
-          return { tag: '精准点草', severe: false, text: drawFromDeck('trig_' + triggerTag, ROAST_POOLS.byTrigger[triggerTag]) };
-        }
-        if (todayCount === 1 && nowHour >= 6) {
-          return { tag: '首根破防', severe: false, text: drawFromDeck('firstToday', ROAST_POOLS.firstToday) };
-        }
-        if (prevRecordMs != null && prevRecordMs < 30 * 60 * 1000) {
-          return { tag: '短时连抽', severe: false, text: drawFromDeck('rapid', ROAST_POOLS.rapid) };
-        }
-        return { tag: '然总重锤', severe: false, text: drawFromDeck('regular', ROAST_POOLS.regular) };
-      }
-
+      // ================= 然总训话 / 夸奖弹窗 =================
       function showFeedbackModal(opts) {
-        const modal = document.getElementById('feedback-modal');
+        talkbackCount = 0;
         const box = document.getElementById('feedback-modal-box');
         const top = document.getElementById('feedback-modal-top');
-        const quote = document.getElementById('feedback-modal-quote');
-        const summaryLine = document.getElementById('feedback-summary-line');
-        const voidAlert = document.getElementById('feedback-void-alert');
+        const titleEl = document.getElementById('feedback-modal-title');
+        const tagEl = document.getElementById('feedback-modal-tag');
+        const voidEl = document.getElementById('feedback-void-alert');
+        const quoteEl = document.getElementById('feedback-modal-quote');
+        const summaryEl = document.getElementById('feedback-summary-line');
+        const l1 = document.getElementById('feedback-stat-label-1');
         const v1 = document.getElementById('feedback-stat-val-1');
+        const l2 = document.getElementById('feedback-stat-label-2');
         const v2 = document.getElementById('feedback-stat-val-2');
-        const btnClose = document.getElementById('btn-close-feedback');
-        const btnTalkback = document.getElementById('btn-talkback-roast');
+        const talkBtn = document.getElementById('btn-talkback-roast');
+        const closeBtn = document.getElementById('btn-close-feedback');
 
-        const isRoast = opts.mode === 'roast';
-        const isSevere = isRoast && !!opts.severe;
-        box.className = 'feedback-modal-box ' + (isSevere ? 'roast-severe' : (isRoast ? 'roast' : 'praise'));
-        top.className = 'feedback-top ' + (isSevere ? 'roast-severe' : (isRoast ? 'roast' : 'praise'));
-        quote.className = 'feedback-quote ' + (isRoast ? 'roast' : 'praise');
-        v1.className = 'feedback-stat-num ' + (isRoast ? 'roast' : 'praise');
-        v2.className = 'feedback-stat-num ' + (isRoast ? 'roast' : 'praise');
-        btnClose.className = isRoast ? 'btn-danger-main' : 'btn-primary-green';
-        btnClose.style.flex = '1.2';
-        btnTalkback.classList.toggle('hidden', !isRoast);
+        const isPraise = opts.mode === 'praise';
+        const isSevere = opts.mode === 'roast-severe';
 
-        document.getElementById('feedback-modal-title').textContent = opts.title;
-        document.getElementById('feedback-modal-tag').textContent = opts.tag;
-        quote.textContent = opts.quote;
+        box.className = 'feedback-modal-box ' + (isPraise ? 'praise' : (isSevere ? 'roast-severe' : 'roast'));
+        top.className = 'feedback-top ' + (isPraise ? 'praise' : (isSevere ? 'roast-severe' : 'roast'));
+        quoteEl.className = 'feedback-quote ' + (isPraise ? 'praise' : 'roast');
+        v1.className = 'feedback-stat-num ' + (isPraise ? 'praise' : 'roast');
+        v2.className = 'feedback-stat-num ' + (isPraise ? 'praise' : 'roast');
 
-        if (opts.summary) {
-          summaryLine.textContent = opts.summary;
-          summaryLine.classList.remove('hidden');
-        } else {
-          summaryLine.classList.add('hidden');
-        }
+        titleEl.textContent = opts.title || (isPraise ? '然总别扭夸奖' : '然总训话');
+        tagEl.textContent = opts.tag || (isPraise ? '难得自律' : '日常开喷');
+        quoteEl.textContent = opts.quote || '';
+        summaryEl.textContent = opts.summary || '';
+        l1.textContent = opts.stat1Label || '今日已抽';
+        v1.textContent = opts.stat1Val || '0 根';
+        l2.textContent = opts.stat2Label || '当前连胜';
+        v2.textContent = opts.stat2Val || '0 天';
 
         if (opts.voidAlert) {
-          voidAlert.textContent = opts.voidAlert;
-          voidAlert.classList.remove('hidden');
+          voidEl.textContent = opts.voidAlert;
+          voidEl.classList.remove('hidden');
         } else {
-          voidAlert.classList.add('hidden');
+          voidEl.classList.add('hidden');
         }
 
-        document.getElementById('feedback-stat-label-1').textContent = opts.stat1Label;
-        v1.textContent = opts.stat1Val;
-        document.getElementById('feedback-stat-label-2').textContent = opts.stat2Label;
-        v2.textContent = opts.stat2Val;
-        btnClose.textContent = opts.btnText;
-
-        modal.classList.remove('hidden');
-        if (isRoast) {
-          box.classList.remove('shake');
-          void box.offsetWidth;
-          box.classList.add('shake');
+        if (isPraise) {
+          talkBtn.classList.add('hidden');
+          closeBtn.className = 'btn-primary-green';
+          closeBtn.style.flex = '1';
+        } else {
+          talkBtn.classList.remove('hidden');
+          closeBtn.className = 'btn-danger-main';
+          closeBtn.style.flex = '1.2';
         }
+        closeBtn.textContent = opts.btnText || (isPraise ? '收下夸奖' : drawFromDeck('closeBtns', ROAST_CLOSE_BTNS));
+
+        document.getElementById('feedback-modal').classList.remove('hidden');
+        if (!isPraise) triggerShake(box);
       }
 
-      // ================= 核心业务操作 =================
+      // ================= 核心业务操作：抽烟打卡 / 零烟确认 / 删除 =================
       async function handleConfirmZeroDay(targetDateStr, isMakeup) {
         if (userRole === 'supervisor' || isSubmitting) return;
         const data = computeAllData();
@@ -2555,25 +2991,41 @@
           showToast(targetDateStr + ' 已有抽烟记录，无法确认零烟日');
           return;
         }
-        if (data.zeroStats.validSet.has(targetDateStr)) {
-          showToast('该日已确认过零烟日');
+        if (data.zeroStats.verifiedZeroSet.has(targetDateStr)) {
+          showToast(targetDateStr + ' 已确认过零烟日');
           return;
         }
+
         isSubmitting = true;
-        const now = new Date();
-        const row = {
-          id: now.getTime(),
-          room_code: roomCode,
-          reward_type: 'zero_day',
-          title: targetDateStr,
-          points: 0,
-          status: 'valid',
-          note: isMakeup ? '昨日补签零烟日' : '今日确认零烟日',
-          created_at: now.toISOString()
-        };
-        await pushRewardRow(row);
-        isSubmitting = false;
-        showToast(isMakeup ? '昨日零烟日补签成功！' : '今日零烟打卡确认成功，继续稳住！');
+        try {
+          const row = {
+            id: nextUniqueId(),
+            room_code: roomCode,
+            reward_type: 'zero_day',
+            title: targetDateStr,
+            points: 0,
+            status: 'valid',
+            note: isMakeup ? '昨日补签确认' : '当日确认零烟',
+            created_at: new Date().toISOString()
+          };
+          await pushRewardRow(row);
+          const after = computeAllData();
+          showFeedbackModal({
+            mode: 'praise',
+            title: '零烟日核验通过',
+            tag: isMakeup ? '昨日补签' : '今日 0 根',
+            quote: drawFromDeck('praise', PRAISE_POOL),
+            summary: targetDateStr + ' 已记入连胜战绩！记住：今天要是手欠再点 +1，刚才的确认会当场作废。',
+            voidAlert: '',
+            stat1Label: '累计零烟',
+            stat1Val: after.zeroStats.totalZeroDays + ' 天',
+            stat2Label: '当前连胜',
+            stat2Val: after.zeroStats.currentStreak + ' 天',
+            btnText: '稳住，冲下一档赏单'
+          });
+        } finally {
+          isSubmitting = false;
+        }
       }
 
       async function handleAddSmoke() {
@@ -2583,111 +3035,155 @@
 
         const now = new Date();
         const todayStr = formatLocalDate(now);
-        const prevMs = stateRecords.length > 0 ? (now.getTime() - stateRecords[0].id) : null;
-        const usedTrigger = selectedTrigger || '闷声作大死';
+        const triggerTag = selectedTrigger || '闷声作大死';
+
+        // 检查上一根间隔（用于判断是否半小时连抽）
+        const prevRecord = stateRecords.length > 0 ? stateRecords[0] : null;
+        const isRapid = prevRecord ? ((now.getTime() - prevRecord.id) < 30 * 60 * 1000) : false;
+
+        // 检查今日是否已确认零烟日（装逼翻车判定）
+        const todayZeroRows = stateRewards.filter(function (w) {
+          return w.reward_type === 'zero_day' && w.status === 'valid' && w.title === todayStr;
+        });
+
         const payload = {
-          id: now.getTime(),
+          id: nextUniqueId(),
           room_code: roomCode,
           date_str: todayStr,
           time_str: formatTime(now),
           hour: now.getHours(),
-          trigger_tag: usedTrigger
+          trigger_tag: triggerTag
         };
 
+        mutationVersion++;
         stateRecords.unshift(payload);
-        selectedTrigger = '';
+        pendingSync.recAdds[payload.id] = payload;
+        delete pendingSync.recDeletes[payload.id];
 
-        // 破戒联动 1：若今天已确认过零烟日，自动置为 void
-        const todayZeroRows = stateRewards.filter(function (w) {
-          return w.reward_type === 'zero_day' && w.status === 'valid' && String(w.title || '').slice(0, 10) === todayStr;
-        });
-
+        // 破戒自爆联动：作废今日已确认零烟日，并复核待审赏单是否因作废而不再达标
         const rowsToVoid = [];
-        todayZeroRows.forEach(function (z) {
-          z.status = 'void';
-          z.note = '当日破戒抽烟，零烟打卡自动作废';
-          rowsToVoid.push({ id: z.id, patch: { status: 'void', note: z.note } });
-        });
-
-        // 破戒联动 2：重算连胜后，若今天刚申领的 pending 里程碑不再达标，一并置为 void
-        const postData = computeAllData();
-        let voidedPendingMilestone = false;
-        if (todayZeroRows.length > 0) {
-          stateRewards.forEach(function (w) {
-            if (w.reward_type && w.reward_type.startsWith('milestone_') && w.status === 'pending') {
-              const createdLocal = formatLocalDate(new Date(w.created_at || w.id));
-              if (createdLocal === todayStr) {
-                const msDef = MILESTONES.find(function (m) { return m.type === w.reward_type; });
-                if (msDef) {
-                  const val = msDef.metric === 'totalZero' ? postData.zeroStats.totalZeroDays : postData.zeroStats.longestStreak;
-                  if (val < msDef.target) {
-                    const parsed = parseNoteJson(w.note);
-                    w.status = 'void';
-                    w.note = encodeNoteJson(parsed.wish, '当日破戒导致连胜不达标，待审赏单自动作废', parsed.range);
-                    rowsToVoid.push({ id: w.id, patch: { status: 'void', note: w.note } });
-                    voidedPendingMilestone = true;
-                  }
-                }
-              }
-            }
+        for (let i = 0; i < todayZeroRows.length; i++) {
+          todayZeroRows[i].status = 'void';
+          todayZeroRows[i].note = (todayZeroRows[i].note || '') + '（当日破戒自动作废）';
+          rowsToVoid.push({
+            id: todayZeroRows[i].id,
+            patch: { status: 'void', note: todayZeroRows[i].note }
           });
+        }
+
+        let voidedPendingTitle = '';
+        if (todayZeroRows.length > 0) {
+          const recalc = computeAllData();
+          for (let i = 0; i < recalc.milestoneStates.length; i++) {
+            const ms = recalc.milestoneStates[i];
+            if (ms.activeRow && ms.activeRow.status === 'pending' && !ms.qualified) {
+              const parsed = parseNoteJson(ms.activeRow.note);
+              const nextNote = encodeNoteJson(parsed.wish, '当日确认零烟后又破戒，连胜回退自动作废', parsed.range);
+              ms.activeRow.status = 'void';
+              ms.activeRow.note = nextNote;
+              voidedPendingTitle = ms.def.title;
+              rowsToVoid.push({
+                id: ms.activeRow.id,
+                patch: { status: 'void', note: nextNote }
+              });
+            }
+          }
         }
 
         saveLocalCache();
         const finalData = computeAllData();
         renderAll();
 
-        // 卡片震动 + 手机震动
-        const heroCard = document.getElementById('hero-count-card');
-        heroCard.classList.remove('shake');
-        void heroCard.offsetWidth;
-        heroCard.classList.add('shake');
-        try { if (navigator.vibrate) navigator.vibrate([70, 40, 110]); } catch (e) {}
+        // 抖动与震动反馈
+        triggerShake(document.getElementById('hero-count-card'));
+        try {
+          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+        } catch (e) {}
 
-        const roast = pickRoastQuote(finalData.todayCount, usedTrigger, prevMs, now.getHours(), todayZeroRows.length > 0);
-        let voidMsg = '';
+        // 分场景抽取毒舌语录
+        const isOver = finalData.todayCount > stateSettings.daily_limit;
+        const isLateNight = now.getHours() >= 23 || now.getHours() <= 4;
+        let roastQuote = '';
+        let roastTag = '日常开喷';
+        let modalMode = 'roast';
+
         if (todayZeroRows.length > 0) {
-          voidMsg = voidedPendingMilestone
-            ? '【装逼翻车】今日零烟记录及不达标待审赏单已当场作废！'
-            : '【装逼翻车】今日零烟记录已当场作废，连续零烟天数已归零！';
+          roastQuote = drawFromDeck('selfDestruct', ROAST_POOLS.selfDestruct);
+          roastTag = '装逼翻车';
+          modalMode = 'roast-severe';
+        } else if (isOver) {
+          roastQuote = drawFromDeck('overLimit', ROAST_POOLS.overLimit);
+          roastTag = '超标处刑';
+          modalMode = 'roast-severe';
+        } else if (isRapid) {
+          roastQuote = drawFromDeck('rapid', ROAST_POOLS.rapid);
+          roastTag = '连抽警告';
+        } else if (isLateNight) {
+          roastQuote = drawFromDeck('lateNight', ROAST_POOLS.lateNight);
+          roastTag = '深夜作死';
+        } else if (ROAST_POOLS.byTrigger[triggerTag]) {
+          roastQuote = drawFromDeck('trig_' + triggerTag, ROAST_POOLS.byTrigger[triggerTag]);
+          roastTag = '借口处刑';
+        } else if (finalData.todayCount === 1) {
+          roastQuote = drawFromDeck('firstToday', ROAST_POOLS.firstToday);
+          roastTag = '首破防线';
+        } else {
+          roastQuote = drawFromDeck('regular', ROAST_POOLS.regular);
+          roastTag = '然总开喷';
         }
-        const diff = finalData.settings.daily_limit - finalData.todayCount;
-        const limitMsg = diff >= 0
-          ? ('距离每日上限还剩 ' + diff + ' 根')
-          : ('已超每日上限 ' + Math.abs(diff) + ' 根');
+
+        let voidAlertText = '';
+        if (todayZeroRows.length > 0) {
+          voidAlertText = '【装逼翻车预警】今日已确认的零烟日已自动作废！' +
+            (voidedPendingTitle ? ('连带未达标的待审赏单「' + voidedPendingTitle + '」也已同步作废！') : '零烟连胜当场清零！');
+        }
 
         showFeedbackModal({
-          mode: 'roast',
-          severe: roast.severe,
-          title: '然总开喷',
-          tag: roast.tag,
-          quote: roast.text,
-          summary: '今日已抽 ' + finalData.todayCount + ' 根，' + limitMsg + '，连续零烟天数已归零。',
-          voidAlert: voidMsg,
+          mode: modalMode,
+          title: isOver ? '然总超标处刑' : '然总训话',
+          tag: roastTag,
+          quote: roastQuote,
+          summary: '诱因：「' + triggerTag + '」 · 今日已烧掉 ¥' + finalData.todaySpent.toFixed(2),
+          voidAlert: voidAlertText,
           stat1Label: '今日已抽',
           stat1Val: '第 ' + finalData.todayCount + ' 根',
           stat2Label: '当前连胜',
-          stat2Val: finalData.zeroStats.currentStreak + ' 天',
-          btnText: drawFromDeck('closeBtn', ROAST_CLOSE_BTNS)
+          stat2Val: finalData.zeroStats.currentStreak + ' 天'
         });
 
+        // 异步同步云端
         try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/smoke_records`, {
+          const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/smoke_records', {
             method: 'POST',
-            headers: getHeaders({ 'Prefer': 'return=representation' }),
+            headers: getHeaders({ 'Prefer': 'return=minimal' }),
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (err) {}
+            lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            throw new Error(lastCloudDiag.code);
+          }
+          delete pendingSync.recAdds[payload.id];
+          saveLocalCache();
 
           for (let i = 0; i < rowsToVoid.length; i++) {
             await patchRewardRow(rowsToVoid[i].id, rowsToVoid[i].patch);
           }
 
+          lastCloudDiag = { ok: true, code: 'HTTP 201', raw: '打卡记录已成功写入云端', advice: '' };
           lastSyncTimeStr = formatFullTime(new Date());
-          setSyncBadge('online', rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步');
+          setSyncBadge(
+            hasPendingChanges() ? 'offline' : 'online',
+            hasPendingChanges() ? '待补传云端' : (rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步')
+          );
         } catch (e) {
-          setSyncBadge('offline', '本地模式');
+          if (!lastCloudDiag || lastCloudDiag.ok) {
+            lastCloudDiag = buildCloudDiagFromError(e);
+          }
+          setSyncBadge('offline', '本地暂存');
         } finally {
+          renderDiagModal();
           isSubmitting = false;
           document.getElementById('btn-add-smoke').disabled = false;
         }
@@ -2696,20 +3192,37 @@
       async function handleDeleteRecord(id, msg) {
         if (userRole === 'supervisor' || isSubmitting) return;
         isSubmitting = true;
+        mutationVersion++;
         stateRecords = stateRecords.filter(function (r) { return r.id !== id; });
+        delete pendingSync.recAdds[id];
+        pendingSync.recDeletes[id] = true;
         saveLocalCache();
         renderAll();
         try {
-          const url = `${SUPABASE_URL}/rest/v1/smoke_records?id=eq.${id}&room_code=eq.${encodeURIComponent(roomCode)}`;
-          const res = await fetch(url, { method: 'DELETE', headers: getHeaders() });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const url = SUPABASE_URL + '/rest/v1/smoke_records?id=eq.' + id + '&room_code=eq.' + encodeURIComponent(roomCode);
+          const res = await fetchWithTimeout(url, { method: 'DELETE', headers: getHeaders() });
+          if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (err) {}
+            lastCloudDiag = buildCloudDiagFromHttp(res.status, errText);
+            throw new Error(lastCloudDiag.code);
+          }
+          delete pendingSync.recDeletes[id];
+          saveLocalCache();
           lastSyncTimeStr = formatFullTime(new Date());
-          setSyncBadge('online', rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步');
+          setSyncBadge(
+            hasPendingChanges() ? 'offline' : 'online',
+            hasPendingChanges() ? '待补传云端' : (rewardsCloudDegraded ? '云端(赏单本地)' : '云端已同步')
+          );
           showToast(msg || '已删除记录');
         } catch (e) {
-          setSyncBadge('offline', '本地模式');
-          showToast((msg || '已删除') + '（本地生效）');
+          if (!lastCloudDiag || lastCloudDiag.ok) {
+            lastCloudDiag = buildCloudDiagFromError(e);
+          }
+          setSyncBadge('offline', '本地暂存');
+          showToast((msg || '已删除') + '（本地生效，稍后自动同步）');
         } finally {
+          renderDiagModal();
           isSubmitting = false;
         }
       }
@@ -2722,46 +3235,49 @@
         await handleDeleteRecord(target.id, '已撤销上一根记录');
       }
 
-      // ================= 3 分钟烟瘾急救倒计时 =================
+      // ================= 3 分钟烟瘾急救倒计时（基于真实时间戳，防锁屏停滞，不改写任何记录） =================
       function stopBreathTimer() {
+        breathActive = false;
         if (breathInterval) { clearInterval(breathInterval); breathInterval = null; }
       }
 
-      function renderBreathClock() {
-        const m = Math.floor(breathRemainSec / 60);
-        const s = breathRemainSec % 60;
+      function updateBreathCountdown() {
+        if (!breathActive) return;
+        const remainSec = Math.max(0, Math.ceil((breathEndTime - Date.now()) / 1000));
+        const m = Math.floor(remainSec / 60);
+        const s = remainSec % 60;
         document.getElementById('breath-timer-display').textContent = pad(m) + ':' + pad(s);
-        const cycle = (180 - breathRemainSec) % 6;
-        document.getElementById('breath-phase-text').textContent = cycle < 3 ? '慢慢吸气...' : '缓缓呼气...';
+        const elapsed = Math.max(0, 180 - remainSec);
+        document.getElementById('breath-phase-text').textContent = (elapsed % 6) < 3 ? '慢慢吸气...' : '缓缓呼气...';
+
+        if (remainSec <= 0) {
+          stopBreathTimer();
+          document.getElementById('emergency-modal').classList.add('hidden');
+          const data = computeAllData();
+          renderAll();
+          showFeedbackModal({
+            mode: 'praise',
+            title: '然总别扭夸奖',
+            tag: '扛过 3 分钟',
+            quote: drawFromDeck('praise', PRAISE_POOL),
+            summary: '成功熬过 3 分钟烟瘾峰值，今日原有数据已完整保留。',
+            voidAlert: '',
+            stat1Label: '今日已抽',
+            stat1Val: data.todayCount + ' 根',
+            stat2Label: '当前连胜',
+            stat2Val: data.zeroStats.currentStreak + ' 天',
+            btnText: '收下夸奖，继续稳住'
+          });
+        }
       }
 
       function openEmergencyTimer() {
         stopBreathTimer();
-        breathRemainSec = 180;
-        renderBreathClock();
+        breathEndTime = Date.now() + 180 * 1000;
+        breathActive = true;
         document.getElementById('emergency-modal').classList.remove('hidden');
-        breathInterval = setInterval(function () {
-          breathRemainSec--;
-          if (breathRemainSec <= 0) {
-            stopBreathTimer();
-            document.getElementById('emergency-modal').classList.add('hidden');
-            const data = computeAllData();
-            showFeedbackModal({
-              mode: 'praise',
-              title: '然总别扭夸奖',
-              tag: '扛过 3 分钟',
-              quote: drawFromDeck('praise', PRAISE_POOL),
-              voidAlert: '',
-              stat1Label: '今日已抽',
-              stat1Val: data.todayCount + ' 根',
-              stat2Label: '当前连胜',
-              stat2Val: data.zeroStats.currentStreak + ' 天',
-              btnText: '收下夸奖，继续稳住'
-            });
-            return;
-          }
-          renderBreathClock();
-        }, 1000);
+        updateBreathCountdown();
+        breathInterval = setInterval(updateBreathCountdown, 250);
       }
 
       // ================= 里程碑申领 =================
@@ -2780,18 +3296,28 @@
       async function handleConfirmClaim() {
         if (userRole === 'supervisor' || isSubmitting || !pendingClaimMilestone) return;
         const data = computeAllData();
-        const wish = document.getElementById('input-claim-wish').value.trim() || pendingClaimMilestone.prize;
-        const rangeInfo = pendingClaimMilestone.metric === 'totalZero'
+        const latestState = data.milestoneStates.find(function (m) { return m.def.type === pendingClaimMilestone.type; });
+        if (!latestState || !latestState.qualified || latestState.activeRow) {
+          document.getElementById('claim-modal').classList.add('hidden');
+          pendingClaimMilestone = null;
+          showToast('该档位状态已变更，请刷新后查看');
+          return;
+        }
+        const targetDef = pendingClaimMilestone;
+        pendingClaimMilestone = null;
+
+        const wish = document.getElementById('input-claim-wish').value.trim() || targetDef.prize;
+        const rangeInfo = targetDef.metric === 'totalZero'
           ? ('累计核验零烟 ' + data.zeroStats.totalZeroDays + ' 天')
           : ('最长连胜 ' + data.zeroStats.longestStreak + ' 天（' + data.zeroStats.longestRange + '）');
 
         const now = new Date();
         const row = {
-          id: now.getTime(),
+          id: nextUniqueId(),
           room_code: roomCode,
-          reward_type: pendingClaimMilestone.type,
-          title: pendingClaimMilestone.title + ' · ' + pendingClaimMilestone.prize,
-          points: pendingClaimMilestone.target,
+          reward_type: targetDef.type,
+          title: targetDef.title + ' · ' + targetDef.prize,
+          points: targetDef.target,
           status: 'pending',
           note: encodeNoteJson(wish, '', rangeInfo),
           created_at: now.toISOString()
@@ -2799,96 +3325,95 @@
 
         isSubmitting = true;
         document.getElementById('claim-modal').classList.add('hidden');
-        await pushRewardRow(row);
-        isSubmitting = false;
-        showToast('赏单已提交，快复制催兑文案发给然总！');
+        try {
+          await pushRewardRow(row);
+          showToast('赏单已提交，快复制催兑文案发给然总！');
+        } finally {
+          isSubmitting = false;
+        }
       }
 
       // ================= 页面渲染 =================
-      function renderAll() {
-        const data = computeAllData();
-        const isSup = userRole === 'supervisor';
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById('page-index').classList.toggle('hidden', tab !== 'index');
+        document.getElementById('page-stats').classList.toggle('hidden', tab !== 'stats');
+        document.getElementById('page-rewards').classList.toggle('hidden', tab !== 'rewards');
 
-        const banner = document.getElementById('supervisor-banner');
-        if (isSup) {
-          banner.classList.remove('hidden');
-          document.getElementById('supervisor-sync-time').textContent =
-            '口令：' + roomCode + ' · 上次刷新：' + lastSyncTimeStr;
-        } else {
-          banner.classList.add('hidden');
-        }
+        document.getElementById('tab-index').classList.toggle('active', tab === 'index');
+        document.getElementById('tab-stats').classList.toggle('active', tab === 'stats');
+        document.getElementById('tab-rewards').classList.toggle('active', tab === 'rewards');
+        renderAll();
+      }
 
-        document.getElementById('player-action-card').classList.toggle('hidden', isSup);
-
-        const dotShow = isSup ? (data.pendingCount > 0) : (data.readyToClaimCount > 0);
-        document.getElementById('tab-rewards-dot').classList.toggle('hidden', !dotShow);
-
-        if (activeTab === 'index') renderIndexPage(data, isSup);
-        if (activeTab === 'stats') renderStatsPage(data, isSup);
-        if (activeTab === 'rewards') renderRewardsPage(data, isSup);
+      function renderTriggerTags() {
+        const container = document.getElementById('trigger-tags');
+        container.innerHTML = TRIGGERS.map(function (t) {
+          const active = selectedTrigger === t ? ' active' : '';
+          return '<button type="button" class="tag-btn' + active + '" data-trigger="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+        }).join('');
       }
 
       function renderIndexPage(data, isSup) {
-        document.getElementById('today-date').textContent = data.todayStr;
+        const weekDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        document.getElementById('today-date').textContent = data.todayStr + ' ' + weekDays[data.now.getDay()];
         document.getElementById('hero-streak-num').textContent = data.zeroStats.currentStreak;
 
         const countEl = document.getElementById('today-count');
+        const isOver = data.todayCount > stateSettings.daily_limit;
         countEl.textContent = data.todayCount;
-        countEl.className = 'count-num' + (data.todayCount > data.settings.daily_limit ? ' over' : '');
+        countEl.classList.toggle('over', isOver);
 
-        document.getElementById('limit-text').textContent = data.settings.daily_limit;
-        document.getElementById('today-spent').textContent = '¥' + data.todaySpent;
+        document.getElementById('limit-text').textContent = stateSettings.daily_limit;
+        document.getElementById('today-spent').textContent = '¥' + data.todaySpent.toFixed(2);
 
-        const pct = Math.min(100, Math.round((data.todayCount / (data.settings.daily_limit || 1)) * 100));
+        const pct = Math.min(100, Math.round((data.todayCount / Math.max(1, stateSettings.daily_limit)) * 100));
         const progEl = document.getElementById('today-progress');
         progEl.style.width = pct + '%';
-        progEl.className = 'progress-fill' + (data.todayCount > data.settings.daily_limit ? ' over' : '');
+        progEl.classList.toggle('over', isOver);
 
-        document.getElementById('time-since-last').textContent = formatDuration(data.sinceLastMs);
+        const sinceMs = stateRecords.length > 0 ? Math.max(0, Date.now() - stateRecords[0].id) : null;
+        document.getElementById('time-since-last').textContent = formatDuration(sinceMs);
 
         // 今日零烟日确认区
-        const zeroArea = document.getElementById('zero-confirm-area');
+        const zeroEl = document.getElementById('zero-confirm-area');
         if (data.todayCount > 0) {
-          zeroArea.innerHTML = '<div class="zero-banner-broken">今日已破戒，连胜中断，明日重来</div>';
+          zeroEl.innerHTML = '<div class="zero-banner-broken">今日已破戒 ' + data.todayCount + ' 根，今日无法确认零烟日</div>';
         } else if (data.zeroStats.todayConfirmed) {
-          zeroArea.innerHTML =
+          zeroEl.innerHTML =
             '<div class="zero-banner-ok">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>' +
-              '<span>今日零烟已打卡确认，继续稳住</span>' +
+              '<span>今日零烟日已核验确认（再抽将当场作废！）</span>' +
             '</div>';
         } else if (isSup) {
-          zeroArea.innerHTML = '<div class="zero-banner-broken">飞哥今日暂无抽烟记录，尚未点击零烟日确认</div>';
+          zeroEl.innerHTML = '<div class="zero-banner-broken">飞哥今日暂未抽烟，尚未点击「确认零烟日」</div>';
         } else {
-          zeroArea.innerHTML =
+          zeroEl.innerHTML =
             '<button id="btn-confirm-zero-today" type="button" class="btn-zero-confirm">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>' +
               '<span>今日一根没抽 · 确认零烟日</span>' +
             '</button>';
         }
 
-        // 诱因标签
-        document.getElementById('trigger-tags').innerHTML = TRIGGERS.map(function (tag) {
-          return '<button type="button" class="tag-btn' + (selectedTrigger === tag ? ' active' : '') + '" data-tag="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
-        }).join('');
+        // 飞哥操作区
+        document.getElementById('player-action-card').classList.toggle('hidden', isSup);
+        if (!isSup) renderTriggerTags();
 
         // 今日明细
-        const todaySmokes = stateRecords.filter(function (r) { return r.date_str === data.todayStr; });
-        document.getElementById('today-list-count').textContent = todaySmokes.length;
+        document.getElementById('today-list-count').textContent = data.todayRecords.length;
         const listEl = document.getElementById('today-record-list');
-        if (todaySmokes.length === 0) {
-          listEl.innerHTML = '<div class="empty-tip">' +
-            (isSup ? '飞哥今日暂无抽烟记录。' : '今日尚未抽烟，保持住即可确认零烟日！') +
-            '</div>';
+        if (data.todayRecords.length === 0) {
+          listEl.innerHTML = '<div class="empty-tip">今日暂无抽烟记录，保持住！睡前记得点「确认零烟日」攒连胜。</div>';
         } else {
-          listEl.innerHTML = todaySmokes.map(function (item) {
-            const delBtn = isSup ? '' : '<button type="button" class="btn-delete" data-delete-id="' + item.id + '">删除</button>';
+          listEl.innerHTML = data.todayRecords.map(function (r, idx) {
+            const seq = data.todayRecords.length - idx;
             return (
               '<div class="record-item">' +
                 '<div class="record-left">' +
-                  '<span class="record-time">' + escapeHtml(item.time_str) + '</span>' +
-                  '<span class="record-tag">' + escapeHtml(item.trigger_tag) + '</span>' +
+                  '<span class="record-time">#' + seq + ' · ' + escapeHtml(r.time_str) + '</span>' +
+                  '<span class="record-tag">' + escapeHtml(r.trigger_tag) + '</span>' +
                 '</div>' +
-                delBtn +
+                (isSup ? '' : '<button type="button" class="btn-delete" data-del-id="' + r.id + '">删除</button>') +
               '</div>'
             );
           }).join('');
@@ -2896,163 +3421,193 @@
       }
 
       function renderStatsPage(data, isSup) {
-        document.getElementById('stat-avg7').textContent = data.avg7 + ' 根';
+        document.getElementById('stat-avg7').textContent = data.avg7.toFixed(1) + ' 根';
+
         const trendEl = document.getElementById('stat-trend');
-        trendEl.textContent = data.trendText;
-        trendEl.className = 'metric-val' + (data.trendType === 'good' ? ' good' : data.trendType === 'warn' ? ' warn' : '');
+        if (data.sumPrev7 === 0 && data.sumLast7 === 0) {
+          trendEl.textContent = '数据积累中';
+          trendEl.className = 'metric-val';
+        } else if (data.sumPrev7 === 0) {
+          trendEl.textContent = '本周 ' + data.sumLast7 + ' 根';
+          trendEl.className = 'metric-val warn';
+        } else {
+          const diffPct = Math.round(((data.sumLast7 - data.sumPrev7) / data.sumPrev7) * 100);
+          if (diffPct <= 0) {
+            trendEl.textContent = '下降 ' + Math.abs(diffPct) + '%';
+            trendEl.className = 'metric-val good';
+          } else {
+            trendEl.textContent = '上升 +' + diffPct + '%';
+            trendEl.className = 'metric-val warn';
+          }
+        }
 
-        document.getElementById('stat-month').textContent = data.monthTotal + ' 根 / ¥' + data.monthSpent;
+        document.getElementById('stat-month').textContent = data.monthCount + ' 根 / ¥' + data.monthSpent.toFixed(0);
         document.getElementById('stat-streak').textContent = data.zeroStats.currentStreak + ' 天 / ' + data.zeroStats.longestStreak + ' 天';
-        document.getElementById('stat-limit-num').textContent = data.settings.daily_limit;
+        document.getElementById('stat-limit-num').textContent = stateSettings.daily_limit;
 
-        document.getElementById('trend-chart').innerHTML = data.trendBars.map(function (bar) {
-          const topBadge = bar.isZeroVerified
-            ? '<span class="bar-top-badge zero-verified">零烟</span>'
-            : '<span class="bar-top-badge">' + bar.count + '</span>';
-          const fillCls = bar.isZeroVerified ? 'bar-fill zero' : (bar.isOver ? 'bar-fill over' : 'bar-fill');
+        // 近 7 天柱状图
+        const maxBar = Math.max(stateSettings.daily_limit, 1, Math.max.apply(null, data.last7Days.map(function (d) { return d.count; })));
+        document.getElementById('trend-chart').innerHTML = data.last7Days.map(function (d) {
+          const isVerifiedZero = d.count === 0 && data.zeroStats.verifiedZeroSet.has(d.dateStr);
+          const isOver = d.count > stateSettings.daily_limit;
+          const heightPct = d.count === 0 ? (isVerifiedZero ? 14 : 4) : Math.max(12, Math.round((d.count / maxBar) * 100));
+          const fillCls = isOver ? 'over' : (d.count === 0 ? 'zero' : '');
+          const badgeCls = isVerifiedZero ? ' zero-verified' : '';
+          const badgeText = isVerifiedZero ? '零烟' : (d.count + '根');
           return (
             '<div class="bar-col">' +
-              topBadge +
-              '<div class="bar-track"><div class="' + fillCls + '" style="height:' + bar.heightPercent + '%;"></div></div>' +
-              '<span class="bar-label">' + escapeHtml(bar.label) + '</span>' +
+              '<span class="bar-top-badge' + badgeCls + '">' + badgeText + '</span>' +
+              '<div class="bar-track"><div class="bar-fill ' + fillCls + '" style="height:' + heightPct + '%;"></div></div>' +
+              '<span class="bar-label">' + escapeHtml(d.label) + '</span>' +
             '</div>'
           );
         }).join('');
 
-        document.getElementById('time-slots-list').innerHTML = data.timeSlots.map(function (s) {
+        // 高发时段
+        const maxSlot = Math.max(1, Math.max.apply(null, data.slotCounts.map(function (s) { return s.count; })));
+        const totalRecs = stateRecords.length;
+        document.getElementById('time-slots-list').innerHTML = data.slotCounts.map(function (s) {
+          const pct = totalRecs > 0 ? Math.round((s.count / maxSlot) * 100) : 0;
+          const share = totalRecs > 0 ? Math.round((s.count / totalRecs) * 100) : 0;
           return (
             '<div class="h-row">' +
-              '<div class="h-head"><span>' + escapeHtml(s.label) + '</span><span class="h-head-num">' + s.count + ' 根 (' + s.percent + '%)</span></div>' +
-              '<div class="h-track"><div class="h-fill" style="width:' + s.percent + '%;"></div></div>' +
+              '<div class="h-head"><span>' + escapeHtml(s.label) + '</span><span class="h-head-num">' + s.count + ' 根 (' + share + '%)</span></div>' +
+              '<div class="h-track"><div class="h-fill blue" style="width:' + pct + '%;"></div></div>' +
             '</div>'
           );
         }).join('');
 
+        // 诱因排行
         const trigEl = document.getElementById('trigger-stats-list');
-        if (data.triggerStats.length === 0) {
-          trigEl.innerHTML = '<div class="empty-tip">暂无诱因数据</div>';
+        if (data.triggerList.length === 0) {
+          trigEl.innerHTML = '<div class="empty-tip">暂无抽烟诱因记录，继续保持清白！</div>';
         } else {
-          trigEl.innerHTML = data.triggerStats.map(function (item) {
+          const maxTrig = Math.max(1, data.triggerList[0].count);
+          trigEl.innerHTML = data.triggerList.slice(0, 6).map(function (t) {
+            const pct = Math.round((t.count / maxTrig) * 100);
             return (
               '<div class="h-row">' +
-                '<div class="h-head"><span>' + escapeHtml(item.name) + '</span><span class="h-head-num">' + item.count + ' 次 (' + item.percent + '%)</span></div>' +
-                '<div class="h-track"><div class="h-fill blue" style="width:' + item.percent + '%;"></div></div>' +
+                '<div class="h-head"><span>' + escapeHtml(t.name) + '</span><span class="h-head-num">' + t.count + ' 次</span></div>' +
+                '<div class="h-track"><div class="h-fill" style="width:' + pct + '%;"></div></div>' +
               '</div>'
             );
           }).join('');
         }
 
-        document.getElementById('advice-list').innerHTML = data.adviceList.map(function (t, i) {
-          return '<p class="advice-item">' + (i + 1) + '. ' + escapeHtml(t) + '</p>';
+        // 然总毒舌诊断
+        const advices = [];
+        if (data.todayCount === 0) {
+          advices.push('• 今日目前保持 0 根，只要别手欠点打火机，睡前就能喜提一天零烟核验！');
+        } else if (data.todayCount > stateSettings.daily_limit) {
+          advices.push('• 今日已突破 ' + stateSettings.daily_limit + ' 根红线！然总建议立刻把打火机泡水里。');
+        } else {
+          advices.push('• 今日已抽 ' + data.todayCount + ' 根，离今日红线还剩 ' + (stateSettings.daily_limit - data.todayCount) + ' 根，别再找借口续杯了。');
+        }
+        if (data.triggerList.length > 0) {
+          advices.push('• 头号破戒借口是「' + data.triggerList[0].name + '」（累计 ' + data.triggerList[0].count + ' 次），下次犯瘾直接点「扛 3 分钟」硬扛过去。');
+        }
+        advices.push('• 然总终身封顶 4 档赏单已兑现 ' + data.doneCount + ' / 4 档，当前连续零烟 ' + data.zeroStats.currentStreak + ' 天。');
+
+        document.getElementById('advice-list').innerHTML = advices.map(function (a) {
+          return '<div class="advice-item">' + escapeHtml(a) + '</div>';
         }).join('');
 
-        const copyBtn = document.getElementById('btn-copy-report');
-        copyBtn.className = 'btn-copy-report' + (isSup ? ' supervisor-mode' : '');
-        document.getElementById('copy-report-label').textContent = isSup
-          ? '复制查岗通牒发给飞哥'
-          : '复制今日汇报发给然总';
+        const repBtn = document.getElementById('btn-copy-report');
+        repBtn.classList.toggle('supervisor-mode', isSup);
+        document.getElementById('copy-report-label').textContent = isSup ? '复制查岗通牒发给飞哥' : '复制今日汇报发给然总';
       }
 
       function renderRewardsPage(data, isSup) {
         document.getElementById('rewards-degrade-notice').classList.toggle('hidden', !rewardsCloudDegraded);
 
-        // 总进度卡
-        document.getElementById('cap-progress-num').textContent = data.claimedOrApprovedCount + ' / 4 档';
-        document.getElementById('cap-progress-fill').style.width = Math.round((data.claimedOrApprovedCount / 4) * 100) + '%';
+        document.getElementById('cap-progress-num').textContent = data.doneCount + ' / 4 档';
+        document.getElementById('cap-progress-fill').style.width = Math.round((data.doneCount / 4) * 100) + '%';
         document.getElementById('cap-cur-streak').textContent = data.zeroStats.currentStreak + ' 天';
         document.getElementById('cap-total-zero').textContent = data.zeroStats.totalZeroDays + ' 天';
 
-        // 毕业证书横幅
         document.getElementById('graduation-banner').classList.toggle('hidden', data.doneCount < 4);
 
-        // 昨日补签入口
         const makeupCard = document.getElementById('yesterday-makeup-card');
-        if (!isSup && data.canMakeupYesterday) {
+        if (!isSup && data.zeroStats.yesterdayCanMakeup) {
           document.getElementById('makeup-date-label').textContent = data.yesterdayStr;
           makeupCard.classList.remove('hidden');
         } else {
           makeupCard.classList.add('hidden');
         }
 
-        // 渲染 4 档里程碑卡片
+        // 四档里程碑卡片
+        const statusLabelMap = {
+          locked: '未达标',
+          ready: '已达标 · 可申领',
+          pending: '待然总审批',
+          approved: '已批复 · 待核销',
+          done: '已请客结项'
+        };
+
         document.getElementById('milestones-list').innerHTML = data.milestoneStates.map(function (ms) {
           const def = ms.def;
-          const row = ms.activeRow;
-          let cardStateCls = '';
-          let chipHtml = '';
-          let bodyHtml = '';
+          const pct = Math.min(100, Math.round((ms.curVal / def.target) * 100));
+          const cardCls = ms.phase === 'done' ? ' state-done' : (ms.phase === 'approved' ? ' state-approved' : (ms.phase === 'pending' ? ' state-pending' : ''));
 
-          if (row && row.status === 'done') {
-            const parsed = parseNoteJson(row.note);
-            cardStateCls = ' state-done';
-            chipHtml = '<span class="status-chip done">已核销结项</span>';
-            bodyHtml =
-              '<div class="ms-detail-box">' +
-                '<div>心愿：<strong>' + escapeHtml(parsed.wish || def.prize) + '</strong></div>' +
-                (parsed.comment ? ('<div>然总批语：' + escapeHtml(parsed.comment) + '</div>') : '') +
-                '<div class="ms-verify-line">本档已永久结项锁定</div>' +
-              '</div>';
-          } else if (row && row.status === 'approved') {
-            const parsed = parseNoteJson(row.note);
-            cardStateCls = ' state-approved';
-            chipHtml = '<span class="status-chip approved">已批复待兑现</span>';
-            bodyHtml =
-              '<div class="ms-detail-box">' +
-                '<div>飞哥心愿：<strong>' + escapeHtml(parsed.wish || def.prize) + '</strong></div>' +
-                (parsed.comment ? ('<div>然总批语：' + escapeHtml(parsed.comment) + '</div>') : '') +
-              '</div>' +
-              '<div class="ms-actions">' +
-                (isSup
-                  ? '<button type="button" class="btn-ms-blue" data-redeem-id="' + row.id + '">已请客核销</button>'
-                  : '<button type="button" class="btn-ms-gold" data-urge-redeem-id="' + row.id + '">复制微信催兑现</button>') +
-              '</div>';
-          } else if (row && row.status === 'pending') {
-            const parsed = parseNoteJson(row.note);
-            cardStateCls = ' state-pending';
-            chipHtml = '<span class="status-chip pending">待然总审批</span>';
-            if (isSup) {
-              bodyHtml =
-                '<div class="ms-detail-box">' +
-                  '<div>飞哥心愿：<strong>' + escapeHtml(parsed.wish || def.prize) + '</strong></div>' +
-                  '<div class="ms-verify-line">系统核验：' + escapeHtml(parsed.range || '已达标') + '</div>' +
-                '</div>' +
-                '<input type="text" class="ms-comment-input" id="sup-cmt-' + row.id + '" placeholder="然总批语（如：准了，周末安排）" maxlength="50" />' +
-                '<div class="ms-actions">' +
-                  '<button type="button" class="btn-ms-primary" data-approve-id="' + row.id + '">准了（发券）</button>' +
-                  '<button type="button" class="btn-ms-danger" data-reject-id="' + row.id + '">驳回</button>' +
-                '</div>';
-            } else {
-              bodyHtml =
-                '<div class="ms-detail-box">' +
-                  '<div>已报心愿：<strong>' + escapeHtml(parsed.wish || def.prize) + '</strong></div>' +
-                '</div>' +
-                '<div class="ms-actions">' +
-                  '<button type="button" class="btn-ms-gold" data-urge-approve-id="' + row.id + '">复制微信催审批</button>' +
-                  '<button type="button" class="btn-ms-danger" data-withdraw-id="' + row.id + '">撤回</button>' +
-                '</div>';
+          let bodyHtml = '';
+          if (ms.phase === 'locked' || ms.phase === 'ready') {
+            bodyHtml +=
+              '<div class="ms-progress-row"><span>当前进度：' + ms.curVal + ' / ' + def.target + ' 天</span><span>' + pct + '%</span></div>' +
+              '<div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:' + pct + '%;"></div></div>';
+            if (ms.lastRejected) {
+              const pRej = parseNoteJson(ms.lastRejected.note);
+              bodyHtml += '<div class="ms-detail-box">上次记录（' + (ms.lastRejected.status === 'void' ? '破戒作废' : '然总驳回') + '）：' + escapeHtml(pRej.comment || '请重新达标后申领') + '</div>';
             }
-          } else if (ms.qualified) {
-            chipHtml = '<span class="status-chip ready">已达标可申领</span>';
-            bodyHtml = isSup
-              ? '<div class="ms-detail-box">飞哥已达到本档门槛，等待其提交申领。</div>'
-              : '<div class="ms-actions"><button type="button" class="btn-ms-primary" data-claim-type="' + def.type + '">向然总申领</button></div>';
-          } else {
-            const pct = Math.min(100, Math.round((ms.currentVal / def.target) * 100));
-            const label = def.metric === 'totalZero' ? '累计核验零烟' : '最长连胜';
-            chipHtml = '<span class="status-chip locked">未达标</span>';
-            bodyHtml =
-              '<div class="ms-progress-row"><span>' + label + '</span><span>' + ms.currentVal + ' / ' + def.target + ' 天</span></div>' +
-              '<div class="progress-track" style="margin-bottom:0;"><div class="progress-fill" style="width:' + pct + '%;"></div></div>';
+            if (ms.phase === 'ready' && !isSup) {
+              bodyHtml += '<div class="ms-actions"><button type="button" class="btn-ms-primary" data-claim-type="' + def.type + '">向然总申领「' + escapeHtml(def.prize) + '」</button></div>';
+            }
+          } else if (ms.activeRow) {
+            const parsed = parseNoteJson(ms.activeRow.note);
+            bodyHtml +=
+              '<div class="ms-detail-box">' +
+                '<div><strong>飞哥心愿：</strong>' + escapeHtml(parsed.wish || def.prize) + '</div>' +
+                (parsed.range ? '<div class="ms-verify-line">系统核验：' + escapeHtml(parsed.range) + '</div>' : '') +
+                (parsed.comment ? '<div style="margin-top:4px;"><strong>然总批语：</strong>' + escapeHtml(parsed.comment) + '</div>' : '') +
+              '</div>';
+
+            if (ms.phase === 'pending') {
+              if (isSup) {
+                bodyHtml +=
+                  '<input id="sup-cmt-' + ms.activeRow.id + '" type="text" class="ms-comment-input" placeholder="写句然总批语（如：准了，周末安排！）" maxlength="40" />' +
+                  '<div class="ms-actions">' +
+                    '<button type="button" class="btn-ms-blue" data-approve-id="' + ms.activeRow.id + '">准了（发券）</button>' +
+                    '<button type="button" class="btn-ms-danger" data-reject-id="' + ms.activeRow.id + '">驳回</button>' +
+                  '</div>';
+              } else {
+                bodyHtml +=
+                  '<div class="ms-actions">' +
+                    '<button type="button" class="btn-ms-gold" data-urge-id="' + ms.activeRow.id + '">复制微信催审批</button>' +
+                    '<button type="button" class="btn-ms-danger" data-withdraw-id="' + ms.activeRow.id + '">撤回</button>' +
+                  '</div>';
+              }
+            } else if (ms.phase === 'approved') {
+              if (isSup) {
+                bodyHtml +=
+                  '<div class="ms-actions">' +
+                    '<button type="button" class="btn-ms-primary" data-redeem-id="' + ms.activeRow.id + '">已请客核销（永久结项）</button>' +
+                  '</div>';
+              } else {
+                bodyHtml +=
+                  '<div class="ms-actions">' +
+                    '<button type="button" class="btn-ms-gold" data-urge-id="' + ms.activeRow.id + '">复制兑现凭证约然总</button>' +
+                  '</div>';
+              }
+            }
           }
 
           return (
-            '<div class="milestone-card' + cardStateCls + '">' +
+            '<div class="milestone-card' + cardCls + '">' +
               '<div class="milestone-head">' +
                 '<div>' +
-                  '<div class="milestone-tier">' + escapeHtml(def.tierLabel) + ' · ' + escapeHtml(def.title) + '</div>' +
-                  '<div class="milestone-prize">' + escapeHtml(def.prize) + '</div>' +
+                  '<div class="milestone-tier">' + escapeHtml(def.tierLabel) + '</div>' +
+                  '<div class="milestone-prize">' + escapeHtml(def.title) + ' → ' + escapeHtml(def.prize) + '</div>' +
                 '</div>' +
-                chipHtml +
+                '<span class="status-chip ' + ms.phase + '">' + statusLabelMap[ms.phase] + '</span>' +
               '</div>' +
               '<div class="milestone-req">' + escapeHtml(def.reqText) + '</div>' +
               bodyHtml +
@@ -3060,24 +3615,32 @@
           );
         }).join('');
 
-        // 历史申领与核销记录
+        // 历史赏单记录
+        const msHistory = stateRewards.filter(function (w) { return w.reward_type !== 'zero_day'; });
         const histEl = document.getElementById('rewards-history-list');
-        if (data.milestoneHistory.length === 0) {
-          histEl.innerHTML = '<div class="empty-tip">暂无赏单申领记录</div>';
+        if (msHistory.length === 0) {
+          histEl.innerHTML = '<div class="empty-tip">暂无赏单申领记录，先拿下第一个零烟日吧！</div>';
         } else {
-          const stTextMap = { pending: '待审批', approved: '已批复', done: '已核销', rejected: '已驳回', void: '已作废' };
-          histEl.innerHTML = data.milestoneHistory.map(function (w) {
-            const parsed = parseNoteJson(w.note);
-            const dStr = formatLocalDate(new Date(w.created_at || w.id));
+          const histStatusText = {
+            pending: '待审批',
+            approved: '已批复',
+            done: '已核销',
+            rejected: '已驳回',
+            void: '破戒作废'
+          };
+          histEl.innerHTML = msHistory.map(function (w) {
+            const p = parseNoteJson(w.note);
+            const chipCls = w.status === 'void' ? 'rejected' : w.status;
+            const dateTxt = String(w.created_at || '').slice(0, 10);
             return (
               '<div class="history-item">' +
                 '<div class="history-top">' +
                   '<span class="history-title">' + escapeHtml(w.title) + '</span>' +
-                  '<span class="status-chip ' + (w.status === 'void' ? 'rejected' : w.status) + '">' + (stTextMap[w.status] || w.status) + '</span>' +
+                  '<span class="status-chip ' + chipCls + '">' + (histStatusText[w.status] || w.status) + '</span>' +
                 '</div>' +
                 '<div class="history-meta">' +
-                  '日期：' + dStr + ' · 心愿：' + escapeHtml(parsed.wish || '-') +
-                  (parsed.comment ? (' · 批语：' + escapeHtml(parsed.comment)) : '') +
+                  '日期：' + escapeHtml(dateTxt) + ' · 心愿：' + escapeHtml(p.wish || '无') +
+                  (p.comment ? (' · 批语：' + escapeHtml(p.comment)) : '') +
                 '</div>' +
               '</div>'
             );
@@ -3085,63 +3648,140 @@
         }
 
         // 近 14 天核验零烟日历
-        document.getElementById('zero-calendar-grid').innerHTML = data.last14Calendar.map(function (c) {
-          const cls = c.zeroVerified ? 'cal-cell zero-ok' : (c.count > 0 ? 'cal-cell smoked' : 'cal-cell');
-          const val = c.zeroVerified ? '零烟' : (c.count > 0 ? (c.count + '根') : '未签');
-          return (
-            '<div class="' + cls + '">' +
-              '<div class="cal-date">' + escapeHtml(c.short) + '</div>' +
+        const calCells = [];
+        for (let offset = -13; offset <= 0; offset++) {
+          const d = shiftLocalDate(data.now, offset);
+          const ds = formatLocalDate(d);
+          const cnt = data.countByDate[ds] || 0;
+          const isZeroOk = data.zeroStats.verifiedZeroSet.has(ds);
+          const cls = isZeroOk ? ' zero-ok' : (cnt > 0 ? ' smoked' : '');
+          const val = isZeroOk ? '零烟✓' : (cnt > 0 ? (cnt + '根') : '未签');
+          calCells.push(
+            '<div class="cal-cell' + cls + '">' +
+              '<div class="cal-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</div>' +
               '<div class="cal-val">' + val + '</div>' +
             '</div>'
           );
-        }).join('');
+        }
+        document.getElementById('zero-calendar-grid').innerHTML = calCells.join('');
       }
 
-      function switchTab(tab) {
-        activeTab = tab;
-        ['index', 'stats', 'rewards'].forEach(function (name) {
-          document.getElementById('page-' + name).classList.toggle('hidden', name !== tab);
-          document.getElementById('tab-' + name).classList.toggle('active', name === tab);
-        });
-        renderAll();
-        window.scrollTo(0, 0);
+      function renderAll() {
+        const data = computeAllData();
+        lastRenderedDateStr = data.todayStr;
+        const isSup = userRole === 'supervisor';
+
+        // 顶部然总查岗横幅
+        document.getElementById('supervisor-banner').classList.toggle('hidden', !isSup);
+        document.getElementById('supervisor-sync-time').textContent = '口令：' + roomCode + ' · 上次刷新：' + lastSyncTimeStr;
+
+        // 赏单红点提示
+        const hasActionDot = isSup
+          ? data.milestoneStates.some(function (m) { return m.phase === 'pending'; })
+          : data.milestoneStates.some(function (m) { return m.phase === 'ready' || m.phase === 'approved'; });
+        document.getElementById('tab-rewards-dot').classList.toggle('hidden', !hasActionDot);
+
+        renderIndexPage(data, isSup);
+        renderStatsPage(data, isSup);
+        renderRewardsPage(data, isSup);
       }
 
-      // ================= 微信战报 =================
-      function buildWechatReport() {
-        const d = computeAllData();
+      // ================= 战报与催兑文案 =================
+      function buildReportText() {
+        const data = computeAllData();
         if (userRole === 'supervisor') {
           return [
-            '【然总查岗通牒 · ' + d.todayStr + '】',
-            '飞哥，然总刚查完你的岗：',
-            '今日实抽：' + d.todayCount + ' 根（上限 ' + d.settings.daily_limit + ' 根）',
-            '当前连胜：' + d.zeroStats.currentStreak + ' 天 | 历史最长：' + d.zeroStats.longestStreak + ' 天',
-            '4 档终身赏单进度：' + d.claimedOrApprovedCount + ' / 4 档（待审批 ' + d.pendingCount + ' 档）',
-            '然总批示：' + (d.todayCount === 0 ? '今天稳住别破戒，睡前记得点零烟确认！' : '今天又破戒了，连胜清零，明天重新做人！')
+            '【然总查岗通牒 · 飞哥戒烟】',
+            '日期：' + data.todayStr,
+            '飞哥今日已抽：' + data.todayCount + ' 根（上限 ' + stateSettings.daily_limit + ' 根）',
+            '今日花费：¥' + data.todaySpent.toFixed(2),
+            '当前连续零烟：' + data.zeroStats.currentStreak + ' 天（累计 ' + data.zeroStats.totalZeroDays + ' 天）',
+            '4 档赏单已核销：' + data.doneCount + ' / 4 档',
+            data.todayCount === 0
+              ? '然总批示：目前还算老实，继续稳住别手欠！'
+              : '然总批示：云端后台看得清清楚楚，赶紧老实交代！'
           ].join('\n');
         }
         return [
-          '【飞哥戒烟汇报 · ' + d.todayStr + '】',
-          '今日抽烟：' + d.todayCount + ' 根（上限 ' + d.settings.daily_limit + ' 根）',
-          '当前连胜：' + d.zeroStats.currentStreak + ' 天 | 累计核验零烟：' + d.zeroStats.totalZeroDays + ' 天',
-          '4 档终身赏单进度：' + d.claimedOrApprovedCount + ' / 4 档',
-          '飞哥喊话：然总请检阅，准备兑现下一档里程碑！'
+          '【飞哥戒烟 · 今日战报汇报】',
+          '日期：' + data.todayStr,
+          '今日已抽：' + data.todayCount + ' 根 / 上限 ' + stateSettings.daily_limit + ' 根',
+          '近 7 天日均：' + data.avg7.toFixed(1) + ' 根',
+          '当前连胜：' + data.zeroStats.currentStreak + ' 天（历史最长 ' + data.zeroStats.longestStreak + ' 天）',
+          '累计核验零烟日：' + data.zeroStats.totalZeroDays + ' 天',
+          '4 档里程碑进度：已核销 ' + data.doneCount + ' / 4 档',
+          data.todayCount === 0 ? '汇报然总：今日目前一根未抽，请领导检阅！' : '汇报然总：今天手欠破戒了，接受批评教育！'
         ].join('\n');
       }
 
-      // ================= 设置与备份 =================
+      function buildUrgeText(row) {
+        const p = parseNoteJson(row.note);
+        if (row.status === 'approved') {
+          return [
+            '【飞哥戒烟 · 赏单兑现凭证】',
+            '然总已批复：' + row.title,
+            '飞哥心愿：' + (p.wish || row.title),
+            '然总批语：' + (p.comment || '准了'),
+            '然总，什么时候安排兑现？吃完记得去查岗链接点核销哈！'
+          ].join('\n');
+        }
+        return [
+          '【飞哥戒烟 · 申领赏单催审批】',
+          '达标档位：' + row.title,
+          '核验依据：' + (p.range || '系统自动核验通过'),
+          '飞哥心愿：' + (p.wish || row.title),
+          '然总快打开查岗链接点「准了」：' + buildShareUrl(roomCode, 'supervisor')
+        ].join('\n');
+      }
+
+      // ================= 设置、口令弹窗与备份 =================
+      function refreshRoomModalUI() {
+        const codeVal = sanitizeRoomCode(document.getElementById('input-room-code').value || roomCode);
+        document.getElementById('btn-role-player').className = 'role-option' + (modalRoleDraft === 'player' ? ' active-player' : '');
+        document.getElementById('btn-role-supervisor').className = 'role-option' + (modalRoleDraft === 'supervisor' ? ' active-supervisor' : '');
+        document.getElementById('preview-player-link').textContent = buildShareUrl(codeVal, 'player');
+        document.getElementById('preview-supervisor-link').textContent = buildShareUrl(codeVal, 'supervisor');
+
+        const isSup = userRole === 'supervisor';
+        const inputs = ['input-dailyLimit', 'input-baselineDaily', 'input-packPrice', 'input-packSize'];
+        inputs.forEach(function (id) {
+          document.getElementById(id).disabled = isSup;
+        });
+        document.getElementById('settings-save-row').classList.toggle('hidden', isSup);
+      }
+
+      function openRoomModal() {
+        modalRoleDraft = userRole;
+        document.getElementById('input-room-code').value = roomCode;
+        document.getElementById('input-dailyLimit').value = stateSettings.daily_limit;
+        document.getElementById('input-baselineDaily').value = stateSettings.baseline_daily;
+        document.getElementById('input-packPrice').value = stateSettings.pack_price;
+        document.getElementById('input-packSize').value = stateSettings.pack_size;
+        document.getElementById('paste-backup-input').value = '';
+        refreshRoomModalUI();
+        document.getElementById('room-modal').classList.remove('hidden');
+      }
+
       async function saveSettings(raw) {
         if (userRole === 'supervisor' || isSubmitting) return;
         const next = sanitizeSettings(raw);
         isSubmitting = true;
+        mutationVersion++;
         stateSettings = next;
+        pendingSync.settingsDirty = true;
         saveLocalCache();
         renderAll();
+
+        document.getElementById('input-dailyLimit').value = next.daily_limit;
+        document.getElementById('input-baselineDaily').value = next.baseline_daily;
+        document.getElementById('input-packPrice').value = next.pack_price;
+        document.getElementById('input-packSize').value = next.pack_size;
+
         try {
-          const url = `${SUPABASE_URL}/rest/v1/smoke_settings?on_conflict=room_code`;
-          const res = await fetch(url, {
+          const url = SUPABASE_URL + '/rest/v1/smoke_settings?on_conflict=room_code';
+          const res = await fetchWithTimeout(url, {
             method: 'POST',
-            headers: getHeaders({ 'Prefer': 'resolution=merge-duplicates' }),
+            headers: getHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
             body: JSON.stringify({
               room_code: roomCode,
               daily_limit: next.daily_limit,
@@ -3152,9 +3792,11 @@
             })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          pendingSync.settingsDirty = false;
+          saveLocalCache();
           showToast('目标与烟价设置已同步云端');
         } catch (e) {
-          showToast('设置已暂存本地');
+          showToast('设置已暂存本地，稍后自动同步');
         } finally {
           isSubmitting = false;
         }
@@ -3183,23 +3825,60 @@
           showToast('备份内容缺少有效的 records 数组');
           return false;
         }
-        stateRecords = parsed.records.map(function (r) {
-          const n = normalizeRecord(r);
-          n.room_code = roomCode;
-          return n;
-        }).sort(function (a, b) { return b.id - a.id; });
-        if (parsed.settings) stateSettings = sanitizeSettings(parsed.settings);
-        if (Array.isArray(parsed.rewards)) {
-          stateRewards = parsed.rewards.map(function (w) {
-            const n = normalizeReward(w);
+        isSubmitting = true;
+        mutationVersion++;
+        try {
+          stateRecords = parsed.records.map(function (r) {
+            const n = normalizeRecord(r);
             n.room_code = roomCode;
             return n;
           }).sort(function (a, b) { return b.id - a.id; });
+          stateRecords.forEach(function (r) {
+            pendingSync.recAdds[r.id] = r;
+            delete pendingSync.recDeletes[r.id];
+          });
+
+          if (parsed.settings) {
+            stateSettings = sanitizeSettings(parsed.settings);
+            pendingSync.settingsDirty = true;
+          }
+          if (Array.isArray(parsed.rewards)) {
+            stateRewards = parsed.rewards.map(function (w) {
+              const n = normalizeReward(w);
+              n.room_code = roomCode;
+              return n;
+            }).sort(function (a, b) { return b.id - a.id; });
+            stateRewards.forEach(function (w) {
+              pendingSync.rewAdds[w.id] = w;
+              delete pendingSync.rewDeletes[w.id];
+            });
+          }
+
+          saveLocalCache();
+          renderAll();
+          await flushPendingSync();
+          showToast('已恢复 ' + stateRecords.length + ' 条记录' + (hasPendingChanges() ? '（本地生效，待同步）' : '并同步云端'));
+          return true;
+        } finally {
+          isSubmitting = false;
         }
-        saveLocalCache();
-        renderAll();
-        showToast('已恢复 ' + stateRecords.length + ' 条记录');
-        return true;
+      }
+
+      function downloadTextFile(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
 
       // ================= 事件绑定 =================
@@ -3207,36 +3886,37 @@
       document.getElementById('tab-stats').addEventListener('click', function () { switchTab('stats'); });
       document.getElementById('tab-rewards').addEventListener('click', function () { switchTab('rewards'); });
 
-      // 今日零烟确认（事件委托）
+      // 诱因选择
+      document.getElementById('trigger-tags').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-trigger]');
+        if (!btn) return;
+        const val = btn.getAttribute('data-trigger');
+        selectedTrigger = selectedTrigger === val ? '' : val;
+        renderTriggerTags();
+      });
+
+      // 抽烟打卡 / 撤销 / 删除
+      document.getElementById('btn-add-smoke').addEventListener('click', handleAddSmoke);
+      document.getElementById('btn-undo-smoke').addEventListener('click', handleUndoSmoke);
+      document.getElementById('today-record-list').addEventListener('click', function (e) {
+        const delBtn = e.target.closest('[data-del-id]');
+        if (!delBtn) return;
+        handleDeleteRecord(Number(delBtn.getAttribute('data-del-id')), '已删除该条抽烟记录');
+      });
+
+      // 今日零烟确认 & 昨日补签
       document.getElementById('zero-confirm-area').addEventListener('click', function (e) {
         if (e.target.closest('#btn-confirm-zero-today')) {
           handleConfirmZeroDay(formatLocalDate(new Date()), false);
         }
       });
 
-      // 昨日零烟补签
       document.getElementById('btn-makeup-yesterday').addEventListener('click', function () {
-        const yStr = formatLocalDate(new Date(Date.now() - 86400000));
+        const yStr = formatLocalDate(shiftLocalDate(new Date(), -1));
         handleConfirmZeroDay(yStr, true);
       });
 
-      // 诱因、抽烟、撤销、删除
-      document.getElementById('trigger-tags').addEventListener('click', function (e) {
-        const btn = e.target.closest('.tag-btn');
-        if (!btn) return;
-        const tag = btn.getAttribute('data-tag');
-        selectedTrigger = selectedTrigger === tag ? '' : tag;
-        renderAll();
-      });
-      document.getElementById('btn-add-smoke').addEventListener('click', handleAddSmoke);
-      document.getElementById('btn-undo-smoke').addEventListener('click', handleUndoSmoke);
-      document.getElementById('today-record-list').addEventListener('click', function (e) {
-        const btn = e.target.closest('.btn-delete');
-        if (!btn) return;
-        handleDeleteRecord(Number(btn.getAttribute('data-delete-id')), '已删除该条记录');
-      });
-
-      // 3 分钟烟瘾急救
+      // 3 分钟烟瘾急救弹窗
       document.getElementById('btn-open-emergency').addEventListener('click', openEmergencyTimer);
       document.getElementById('btn-close-emergency').addEventListener('click', function () {
         stopBreathTimer();
@@ -3245,17 +3925,31 @@
       document.getElementById('btn-abort-emergency').addEventListener('click', function () {
         stopBreathTimer();
         document.getElementById('emergency-modal').classList.add('hidden');
+        showToast('已退出倒计时，千万别点烟！');
+      });
+      document.getElementById('emergency-modal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          stopBreathTimer();
+          this.classList.add('hidden');
+        }
       });
 
-      // 训话/夸奖弹窗关闭与不服顶嘴
+      // 然总训话 / 夸奖弹窗
       document.getElementById('btn-talkback-roast').addEventListener('click', function () {
+        talkbackCount++;
         const box = document.getElementById('feedback-modal-box');
-        document.getElementById('feedback-modal-tag').textContent = '顶嘴加倍';
+        const top = document.getElementById('feedback-modal-top');
         document.getElementById('feedback-modal-quote').textContent = drawFromDeck('talkback', ROAST_POOLS.talkback);
-        box.classList.remove('shake');
-        void box.offsetWidth;
-        box.classList.add('shake');
-        try { if (navigator.vibrate) navigator.vibrate([50, 30, 80]); } catch (e) {}
+        document.getElementById('feedback-modal-tag').textContent = '顶嘴加罚 ×' + talkbackCount;
+        if (talkbackCount >= 2) {
+          box.className = 'feedback-modal-box roast-severe';
+          top.className = 'feedback-top roast-severe';
+          document.getElementById('feedback-modal-title').textContent = '然总彻底红温处刑';
+        }
+        try {
+          if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+        } catch (e) {}
+        triggerShake(box);
       });
       document.getElementById('btn-close-feedback').addEventListener('click', function () {
         document.getElementById('feedback-modal').classList.add('hidden');
@@ -3264,43 +3958,53 @@
         if (e.target === this) this.classList.add('hidden');
       });
 
-      // 里程碑申领、催兑、撤回、审批、核销
+      // 统计页战报复制
+      document.getElementById('btn-copy-report').addEventListener('click', function () {
+        const ok = copyText(buildReportText());
+        showToast(ok ? '已复制战报，快去微信粘贴吧！' : '复制失败，请手动截屏');
+      });
+
+      // 然总手动刷新
+      document.getElementById('btn-manual-refresh').addEventListener('click', function () {
+        fetchAllFromSupabase(true);
+      });
+
+      // 里程碑卡片按钮事件委托
       document.getElementById('milestones-list').addEventListener('click', async function (e) {
         const claimBtn = e.target.closest('[data-claim-type]');
-        if (claimBtn) { openClaimModal(claimBtn.getAttribute('data-claim-type')); return; }
-
-        const urgeApp = e.target.closest('[data-urge-approve-id]');
-        if (urgeApp) {
-          const row = stateRewards.find(function (w) { return w.id === Number(urgeApp.getAttribute('data-urge-approve-id')); });
-          if (row) {
-            const parsed = parseNoteJson(row.note);
-            const txt = '【飞哥催批赏单】然总！我已达成「' + row.title + '」，心愿是「' + (parsed.wish || row.title) + '」，快打开查岗链接点“准了”！';
-            showToast(copyText(txt) ? '催审批文案已复制，快发微信给然总！' : '复制失败');
-          }
+        if (claimBtn) {
+          openClaimModal(claimBtn.getAttribute('data-claim-type'));
           return;
         }
 
-        const urgeRed = e.target.closest('[data-urge-redeem-id]');
-        if (urgeRed) {
-          const row = stateRewards.find(function (w) { return w.id === Number(urgeRed.getAttribute('data-urge-redeem-id')); });
+        const urgeBtn = e.target.closest('[data-urge-id]');
+        if (urgeBtn) {
+          const id = Number(urgeBtn.getAttribute('data-urge-id'));
+          const row = stateRewards.find(function (w) { return w.id === id; });
           if (row) {
-            const parsed = parseNoteJson(row.note);
-            const txt = '【飞哥催兑现】然总！「' + row.title + '」（' + (parsed.wish || '') + '）你已经批了，啥时候安排兑现？';
-            showToast(copyText(txt) ? '催兑现文案已复制，快发微信给然总！' : '复制失败');
+            const ok = copyText(buildUrgeText(row));
+            showToast(ok ? '已复制催兑文案，快发微信给然总！' : '复制失败');
           }
           return;
         }
 
         const wdBtn = e.target.closest('[data-withdraw-id]');
         if (wdBtn) {
-          await deleteRewardRow(Number(wdBtn.getAttribute('data-withdraw-id')));
-          showToast('已撤回申领');
+          if (isSubmitting) return;
+          isSubmitting = true;
+          try {
+            await deleteRewardRow(Number(wdBtn.getAttribute('data-withdraw-id')));
+            showToast('已撤回申领');
+          } finally {
+            isSubmitting = false;
+          }
           return;
         }
 
         const appBtn = e.target.closest('[data-approve-id]');
         const rejBtn = e.target.closest('[data-reject-id]');
         if (appBtn || rejBtn) {
+          if (isSubmitting) return;
           const id = Number((appBtn || rejBtn).getAttribute(appBtn ? 'data-approve-id' : 'data-reject-id'));
           const row = stateRewards.find(function (w) { return w.id === id; });
           if (!row) return;
@@ -3309,82 +4013,90 @@
           const cmt = cmtEl ? cmtEl.value.trim() : '';
           const newStatus = appBtn ? 'approved' : 'rejected';
           const defaultCmt = appBtn ? '准了，安排兑现！' : '核验存疑，驳回重来';
-          await patchRewardRow(id, { status: newStatus, note: encodeNoteJson(parsed.wish, cmt || defaultCmt, parsed.range) });
-          showToast(appBtn ? '已批复发券！' : '已驳回该赏单');
+          isSubmitting = true;
+          try {
+            await patchRewardRow(id, { status: newStatus, note: encodeNoteJson(parsed.wish, cmt || defaultCmt, parsed.range) });
+            showToast(appBtn ? '已批复发券！' : '已驳回该赏单');
+          } finally {
+            isSubmitting = false;
+          }
           return;
         }
 
         const redBtn = e.target.closest('[data-redeem-id]');
         if (redBtn) {
+          if (isSubmitting) return;
           const id = Number(redBtn.getAttribute('data-redeem-id'));
-          await patchRewardRow(id, { status: 'done' });
-          showToast('已请客核销，本档永久结项！');
+          isSubmitting = true;
+          try {
+            await patchRewardRow(id, { status: 'done' });
+            showToast('已请客核销，本档永久结项！');
+          } finally {
+            isSubmitting = false;
+          }
         }
       });
 
-      document.getElementById('btn-close-claim').addEventListener('click', function () { document.getElementById('claim-modal').classList.add('hidden'); });
-      document.getElementById('btn-cancel-claim').addEventListener('click', function () { document.getElementById('claim-modal').classList.add('hidden'); });
+      // 申领弹窗
+      document.getElementById('btn-close-claim').addEventListener('click', function () {
+        pendingClaimMilestone = null;
+        document.getElementById('claim-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-cancel-claim').addEventListener('click', function () {
+        pendingClaimMilestone = null;
+        document.getElementById('claim-modal').classList.add('hidden');
+      });
+      document.getElementById('claim-modal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          pendingClaimMilestone = null;
+          this.classList.add('hidden');
+        }
+      });
       document.getElementById('btn-confirm-claim').addEventListener('click', handleConfirmClaim);
 
-      document.getElementById('btn-copy-report').addEventListener('click', function () {
-        showToast(copyText(buildWechatReport()) ? '战报已复制，快去微信粘贴吧' : '复制失败');
+      // 口令、视角、设置与备份弹窗
+      document.getElementById('btn-open-room').addEventListener('click', openRoomModal);
+      document.getElementById('btn-close-room-modal').addEventListener('click', function () {
+        document.getElementById('room-modal').classList.add('hidden');
+      });
+      document.getElementById('room-modal').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.add('hidden');
       });
 
-      // 口令、视角、设置与备份综合弹窗
-      function refreshSharePreviews() {
-        const code = sanitizeRoomCode(document.getElementById('input-room-code').value);
-        document.getElementById('preview-player-link').textContent = buildShareUrl(code, 'player');
-        document.getElementById('preview-supervisor-link').textContent = buildShareUrl(code, 'supervisor');
-      }
-
-      function updateRoleButtons() {
-        document.getElementById('btn-role-player').className = 'role-option' + (modalDraftRole === 'player' ? ' active-player' : '');
-        document.getElementById('btn-role-supervisor').className = 'role-option' + (modalDraftRole === 'supervisor' ? ' active-supervisor' : '');
-      }
-
-      document.getElementById('btn-open-room').addEventListener('click', function () {
-        document.getElementById('input-room-code').value = roomCode;
-        modalDraftRole = userRole;
-        updateRoleButtons();
-        refreshSharePreviews();
-
-        const isSup = userRole === 'supervisor';
-        document.getElementById('input-dailyLimit').value = stateSettings.daily_limit;
-        document.getElementById('input-baselineDaily').value = stateSettings.baseline_daily;
-        document.getElementById('input-packPrice').value = stateSettings.pack_price;
-        document.getElementById('input-packSize').value = stateSettings.pack_size;
-        ['input-dailyLimit', 'input-baselineDaily', 'input-packPrice', 'input-packSize'].forEach(function (id) {
-          document.getElementById(id).disabled = isSup;
-        });
-        document.getElementById('settings-save-row').classList.toggle('hidden', isSup);
-        document.getElementById('paste-backup-input').value = '';
-        document.getElementById('room-modal').classList.remove('hidden');
+      document.getElementById('input-room-code').addEventListener('input', refreshRoomModalUI);
+      document.getElementById('btn-role-player').addEventListener('click', function () {
+        modalRoleDraft = 'player';
+        refreshRoomModalUI();
+      });
+      document.getElementById('btn-role-supervisor').addEventListener('click', function () {
+        modalRoleDraft = 'supervisor';
+        refreshRoomModalUI();
       });
 
-      document.getElementById('btn-close-room-modal').addEventListener('click', function () { document.getElementById('room-modal').classList.add('hidden'); });
-      document.getElementById('input-room-code').addEventListener('input', refreshSharePreviews);
-      document.getElementById('btn-role-player').addEventListener('click', function () { modalDraftRole = 'player'; updateRoleButtons(); });
-      document.getElementById('btn-role-supervisor').addEventListener('click', function () { modalDraftRole = 'supervisor'; updateRoleButtons(); });
-      document.getElementById('btn-apply-room').addEventListener('click', async function () {
-        roomCode = sanitizeRoomCode(document.getElementById('input-room-code').value);
-        userRole = modalDraftRole;
+      document.getElementById('btn-apply-room').addEventListener('click', function () {
+        const nextCode = sanitizeRoomCode(document.getElementById('input-room-code').value);
+        const roomChanged = nextCode !== roomCode;
+        roomCode = nextCode;
+        userRole = modalRoleDraft;
         try {
           localStorage.setItem(STORAGE_ROOM_KEY, roomCode);
           localStorage.setItem(STORAGE_ROLE_KEY, userRole);
         } catch (e) {}
-        updateUrlSafely();
+        updateUrlQuery();
         document.getElementById('room-modal').classList.add('hidden');
-        await fetchAllFromSupabase(false);
-        showToast(userRole === 'supervisor' ? '已切换至然总查岗视角' : '已切换至飞哥打卡视角');
+        if (roomChanged) loadLocalCache();
+        renderAll();
+        fetchAllFromSupabase(true);
       });
 
       document.getElementById('btn-copy-player-link').addEventListener('click', function () {
-        showToast(copyText(buildShareUrl(document.getElementById('input-room-code').value, 'player')) ? '已复制飞哥打卡链接' : '复制失败');
+        const url = document.getElementById('preview-player-link').textContent;
+        showToast(copyText(url) ? '已复制飞哥打卡链接' : '复制失败');
       });
       document.getElementById('btn-copy-supervisor-link').addEventListener('click', function () {
-        showToast(copyText(buildShareUrl(document.getElementById('input-room-code').value, 'supervisor')) ? '已复制然总查岗链接' : '复制失败');
+        const url = document.getElementById('preview-supervisor-link').textContent;
+        showToast(copyText(url) ? '已复制然总查岗链接' : '复制失败');
       });
-      document.getElementById('btn-manual-refresh').addEventListener('click', function () { fetchAllFromSupabase(true); });
 
       document.getElementById('btn-save-settings').addEventListener('click', function () {
         saveSettings({
@@ -3396,128 +4108,156 @@
       });
 
       document.getElementById('btn-export-json').addEventListener('click', function () {
-        try {
-          const blob = new Blob([buildBackupJson()], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'feige-quit-' + roomCode + '-' + formatLocalDate(new Date()) + '.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast('备份文件已导出');
-        } catch (e) { showToast('导出失败'); }
+        const fname = 'feige-backup-' + roomCode + '-' + formatLocalDate(new Date()) + '.json';
+        const ok = downloadTextFile(fname, buildBackupJson(), 'application/json;charset=utf-8');
+        showToast(ok ? '已导出备份文件' : '导出失败，请点「复制 JSON」');
       });
 
       document.getElementById('btn-copy-json').addEventListener('click', function () {
-        const txt = buildBackupJson();
-        if (copyText(txt)) showToast('JSON 备份已复制');
-        else { document.getElementById('paste-backup-input').value = txt; showToast('已填入下方输入框'); }
+        showToast(copyText(buildBackupJson()) ? '已复制完整 JSON 备份' : '复制失败');
       });
 
       document.getElementById('btn-import-file').addEventListener('click', function () {
-        const fi = document.getElementById('file-import-input');
-        fi.value = '';
-        fi.click();
+        if (userRole === 'supervisor') { showToast('然总只读视角无法导入数据'); return; }
+        document.getElementById('file-import-input').click();
       });
 
       document.getElementById('file-import-input').addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = async function (ev) {
-          if (await restoreBackupJson(ev.target.result)) document.getElementById('room-modal').classList.add('hidden');
+        reader.onload = function () {
+          restoreBackupJson(String(reader.result || ''));
         };
-        reader.readAsText(file, 'utf-8');
+        reader.readAsText(file);
+        e.target.value = '';
       });
 
-      document.getElementById('btn-paste-restore').addEventListener('click', async function () {
-        if (await restoreBackupJson(document.getElementById('paste-backup-input').value)) {
-          document.getElementById('room-modal').classList.add('hidden');
+      document.getElementById('btn-paste-restore').addEventListener('click', function () {
+        if (userRole === 'supervisor') { showToast('然总只读视角无法恢复数据'); return; }
+        const val = document.getElementById('paste-backup-input').value;
+        if (!val.trim()) { showToast('请先粘贴 JSON 内容'); return; }
+        restoreBackupJson(val);
+      });
+
+      function buildCleanDeployHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        const masks = clone.querySelectorAll('.modal-mask');
+        for (let i = 0; i < masks.length; i++) {
+          masks[i].classList.add('hidden');
         }
+        const toastEl = clone.querySelector('#toast');
+        if (toastEl) {
+          toastEl.classList.remove('show');
+          toastEl.textContent = '';
+        }
+        const supBanner = clone.querySelector('#supervisor-banner');
+        if (supBanner) supBanner.classList.add('hidden');
+        const pIndex = clone.querySelector('#page-index');
+        const pStats = clone.querySelector('#page-stats');
+        const pRew = clone.querySelector('#page-rewards');
+        if (pIndex) pIndex.classList.remove('hidden');
+        if (pStats) pStats.classList.add('hidden');
+        if (pRew) pRew.classList.add('hidden');
+        const tIndex = clone.querySelector('#tab-index');
+        const tStats = clone.querySelector('#tab-stats');
+        const tRew = clone.querySelector('#tab-rewards');
+        if (tIndex) tIndex.classList.add('active');
+        if (tStats) tStats.classList.remove('active');
+        if (tRew) tRew.classList.remove('active');
+        const syncDot = clone.querySelector('#sync-dot');
+        const syncTxt = clone.querySelector('#sync-status-text');
+        if (syncDot) syncDot.className = 'sync-dot';
+        if (syncTxt) syncTxt.textContent = '同步中...';
+        const clearIds = [
+          '#zero-confirm-area', '#trigger-tags', '#today-record-list',
+          '#trend-chart', '#time-slots-list', '#trigger-stats-list',
+          '#advice-list', '#milestones-list', '#rewards-history-list', '#zero-calendar-grid'
+        ];
+        for (let i = 0; i < clearIds.length; i++) {
+          const node = clone.querySelector(clearIds[i]);
+          if (node) node.innerHTML = '';
+        }
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      document.getElementById('btn-copy-deploy-html').addEventListener('click', function () {
+        const ok = copyText(buildCleanDeployHtml());
+        showToast(ok ? '已复制完整源码，直接去 GitHub 全选粘贴吧！' : '复制失败，请切到右上角代码视图按 Ctrl+A / Ctrl+C');
       });
 
       document.getElementById('btn-download-deploy-html').addEventListener('click', function () {
+        const ok = downloadTextFile('index.html', buildCleanDeployHtml(), 'text/html;charset=utf-8');
+        showToast(ok ? '已开始下载 index.html' : '当前预览环境禁止下载，请点上方一键复制');
+      });
+
+      // 云端连接诊断弹窗
+      document.getElementById('btn-sync-diag').addEventListener('click', function () {
+        renderDiagModal();
+        document.getElementById('diag-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-diag').addEventListener('click', function () {
+        document.getElementById('diag-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-diag-close-bottom').addEventListener('click', function () {
+        document.getElementById('diag-modal').classList.add('hidden');
+      });
+      document.getElementById('diag-modal').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.add('hidden');
+      });
+      document.getElementById('btn-diag-retry').addEventListener('click', async function () {
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = '检测中...';
         try {
-          const clone = document.documentElement.cloneNode(true);
-          clone.querySelectorAll('head script').forEach(function (s) {
-            if (s.parentNode) s.parentNode.removeChild(s);
-          });
-          [
-            'room-modal', 'feedback-modal', 'emergency-modal', 'claim-modal',
-            'supervisor-banner', 'graduation-banner', 'yesterday-makeup-card',
-            'rewards-degrade-notice', 'tab-rewards-dot', 'page-stats', 'page-rewards'
-          ].forEach(function (id) {
-            const el = clone.querySelector('#' + id);
-            if (el) el.classList.add('hidden');
-          });
-          const pageIndex = clone.querySelector('#page-index');
-          if (pageIndex) pageIndex.classList.remove('hidden');
-          const tabIdx = clone.querySelector('#tab-index');
-          const tabSt = clone.querySelector('#tab-stats');
-          const tabRw = clone.querySelector('#tab-rewards');
-          if (tabIdx) tabIdx.classList.add('active');
-          if (tabSt) tabSt.classList.remove('active');
-          if (tabRw) tabRw.classList.remove('active');
-          const toastEl = clone.querySelector('#toast');
-          if (toastEl) {
-            toastEl.classList.remove('show');
-            toastEl.textContent = '';
-          }
-          const heroCard = clone.querySelector('#hero-count-card');
-          if (heroCard) heroCard.classList.remove('shake');
-          const fbBox = clone.querySelector('#feedback-modal-box');
-          if (fbBox) fbBox.classList.remove('shake');
-          [
-            'zero-confirm-area', 'trigger-tags', 'today-record-list', 'trend-chart',
-            'time-slots-list', 'trigger-stats-list', 'advice-list', 'milestones-list',
-            'rewards-history-list', 'zero-calendar-grid'
-          ].forEach(function (id) {
-            const el = clone.querySelector('#' + id);
-            if (el) el.innerHTML = '';
-          });
-          const pasteArea = clone.querySelector('#paste-backup-input');
-          if (pasteArea) pasteArea.value = '';
-
-          const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
-          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-          showToast('已触发下载 index.html（若未弹出请改用代码页复制）');
-        } catch (e) {
-          showToast('预览框限制下载，请切到右侧「代码」页复制保存');
+          await fetchAllFromSupabase(true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '立即重测同步';
         }
       });
 
-      // ================= 启动 =================
-      initRoomAndRole();
-      updateUrlSafely();
-      loadLocalCache();
-      renderAll();
-      fetchAllFromSupabase(false);
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') {
-          if (userRole === 'supervisor') fetchAllFromSupabase(false);
-          else renderAll();
-        }
-      });
-
+      // 定时同步、跨日刷新与时长刷新
       setInterval(function () {
         if (document.visibilityState !== 'visible') return;
-        if (userRole === 'supervisor') fetchAllFromSupabase(false);
-        else if (activeTab === 'index') {
-          const sinceMs = stateRecords.length ? Math.max(0, Date.now() - stateRecords[0].id) : null;
-          document.getElementById('time-since-last').textContent = formatDuration(sinceMs);
+        const todayNow = formatLocalDate(new Date());
+        if (todayNow !== lastRenderedDateStr) {
+          renderAll();
+          return;
+        }
+        if (userRole === 'supervisor') {
+          fetchAllFromSupabase(false);
+        } else {
+          if (hasPendingChanges()) flushPendingSync();
+          if (activeTab === 'index') {
+            const sinceMs = stateRecords.length ? Math.max(0, Date.now() - stateRecords[0].id) : null;
+            document.getElementById('time-since-last').textContent = formatDuration(sinceMs);
+          }
         }
       }, 30000);
+
+      // 页面唤醒时立刻校准倒计时或刷新数据
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          if (breathActive) updateBreathCountdown();
+          if (userRole === 'supervisor') fetchAllFromSupabase(false);
+          else if (hasPendingChanges()) flushPendingSync();
+        }
+      });
+
+      // ================= 应用启动入口 =================
+      function boot() {
+        initRoomAndRole();
+        loadLocalCache();
+        renderAll();
+        fetchAllFromSupabase(false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
     })();
   </script>
 </body>
