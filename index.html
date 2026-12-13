@@ -1827,6 +1827,9 @@
         pack_size: 20
       };
 
+      const OVER_LIMIT_PUSHUPS_PER_CIG = 5;
+      const OVER_LIMIT_YUAN_PER_CIG = 5;
+
       const TRIGGERS = [
         '手欠嘴痒纯犯贱',
         '饭后不抽浑身刺挠',
@@ -3271,7 +3274,7 @@
 
         descEl.textContent =
           '今日上限 ' + limit + ' 根已全部用完（当前已抽 ' + todayCount + ' 根）！' +
-          '再抽这一根就直接超标第 ' + nextOver + ' 根：不仅触发然总处刑，还将累计罚做 ' + (nextOver * 20) + ' 个俯卧撑（或给然总发 ¥' + (nextOver * 10) + ' 惩罚红包）。';
+          '再抽这一根就直接超标第 ' + nextOver + ' 根：不仅触发然总处刑，还将累计罚做 ' + (nextOver * OVER_LIMIT_PUSHUPS_PER_CIG) + ' 个俯卧撑（或给然总发 ¥' + (nextOver * OVER_LIMIT_YUAN_PER_CIG) + ' 惩罚红包）。';
 
         let secLeft = 5;
         forceBtn.disabled = true;
@@ -3511,8 +3514,8 @@
         const overAlertEl = document.getElementById('over-limit-alert');
         if (isOver) {
           const overBy = data.todayCount - stateSettings.daily_limit;
-          const pushups = overBy * 20;
-          const redPacket = overBy * 10;
+          const pushups = overBy * OVER_LIMIT_PUSHUPS_PER_CIG;
+          const redPacket = overBy * OVER_LIMIT_YUAN_PER_CIG;
           overAlertEl.innerHTML =
             '<div class="over-limit-alert-title">已突破今日红线 · 超标 ' + overBy + ' 根！</div>' +
             '<div class="over-limit-alert-desc">然总追责罚单：罚做 <strong>' + pushups + ' 个俯卧撑</strong>，或自觉给然总发 <strong>¥' + redPacket + ' 惩罚红包</strong>（仍需如实记录，严禁瞒报）。</div>' +
@@ -3820,8 +3823,8 @@
       function buildOverlimitFineText() {
         const data = computeAllData();
         const overBy = Math.max(1, data.todayCount - stateSettings.daily_limit);
-        const pushups = overBy * 20;
-        const redPacket = overBy * 10;
+        const pushups = overBy * OVER_LIMIT_PUSHUPS_PER_CIG;
+        const redPacket = overBy * OVER_LIMIT_YUAN_PER_CIG;
         if (userRole === 'supervisor') {
           return [
             '【然总超标追责罚单 · 飞哥戒烟】',
@@ -3845,7 +3848,7 @@
         const data = computeAllData();
         const overBy = Math.max(0, data.todayCount - stateSettings.daily_limit);
         const fineLine = overBy > 0
-          ? ('超标罚单：超标 ' + overBy + ' 根（需罚 ' + (overBy * 20) + ' 个俯卧撑 或 ¥' + (overBy * 10) + ' 红包）')
+          ? ('超标罚单：超标 ' + overBy + ' 根（需罚 ' + (overBy * OVER_LIMIT_PUSHUPS_PER_CIG) + ' 个俯卧撑 或 ¥' + (overBy * OVER_LIMIT_YUAN_PER_CIG) + ' 红包）')
           : '';
         if (userRole === 'supervisor') {
           const lines = [
@@ -3876,17 +3879,6 @@
         if (fineLine) lines.push(fineLine);
         lines.push(data.todayCount === 0 ? '汇报然总：今日目前一根未抽，请领导检阅！' : '汇报然总：今天手欠破戒了，接受批评教育！');
         return lines.join('\n');
-      }
-        return [
-          '【飞哥戒烟 · 今日战报汇报】',
-          '日期：' + data.todayStr,
-          '今日已抽：' + data.todayCount + ' 根 / 上限 ' + stateSettings.daily_limit + ' 根',
-          '近 7 天日均：' + data.avg7.toFixed(1) + ' 根',
-          '当前连胜：' + data.zeroStats.currentStreak + ' 天（历史最长 ' + data.zeroStats.longestStreak + ' 天）',
-          '累计核验零烟日：' + data.zeroStats.totalZeroDays + ' 天',
-          '4 档里程碑进度：已核销 ' + data.doneCount + ' / 4 档',
-          data.todayCount === 0 ? '汇报然总：今日目前一根未抽，请领导检阅！' : '汇报然总：今天手欠破戒了，接受批评教育！'
-        ].join('\n');
       }
 
       function buildUrgeText(row) {
@@ -4344,10 +4336,20 @@
 
       // ================= 应用启动入口 =================
       function boot() {
-        initRoomAndRole();
-        loadLocalCache();
-        renderAll();
-        fetchAllFromSupabase(false);
+        try {
+          initRoomAndRole();
+          loadLocalCache();
+          renderAll();
+          fetchAllFromSupabase(false);
+        } catch (err) {
+          setSyncBadge('offline', '启动异常');
+          lastCloudDiag = {
+            ok: false,
+            code: 'INIT_ERROR',
+            raw: String(err && err.message ? err.message : err),
+            advice: '页面初始化异常，请刷新重试。'
+          };
+        }
       }
 
       if (document.readyState === 'loading') {
