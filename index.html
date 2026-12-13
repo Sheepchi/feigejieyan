@@ -396,6 +396,97 @@
       font-weight: 500;
     }
 
+    /* 超标红线追责罚单条 */
+    .over-limit-alert {
+      margin-top: 10px;
+      background-color: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #991b1b;
+    }
+
+    .over-limit-alert-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .over-limit-alert-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #7f1d1d;
+      margin-bottom: 8px;
+    }
+
+    .btn-fine-copy {
+      width: 100%;
+      border: 1px solid var(--danger);
+      background-color: #ffffff;
+      color: var(--danger-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-fine-copy:active { background-color: #fee2e2; }
+
+    /* 超标 5 秒防冲动拦截弹窗 */
+    .intercept-box {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid #991b1b;
+      box-shadow: 0 22px 55px rgba(127, 29, 29, 0.38);
+    }
+
+    .intercept-top {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intercept-title { font-size: 15.5px; font-weight: 800; }
+
+    .intercept-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .intercept-body { padding: 18px; }
+
+    .intercept-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .intercept-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     /* 诱因与打卡按钮 */
     .tag-group {
       display: flex;
@@ -1247,41 +1338,6 @@
     }
     .btn-copy-small.supervisor-tint { border-color: #bfdbfe; background-color: var(--supervisor-soft); color: var(--supervisor); }
 
-    .backup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .btn-backup {
-      border: 1px solid var(--border);
-      background-color: #ffffff;
-      color: var(--text-body);
-      font-size: 12px;
-      padding: 9px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .paste-area {
-      width: 100%;
-      min-height: 64px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      resize: vertical;
-      margin-bottom: 8px;
-    }
-
-    .btn-restore {
-      width: 100%;
-      border: none;
-      background-color: var(--bg-accent-soft);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
     /* 轻提示 Toast */
     .toast {
       position: fixed;
@@ -1382,6 +1438,9 @@
 
           <!-- 今日零烟日确认区 -->
           <div id="zero-confirm-area" class="zero-confirm-wrap"></div>
+
+          <!-- 超标追责罚单提醒（超上限时显示） -->
+          <div id="over-limit-alert" class="over-limit-alert hidden"></div>
         </div>
 
         <!-- 抽烟打卡与烟瘾急救区（仅飞哥视角可见） -->
@@ -1608,6 +1667,24 @@
     </div>
   </div>
 
+  <!-- 达到/超过每日上限 · 5 秒防冲动红线拦截弹窗 -->
+  <div id="overlimit-modal" class="modal-mask hidden" role="dialog" aria-modal="true">
+    <div id="overlimit-modal-box" class="intercept-box">
+      <div class="intercept-top">
+        <span class="intercept-title">红线拦截 · 今日上限已用完</span>
+        <button id="btn-close-overlimit" type="button" class="intercept-close" aria-label="关闭">&times;</button>
+      </div>
+      <div class="intercept-body">
+        <div id="overlimit-modal-desc" class="intercept-desc"></div>
+        <div class="intercept-actions">
+          <button id="btn-overlimit-resist" type="button" class="btn-primary-green" style="width:100%;">悬崖勒马 · 改去扛 3 分钟</button>
+          <button id="btn-overlimit-force" type="button" class="btn-danger-main" style="width:100%;" disabled>冷静 5 秒后再决定是否继续作死...</button>
+          <button id="btn-cancel-overlimit" type="button" class="btn-secondary" style="width:100%;">算了，先不点了</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 里程碑申领心愿弹窗 -->
   <div id="claim-modal" class="modal-mask hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -1693,24 +1770,6 @@
       <div id="settings-save-row" class="modal-actions">
         <button id="btn-save-settings" type="button" class="btn-primary-green" style="flex:1;">保存目标与烟价</button>
       </div>
-
-      <!-- JSON 备份导出/导入 -->
-      <div class="divider"></div>
-      <div class="section-subtitle">JSON 数据备份与恢复</div>
-      <div class="backup-grid">
-        <button id="btn-export-json" type="button" class="btn-backup">导出文件</button>
-        <button id="btn-copy-json" type="button" class="btn-backup">复制 JSON</button>
-        <button id="btn-import-file" type="button" class="btn-backup">导入文件</button>
-      </div>
-      <input id="file-import-input" type="file" accept=".json,application/json" style="display: none;" />
-      <textarea id="paste-backup-input" class="paste-area" placeholder="粘贴备份 JSON 内容以恢复本地数据..."></textarea>
-      <button id="btn-paste-restore" type="button" class="btn-restore">从粘贴内容恢复</button>
-
-      <!-- 一键导出部署单文件 -->
-      <div class="divider"></div>
-      <div class="section-subtitle">部署源码一键获取（直接粘贴到 GitHub）</div>
-      <button id="btn-copy-deploy-html" type="button" class="btn-primary-green" style="width:100%;margin-bottom:8px;">一键复制完整 index.html 源码</button>
-      <button id="btn-download-deploy-html" type="button" class="btn-secondary" style="width:100%;">下载部署版 index.html 文件</button>
     </div>
   </div>
 
@@ -1974,6 +2033,7 @@
       let breathInterval = null;
       let breathEndTime = 0;
       let breathActive = false;
+      let overlimitInterval = null;
 
       let mutationVersion = 0;
       let lastGeneratedId = 0;
@@ -3028,7 +3088,7 @@
         }
       }
 
-      async function handleAddSmoke() {
+      async function executeAddSmoke() {
         if (userRole === 'supervisor' || isSubmitting) return;
         isSubmitting = true;
         document.getElementById('btn-add-smoke').disabled = true;
@@ -3187,6 +3247,58 @@
           isSubmitting = false;
           document.getElementById('btn-add-smoke').disabled = false;
         }
+      }
+
+      // ================= 超标红线 5 秒防冲动拦截 =================
+      function stopOverlimitTimer() {
+        if (overlimitInterval) {
+          clearInterval(overlimitInterval);
+          overlimitInterval = null;
+        }
+      }
+
+      function closeOverlimitModal() {
+        stopOverlimitTimer();
+        document.getElementById('overlimit-modal').classList.add('hidden');
+      }
+
+      function openOverlimitIntercept(todayCount) {
+        stopOverlimitTimer();
+        const limit = stateSettings.daily_limit;
+        const nextOver = Math.max(1, todayCount + 1 - limit);
+        const descEl = document.getElementById('overlimit-modal-desc');
+        const forceBtn = document.getElementById('btn-overlimit-force');
+
+        descEl.textContent =
+          '今日上限 ' + limit + ' 根已全部用完（当前已抽 ' + todayCount + ' 根）！' +
+          '再抽这一根就直接超标第 ' + nextOver + ' 根：不仅触发然总处刑，还将累计罚做 ' + (nextOver * 20) + ' 个俯卧撑（或给然总发 ¥' + (nextOver * 10) + ' 惩罚红包）。';
+
+        let secLeft = 5;
+        forceBtn.disabled = true;
+        forceBtn.textContent = '冷静 ' + secLeft + ' 秒后才可执迷不悟 (+1)';
+        document.getElementById('overlimit-modal').classList.remove('hidden');
+        triggerShake(document.getElementById('overlimit-modal-box'));
+
+        overlimitInterval = setInterval(function () {
+          secLeft--;
+          if (secLeft <= 0) {
+            stopOverlimitTimer();
+            forceBtn.disabled = false;
+            forceBtn.textContent = '执迷不悟 · 如实记录超标 +1';
+          } else {
+            forceBtn.textContent = '冷静 ' + secLeft + ' 秒后才可执迷不悟 (+1)';
+          }
+        }, 1000);
+      }
+
+      function handleAddSmoke() {
+        if (userRole === 'supervisor' || isSubmitting) return;
+        const data = computeAllData();
+        if (data.todayCount >= stateSettings.daily_limit) {
+          openOverlimitIntercept(data.todayCount);
+          return;
+        }
+        executeAddSmoke();
       }
 
       async function handleDeleteRecord(id, msg) {
@@ -3393,6 +3505,24 @@
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>' +
               '<span>今日一根没抽 · 确认零烟日</span>' +
             '</button>';
+        }
+
+        // 超标追责罚单提醒
+        const overAlertEl = document.getElementById('over-limit-alert');
+        if (isOver) {
+          const overBy = data.todayCount - stateSettings.daily_limit;
+          const pushups = overBy * 20;
+          const redPacket = overBy * 10;
+          overAlertEl.innerHTML =
+            '<div class="over-limit-alert-title">已突破今日红线 · 超标 ' + overBy + ' 根！</div>' +
+            '<div class="over-limit-alert-desc">然总追责罚单：罚做 <strong>' + pushups + ' 个俯卧撑</strong>，或自觉给然总发 <strong>¥' + redPacket + ' 惩罚红包</strong>（仍需如实记录，严禁瞒报）。</div>' +
+            '<button id="btn-copy-overlimit-fine" type="button" class="btn-fine-copy">' +
+              (isSup ? '复制超标追责罚单拷打飞哥' : '复制超标认罚检讨发给然总') +
+            '</button>';
+          overAlertEl.classList.remove('hidden');
+        } else {
+          overAlertEl.classList.add('hidden');
+          overAlertEl.innerHTML = '';
         }
 
         // 飞哥操作区
@@ -3687,21 +3817,66 @@
       }
 
       // ================= 战报与催兑文案 =================
-      function buildReportText() {
+      function buildOverlimitFineText() {
         const data = computeAllData();
+        const overBy = Math.max(1, data.todayCount - stateSettings.daily_limit);
+        const pushups = overBy * 20;
+        const redPacket = overBy * 10;
         if (userRole === 'supervisor') {
           return [
+            '【然总超标追责罚单 · 飞哥戒烟】',
+            '日期：' + data.todayStr,
+            '飞哥今日已抽 ' + data.todayCount + ' 根，突破上限（' + stateSettings.daily_limit + ' 根），超标 ' + overBy + ' 根！',
+            '然总宣判二选一：',
+            '1. 拍视频做满 ' + pushups + ' 个俯卧撑；',
+            '2. 立刻给然总发 ¥' + redPacket + ' 超标惩罚红包！',
+            '赶紧老实认罚，明天不许再超！'
+          ].join('\n');
+        }
+        return [
+          '【飞哥超标认罚检讨书】',
+          '日期：' + data.todayStr,
+          '向然总坦白：今天没管住嘴，已抽 ' + data.todayCount + ' 根（上限 ' + stateSettings.daily_limit + ' 根），超标 ' + overBy + ' 根。',
+          '自愿接受处罚：做 ' + pushups + ' 个俯卧撑 或 给然总发 ¥' + redPacket + ' 惩罚红包，绝不赖账！'
+        ].join('\n');
+      }
+
+      function buildReportText() {
+        const data = computeAllData();
+        const overBy = Math.max(0, data.todayCount - stateSettings.daily_limit);
+        const fineLine = overBy > 0
+          ? ('超标罚单：超标 ' + overBy + ' 根（需罚 ' + (overBy * 20) + ' 个俯卧撑 或 ¥' + (overBy * 10) + ' 红包）')
+          : '';
+        if (userRole === 'supervisor') {
+          const lines = [
             '【然总查岗通牒 · 飞哥戒烟】',
             '日期：' + data.todayStr,
             '飞哥今日已抽：' + data.todayCount + ' 根（上限 ' + stateSettings.daily_limit + ' 根）',
             '今日花费：¥' + data.todaySpent.toFixed(2),
             '当前连续零烟：' + data.zeroStats.currentStreak + ' 天（累计 ' + data.zeroStats.totalZeroDays + ' 天）',
-            '4 档赏单已核销：' + data.doneCount + ' / 4 档',
+            '4 档赏单已核销：' + data.doneCount + ' / 4 档'
+          ];
+          if (fineLine) lines.push(fineLine);
+          lines.push(
             data.todayCount === 0
               ? '然总批示：目前还算老实，继续稳住别手欠！'
               : '然总批示：云端后台看得清清楚楚，赶紧老实交代！'
-          ].join('\n');
+          );
+          return lines.join('\n');
         }
+        const lines = [
+          '【飞哥戒烟 · 今日战报汇报】',
+          '日期：' + data.todayStr,
+          '今日已抽：' + data.todayCount + ' 根 / 上限 ' + stateSettings.daily_limit + ' 根',
+          '近 7 天日均：' + data.avg7.toFixed(1) + ' 根',
+          '当前连胜：' + data.zeroStats.currentStreak + ' 天（历史最长 ' + data.zeroStats.longestStreak + ' 天）',
+          '累计核验零烟日：' + data.zeroStats.totalZeroDays + ' 天',
+          '4 档里程碑进度：已核销 ' + data.doneCount + ' / 4 档'
+        ];
+        if (fineLine) lines.push(fineLine);
+        lines.push(data.todayCount === 0 ? '汇报然总：今日目前一根未抽，请领导检阅！' : '汇报然总：今天手欠破戒了，接受批评教育！');
+        return lines.join('\n');
+      }
         return [
           '【飞哥戒烟 · 今日战报汇报】',
           '日期：' + data.todayStr,
@@ -3757,7 +3932,6 @@
         document.getElementById('input-baselineDaily').value = stateSettings.baseline_daily;
         document.getElementById('input-packPrice').value = stateSettings.pack_price;
         document.getElementById('input-packSize').value = stateSettings.pack_size;
-        document.getElementById('paste-backup-input').value = '';
         refreshRoomModalUI();
         document.getElementById('room-modal').classList.remove('hidden');
       }
@@ -3864,23 +4038,6 @@
         }
       }
 
-      function downloadTextFile(filename, content, mimeType) {
-        try {
-          const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
       // ================= 事件绑定 =================
       document.getElementById('tab-index').addEventListener('click', function () { switchTab('index'); });
       document.getElementById('tab-stats').addEventListener('click', function () { switchTab('stats'); });
@@ -3909,6 +4066,30 @@
         if (e.target.closest('#btn-confirm-zero-today')) {
           handleConfirmZeroDay(formatLocalDate(new Date()), false);
         }
+      });
+
+      // 超标罚单一键复制
+      document.getElementById('over-limit-alert').addEventListener('click', function (e) {
+        if (e.target.closest('#btn-copy-overlimit-fine')) {
+          const ok = copyText(buildOverlimitFineText());
+          showToast(ok ? '已复制超标罚单文案，快去微信发送！' : '复制失败，请手动截屏');
+        }
+      });
+
+      // 超标 5 秒防冲动红线拦截弹窗
+      document.getElementById('btn-close-overlimit').addEventListener('click', closeOverlimitModal);
+      document.getElementById('btn-cancel-overlimit').addEventListener('click', closeOverlimitModal);
+      document.getElementById('overlimit-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeOverlimitModal();
+      });
+      document.getElementById('btn-overlimit-resist').addEventListener('click', function () {
+        closeOverlimitModal();
+        openEmergencyTimer();
+      });
+      document.getElementById('btn-overlimit-force').addEventListener('click', function () {
+        if (this.disabled) return;
+        closeOverlimitModal();
+        executeAddSmoke();
       });
 
       document.getElementById('btn-makeup-yesterday').addEventListener('click', function () {
@@ -4105,90 +4286,6 @@
           pack_price: document.getElementById('input-packPrice').value,
           pack_size: document.getElementById('input-packSize').value
         });
-      });
-
-      document.getElementById('btn-export-json').addEventListener('click', function () {
-        const fname = 'feige-backup-' + roomCode + '-' + formatLocalDate(new Date()) + '.json';
-        const ok = downloadTextFile(fname, buildBackupJson(), 'application/json;charset=utf-8');
-        showToast(ok ? '已导出备份文件' : '导出失败，请点「复制 JSON」');
-      });
-
-      document.getElementById('btn-copy-json').addEventListener('click', function () {
-        showToast(copyText(buildBackupJson()) ? '已复制完整 JSON 备份' : '复制失败');
-      });
-
-      document.getElementById('btn-import-file').addEventListener('click', function () {
-        if (userRole === 'supervisor') { showToast('然总只读视角无法导入数据'); return; }
-        document.getElementById('file-import-input').click();
-      });
-
-      document.getElementById('file-import-input').addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
-          restoreBackupJson(String(reader.result || ''));
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('btn-paste-restore').addEventListener('click', function () {
-        if (userRole === 'supervisor') { showToast('然总只读视角无法恢复数据'); return; }
-        const val = document.getElementById('paste-backup-input').value;
-        if (!val.trim()) { showToast('请先粘贴 JSON 内容'); return; }
-        restoreBackupJson(val);
-      });
-
-      function buildCleanDeployHtml() {
-        const clone = document.documentElement.cloneNode(true);
-        const masks = clone.querySelectorAll('.modal-mask');
-        for (let i = 0; i < masks.length; i++) {
-          masks[i].classList.add('hidden');
-        }
-        const toastEl = clone.querySelector('#toast');
-        if (toastEl) {
-          toastEl.classList.remove('show');
-          toastEl.textContent = '';
-        }
-        const supBanner = clone.querySelector('#supervisor-banner');
-        if (supBanner) supBanner.classList.add('hidden');
-        const pIndex = clone.querySelector('#page-index');
-        const pStats = clone.querySelector('#page-stats');
-        const pRew = clone.querySelector('#page-rewards');
-        if (pIndex) pIndex.classList.remove('hidden');
-        if (pStats) pStats.classList.add('hidden');
-        if (pRew) pRew.classList.add('hidden');
-        const tIndex = clone.querySelector('#tab-index');
-        const tStats = clone.querySelector('#tab-stats');
-        const tRew = clone.querySelector('#tab-rewards');
-        if (tIndex) tIndex.classList.add('active');
-        if (tStats) tStats.classList.remove('active');
-        if (tRew) tRew.classList.remove('active');
-        const syncDot = clone.querySelector('#sync-dot');
-        const syncTxt = clone.querySelector('#sync-status-text');
-        if (syncDot) syncDot.className = 'sync-dot';
-        if (syncTxt) syncTxt.textContent = '同步中...';
-        const clearIds = [
-          '#zero-confirm-area', '#trigger-tags', '#today-record-list',
-          '#trend-chart', '#time-slots-list', '#trigger-stats-list',
-          '#advice-list', '#milestones-list', '#rewards-history-list', '#zero-calendar-grid'
-        ];
-        for (let i = 0; i < clearIds.length; i++) {
-          const node = clone.querySelector(clearIds[i]);
-          if (node) node.innerHTML = '';
-        }
-        return '<!DOCTYPE html>\n' + clone.outerHTML;
-      }
-
-      document.getElementById('btn-copy-deploy-html').addEventListener('click', function () {
-        const ok = copyText(buildCleanDeployHtml());
-        showToast(ok ? '已复制完整源码，直接去 GitHub 全选粘贴吧！' : '复制失败，请切到右上角代码视图按 Ctrl+A / Ctrl+C');
-      });
-
-      document.getElementById('btn-download-deploy-html').addEventListener('click', function () {
-        const ok = downloadTextFile('index.html', buildCleanDeployHtml(), 'text/html;charset=utf-8');
-        showToast(ok ? '已开始下载 index.html' : '当前预览环境禁止下载，请点上方一键复制');
       });
 
       // 云端连接诊断弹窗
