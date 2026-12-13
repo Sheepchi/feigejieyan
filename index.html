@@ -3897,6 +3897,26 @@
       }
 
       // ================= 页面渲染 =================
+      function switchTab(tabName) {
+        activeTab = tabName;
+        ['index', 'stats', 'rewards'].forEach(function (t) {
+          const pageEl = document.getElementById('page-' + t);
+          const tabEl = document.getElementById('tab-' + t);
+          if (pageEl) pageEl.classList.toggle('hidden', t !== tabName);
+          if (tabEl) tabEl.classList.toggle('active', t === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function renderTriggerTags() {
+        const container = document.getElementById('trigger-tags');
+        if (!container) return;
+        container.innerHTML = TRIGGERS.map(function (t) {
+          const activeCls = selectedTrigger === t ? ' active' : '';
+          return '<button type="button" class="tag-btn' + activeCls + '" data-trigger="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+        }).join('');
+      }
+
       function renderSupervisorWorkbench(data) {
         const container = document.getElementById('supervisor-workbench-card');
         if (!container) return;
@@ -4342,6 +4362,22 @@
               }
             }
           }
+
+          return (
+            '<div class="milestone-card' + cardCls + '">' +
+              '<div class="milestone-head">' +
+                '<div>' +
+                  '<div class="milestone-tier">' + escapeHtml(def.tierLabel) + '</div>' +
+                  '<div class="milestone-prize">' + escapeHtml(def.title) + ' → ' + escapeHtml(def.prize) + '</div>' +
+                '</div>' +
+                '<span class="status-chip ' + ms.phase + '">' + (statusLabelMap[ms.phase] || ms.phase) + '</span>' +
+              '</div>' +
+              '<div class="milestone-req">' + escapeHtml(def.reqText) + '</div>' +
+              bodyHtml +
+            '</div>'
+          );
+        }).join('');
+
         // 历史赏单与超标认罚记录
         const msHistory = stateRewards.filter(function (w) {
           return w.reward_type.indexOf('milestone_') === 0 || w.reward_type === 'fine_settled';
