@@ -2223,7 +2223,18 @@
         status: 'syncing',
         label: '同步中...',
         lastSuccessTime: '--:--:--',
-        lastError: ''
+        lastError: '',
+        discoveredTables: []
+      };
+
+      const schemaInfo = {
+        resolved: false,
+        logsTable: 'smoke_logs',
+        logsProps: null,
+        rewardsTable: 'smoke_rewards',
+        rewardsProps: null,
+        settingsTable: null,
+        settingsProps: null
       };
 
       // =========================================================================
@@ -2505,19 +2516,116 @@
         };
       }
 
+      function prepareLogDbPayload(row) {
+        const base = {
+          id: row.id,
+          room_code: row.room_code || currentRoom,
+          date_str: row.date_str,
+          time_str: row.time_str,
+          trigger_tag: row.trigger_tag,
+          created_at: row.created_at
+        };
+        if (!schemaInfo.logsProps) return base;
+        const filtered = {};
+        Object.keys(base).forEach(function (k) {
+          if (Object.prototype.hasOwnProperty.call(schemaInfo.logsProps, k)) {
+            filtered[k] = base[k];
+          }
+        });
+        return Object.keys(filtered).length > 0 ? filtered : base;
+      }
+
+      async function discoverSchema(force) {
+        if (schemaInfo.resolved && !force) return;
+        try {
+          const spec = await sbRequest('', 'GET', null, {
+            Accept: 'application/openapi+json, application/json'
+          });
+          const defs = (spec && spec.definitions) || (spec && spec.components && spec.components.schemas) || {};
+          let tableNames = Object.keys(defs);
+          if (tableNames.length === 0 && spec && spec.paths) {
+            tableNames = Object.keys(spec.paths)
+              .map(function (p) { return p.replace(/^\//, ''); })
+              .filter(function (p) { return p && p.indexOf('rpc/') !== 0; });
+          }
+          if (tableNames.length > 0) {
+            syncState.discoveredTables = tableNames;
+            let foundLogs = '';
+            let foundRewards = '';
+            let foundSettings = '';
+
+            tableNames.forEach(function (tName) {
+              const props = (defs[tName] && defs[tName].properties) || {};
+              if (tName === 'smoke_rewards' || Object.prototype.hasOwnProperty.call(props, 'reward_type')) {
+                foundRewards = tName;
+                schemaInfo.rewardsProps = Object.keys(props).length ? props : null;
+              } else if (Object.prototype.hasOwnProperty.call(props, 'daily_limit') || Object.prototype.hasOwnProperty.call(props, 'pack_price') || /setting|config/i.test(tName)) {
+                foundSettings = tName;
+                schemaInfo.settingsProps = Object.keys(props).length ? props : null;
+              } else if (Object.prototype.hasOwnProperty.call(props, 'trigger_tag') || Object.prototype.hasOwnProperty.call(props, 'time_str') || /log|record|cig|smoke/i.test(tName)) {
+                foundLogs = tName;
+                schemaInfo.logsProps = Object.keys(props).length ? props : null;
+              }
+            });
+
+            if (foundRewards) schemaInfo.rewardsTable = foundRewards;
+            if (foundLogs) schemaInfo.logsTable = foundLogs;
+            schemaInfo.settingsTable = foundSettings || null;
+            schemaInfo.resolved = true;
+            return;
+          }
+        } catch (e) {
+          // 若 OpenAPI 根路径受限，则逐个探测常见记录表名
+        }
+
+        const candidates = ['smoke_records', 'smoking_logs', 'smoke_logs', 'cig_logs', 'feige_logs'];
+        for (let i = 0; i < candidates.length; i++) {
+          try {
+            await sbRequest(candidates[i] + '?limit=1', 'GET');
+            schemaInfo.logsTable = candidates[i];
+            syncState.discoveredTables = [candidates[i], schemaInfo.rewardsTable];
+            break;
+          } catch (probeErr) {
+            // 继续尝试下一个候选表名
+          }
+        }
+        try {
+          await sbRequest('smoke_settings?limit=1', 'GET');
+          schemaInfo.settingsTable = 'smoke_settings';
+        } catch (sErr) {
+          schemaInfo.settingsTable = null;
+        }
+        schemaInfo.resolved = true;
+      }
+
       async function executeOp(op) {
+        await discoverSchema(false);
         if (op.kind === 'insert_log') {
-          await sbRequest('smoke_logs', 'POST', op.payload, { Prefer: 'return=minimal' });
+          await sbRequest(schemaInfo.logsTable, 'POST', prepareLogDbPayload(op.payload), { Prefer: 'return=minimal' });
         } else if (op.kind === 'delete_log') {
-          await sbRequest('smoke_logs?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'DELETE');
+          await sbRequest(schemaInfo.logsTable + '?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'DELETE');
         } else if (op.kind === 'insert_reward') {
-          await sbRequest('smoke_rewards', 'POST', prepareRewardDbPayload(op.payload), { Prefer: 'return=minimal' });
+          await sbRequest(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(op.payload), { Prefer: 'return=minimal' });
         } else if (op.kind === 'patch_reward') {
           const patchBody = Object.assign({}, op.payload);
           delete patchBody.date_str;
-          await sbRequest('smoke_rewards?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'PATCH', patchBody, { Prefer: 'return=minimal' });
+          await sbRequest(schemaInfo.rewardsTable + '?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'PATCH', patchBody, { Prefer: 'return=minimal' });
         } else if (op.kind === 'upsert_settings') {
-          await sbRequest('smoke_settings?on_conflict=room_code', 'POST', Object.assign({ room_code: currentRoom }, op.payload), { Prefer: 'resolution=merge-duplicates,return=minimal' });
+          if (schemaInfo.settingsTable) {
+            await sbRequest(schemaInfo.settingsTable + '?on_conflict=room_code', 'POST', Object.assign({ room_code: currentRoom }, op.payload), { Prefer: 'resolution=merge-duplicates,return=minimal' });
+          } else {
+            const fallbackRow = {
+              id: nextUniqueId(),
+              room_code: currentRoom,
+              reward_type: 'room_settings',
+              title: '房间参数设置',
+              target_days: 0,
+              date_str: getTodayStr(),
+              status: 'active',
+              note: encodeNoteJson(op.payload)
+            };
+            await sbRequest(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(fallbackRow), { Prefer: 'return=minimal' });
+          }
         }
       }
 
@@ -2550,17 +2658,29 @@
         }
         updateSyncPill('syncing', '同步中...');
         try {
+          await discoverSchema(Boolean(showFeedback));
           await flushPendingOps();
           const roomParam = encodeURIComponent(currentRoom);
-          const results = await Promise.all([
-            sbRequest('smoke_logs?room_code=eq.' + roomParam + '&order=id.desc&limit=500', 'GET'),
-            sbRequest('smoke_rewards?room_code=eq.' + roomParam + '&order=id.desc&limit=300', 'GET'),
-            sbRequest('smoke_settings?room_code=eq.' + roomParam + '&limit=1', 'GET')
-          ]);
+          const reqs = [
+            sbRequest(schemaInfo.logsTable + '?room_code=eq.' + roomParam + '&order=id.desc&limit=500', 'GET'),
+            sbRequest(schemaInfo.rewardsTable + '?room_code=eq.' + roomParam + '&order=id.desc&limit=300', 'GET')
+          ];
+          if (schemaInfo.settingsTable) {
+            reqs.push(sbRequest(schemaInfo.settingsTable + '?room_code=eq.' + roomParam + '&limit=1', 'GET'));
+          }
+          const results = await Promise.all(reqs);
 
           if (Array.isArray(results[0])) stateLogs = results[0];
-          if (Array.isArray(results[1])) stateRewards = results[1].map(normalizeRewardRow);
-          if (Array.isArray(results[2]) && results[2].length > 0) {
+          if (Array.isArray(results[1])) {
+            stateRewards = results[1].map(normalizeRewardRow);
+            if (!schemaInfo.settingsTable) {
+              const cfgRow = stateRewards.find(function (r) { return r.reward_type === 'room_settings'; });
+              if (cfgRow) {
+                stateSettings = sanitizeSettings(parseNoteJson(cfgRow.note));
+              }
+            }
+          }
+          if (schemaInfo.settingsTable && Array.isArray(results[2]) && results[2].length > 0) {
             stateSettings = sanitizeSettings(results[2][0]);
           }
           saveLocalState();
@@ -2572,8 +2692,8 @@
           if (showFeedback) showToast('云端数据已同步');
         } catch (err) {
           syncState.lastError = err && err.message ? err.message : String(err);
-          const label = (err && err.status === 400)
-            ? '字段不匹配'
+          const label = (err && (err.status === 400 || err.status === 404))
+            ? '数据表不匹配'
             : (pendingOps.length > 0 ? '待补传 ' + pendingOps.length + ' 条' : '连接异常');
           updateSyncPill('error', label);
           if (showFeedback) showToast('同步失败：' + label);
@@ -3979,10 +4099,13 @@
       function openDiagModal() {
         const activeKey = getActiveSupabaseKey();
         const keyPreview = activeKey ? (activeKey.slice(0, 18) + '...') : '未填写';
+        const matchedTables = schemaInfo.logsTable + ' / ' + schemaInfo.rewardsTable + (schemaInfo.settingsTable ? (' / ' + schemaInfo.settingsTable) : '（参数共用赏单表）');
         const lines = [
           '<strong>当前状态：</strong>' + escapeHtml(syncState.label),
           '<strong>项目地址：</strong>' + escapeHtml(SUPABASE_URL),
           '<strong>密钥前缀：</strong>' + escapeHtml(keyPreview),
+          '<strong>匹配数据表：</strong>' + escapeHtml(matchedTables),
+          '<strong>库内全部表：</strong>' + escapeHtml(syncState.discoveredTables.length ? syncState.discoveredTables.join(', ') : '待连接读取'),
           '<strong>房间口令：</strong>' + escapeHtml(currentRoom),
           '<strong>待补传操作：</strong>' + pendingOps.length + ' 条',
           '<strong>上次成功：</strong>' + escapeHtml(syncState.lastSuccessTime),
