@@ -2510,7 +2510,6 @@
           room_code: row.room_code || currentRoom,
           reward_type: row.reward_type || 'misc',
           title: row.title || ('记录 - ' + (row.reward_type || 'misc')),
-          target_days: typeof row.target_days === 'number' ? row.target_days : 0,
           status: row.status || 'active',
           note: encodeNoteJson(noteObj)
         };
@@ -4149,6 +4148,7 @@
         const matchedTables = schemaInfo.logsTable + ' / ' + schemaInfo.rewardsTable + (schemaInfo.settingsTable ? (' / ' + schemaInfo.settingsTable) : '（参数共用赏单表）');
         const lines = [
           '<strong>当前状态：</strong>' + escapeHtml(syncState.label),
+          '<strong>页面版本：</strong>v2.8（已对齐双表字段）',
           '<strong>项目地址：</strong>' + escapeHtml(SUPABASE_URL),
           '<strong>密钥前缀：</strong>' + escapeHtml(keyPreview),
           '<strong>匹配数据表：</strong>' + escapeHtml(matchedTables),
