@@ -2505,15 +2505,22 @@
         if (row.date_str && !noteObj.date_str) {
           noteObj.date_str = row.date_str;
         }
-        return {
+        const base = {
           id: row.id,
           room_code: row.room_code || currentRoom,
           reward_type: row.reward_type || 'misc',
           title: row.title || ('记录 - ' + (row.reward_type || 'misc')),
-          target_days: typeof row.target_days === 'number' ? row.target_days : 0,
           status: row.status || 'active',
           note: encodeNoteJson(noteObj)
         };
+        if (!schemaInfo.rewardsProps) return base;
+        const filtered = {};
+        Object.keys(base).forEach(function (k) {
+          if (Object.prototype.hasOwnProperty.call(schemaInfo.rewardsProps, k)) {
+            filtered[k] = base[k];
+          }
+        });
+        return Object.keys(filtered).length > 0 ? filtered : base;
       }
 
       function prepareLogDbPayload(row) {
@@ -2522,8 +2529,7 @@
           room_code: row.room_code || currentRoom,
           date_str: row.date_str,
           time_str: row.time_str,
-          trigger_tag: row.trigger_tag,
-          created_at: row.created_at
+          trigger_tag: row.trigger_tag
         };
         if (!schemaInfo.logsProps) return base;
         const filtered = {};
@@ -2533,6 +2539,23 @@
           }
         });
         return Object.keys(filtered).length > 0 ? filtered : base;
+      }
+
+      async function sbWriteWithAutoFix(path, method, payloadObj, extraHeaders) {
+        const body = Object.assign({}, payloadObj);
+        for (let attempt = 0; attempt < 6; attempt++) {
+          try {
+            return await sbRequest(path, method, body, extraHeaders);
+          } catch (err) {
+            const msg = err && err.message ? err.message : '';
+            const match = msg.match(/Could not find the '([^']+)' column/);
+            if (err && err.status === 400 && match && Object.prototype.hasOwnProperty.call(body, match[1])) {
+              delete body[match[1]];
+              continue;
+            }
+            throw err;
+          }
+        }
       }
 
       async function discoverSchema(force) {
@@ -2601,18 +2624,18 @@
       async function executeOp(op) {
         await discoverSchema(false);
         if (op.kind === 'insert_log') {
-          await sbRequest(schemaInfo.logsTable, 'POST', prepareLogDbPayload(op.payload), { Prefer: 'return=minimal' });
+          await sbWriteWithAutoFix(schemaInfo.logsTable, 'POST', prepareLogDbPayload(op.payload), { Prefer: 'return=minimal' });
         } else if (op.kind === 'delete_log') {
           await sbRequest(schemaInfo.logsTable + '?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'DELETE');
         } else if (op.kind === 'insert_reward') {
-          await sbRequest(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(op.payload), { Prefer: 'return=minimal' });
+          await sbWriteWithAutoFix(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(op.payload), { Prefer: 'return=minimal' });
         } else if (op.kind === 'patch_reward') {
           const patchBody = Object.assign({}, op.payload);
           delete patchBody.date_str;
-          await sbRequest(schemaInfo.rewardsTable + '?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'PATCH', patchBody, { Prefer: 'return=minimal' });
+          await sbWriteWithAutoFix(schemaInfo.rewardsTable + '?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encodeURIComponent(currentRoom), 'PATCH', patchBody, { Prefer: 'return=minimal' });
         } else if (op.kind === 'upsert_settings') {
           if (schemaInfo.settingsTable) {
-            await sbRequest(schemaInfo.settingsTable + '?on_conflict=room_code', 'POST', Object.assign({ room_code: currentRoom }, op.payload), { Prefer: 'resolution=merge-duplicates,return=minimal' });
+            await sbWriteWithAutoFix(schemaInfo.settingsTable + '?on_conflict=room_code', 'POST', Object.assign({ room_code: currentRoom }, op.payload), { Prefer: 'resolution=merge-duplicates,return=minimal' });
           } else {
             const fallbackRow = {
               id: nextUniqueId(),
@@ -2624,7 +2647,7 @@
               status: 'active',
               note: encodeNoteJson(op.payload)
             };
-            await sbRequest(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(fallbackRow), { Prefer: 'return=minimal' });
+            await sbWriteWithAutoFix(schemaInfo.rewardsTable, 'POST', prepareRewardDbPayload(fallbackRow), { Prefer: 'return=minimal' });
           }
         }
       }
@@ -3677,7 +3700,14 @@
         const sinceEl = document.getElementById('since-last-pill');
         if (data.todayLogs.length > 0) {
           const last = data.todayLogs[0];
-          const lastTime = last.created_at ? new Date(last.created_at) : null;
+          let lastTime = last.created_at ? new Date(last.created_at) : null;
+          if ((!lastTime || isNaN(lastTime.getTime())) && last.date_str && last.time_str) {
+            const dp = last.date_str.split('-').map(Number);
+            const tp = last.time_str.split(':').map(Number);
+            if (dp.length === 3 && tp.length >= 2) {
+              lastTime = new Date(dp[0], dp[1] - 1, dp[2], tp[0], tp[1], 0);
+            }
+          }
           let diffText = '';
           if (lastTime && !isNaN(lastTime.getTime())) {
             const mins = Math.max(0, Math.floor((Date.now() - lastTime.getTime()) / 60000));
