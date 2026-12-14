@@ -2788,16 +2788,16 @@
 
         pill.className = 'sync-pill ' + status;
         if (status === 'synced') {
-          textEl.textContent = '云端已同步';
+          textEl.textContent = '已同步';
         } else if (status === 'syncing') {
-          textEl.textContent = '同步中…';
+          textEl.textContent = pendingOps.length > 0 ? ('同步中(' + pendingOps.length + ')…') : '同步中…';
         } else {
-          textEl.textContent = pendingOps.length > 0 ? ('待补传(' + pendingOps.length + ')') : '本地模式';
+          textEl.textContent = pendingOps.length > 0 ? ('离线待传(' + pendingOps.length + ')') : '本地模式';
         }
       }
 
-      // 写入 smoke_rewards 前将 date_str 收进 note JSON 并剔除顶层 date_str，兼容无该列的表结构
-      function prepareRewardCloudPayload(rawPayload) {
+      // 写入 smoke_rewards 前将 date_str 收进 note JSON、剔除顶层 date_str，并确保 title 非空以适配数据表结构
+      function prepareRewardCloudPayload(rawPayload, isInsert) {
         const copy = Object.assign({}, rawPayload || {});
         if (copy.date_str !== undefined) {
           if (copy.note !== undefined) {
@@ -2809,12 +2809,15 @@
           }
           delete copy.date_str;
         }
+        if (isInsert && !copy.title) {
+          copy.title = String(copy.reward_type || 'record');
+        }
         return copy;
       }
 
-      // 自动适配 smoke_rewards 表字段差异（兼容 PGRST204 缺列与 23502 非空日期列）
+      // 自动适配 smoke_rewards 表字段差异（兼容 PGRST204 缺列与 23502 非空列）
       async function sbRewardWrite(path, method, rawPayload, extraHeaders) {
-        const payload = prepareRewardCloudPayload(rawPayload);
+        const payload = prepareRewardCloudPayload(rawPayload, method === 'POST');
         for (let attempt = 0; attempt < 4; attempt++) {
           try {
             return await sbRequest(path, {
@@ -2824,7 +2827,7 @@
             });
           } catch (err) {
             const msg = err && err.message ? err.message : '';
-            const matchMissing = msg.match(/Could not find the '([^']+)' column of 'smoke_rewards'/);
+            const matchMissing = msg.match(/Could not find the \\?'([^'\\]+)\\?' column of \\?'smoke_rewards\\?'/);
             if (err && err.status === 400 && matchMissing && matchMissing[1] && Object.prototype.hasOwnProperty.call(payload, matchMissing[1])) {
               const badCol = matchMissing[1];
               if (badCol !== 'note' && Object.prototype.hasOwnProperty.call(payload, 'note')) {
@@ -2837,11 +2840,17 @@
               delete payload[badCol];
               continue;
             }
-            const matchNotNull = msg.match(/null value in column "([^"]+)" of relation "smoke_rewards" violates not-null constraint/);
+            const matchNotNull = msg.match(/null value in column \\?"([^"\\]+)\\?" of relation \\?"smoke_rewards\\?" violates not-null constraint/);
             if (err && err.status === 400 && matchNotNull && matchNotNull[1] && !Object.prototype.hasOwnProperty.call(payload, matchNotNull[1])) {
               const reqCol = matchNotNull[1];
               const fallbackDate = (rawPayload && rawPayload.date_str) || getTodayStr();
-              payload[reqCol] = (reqCol.indexOf('date') !== -1 || reqCol.indexOf('day') !== -1) ? fallbackDate : '';
+              if (reqCol === 'title') {
+                payload[reqCol] = String(payload.reward_type || 'record');
+              } else if (reqCol.indexOf('date') !== -1 || reqCol.indexOf('day') !== -1) {
+                payload[reqCol] = fallbackDate;
+              } else {
+                payload[reqCol] = '';
+              }
               continue;
             }
             throw err;
@@ -3594,6 +3603,8 @@
             id: nextUniqueId(),
             room_code: currentRoom,
             reward_type: 'zero_day',
+            title: '零烟日确认 (' + targetDateStr + ')',
+            target_days: 0,
             date_str: targetDateStr,
             status: asSupervisor ? 'verified' : 'confirmed',
             note: encodeNoteJson({ by: asSupervisor ? 'supervisor' : 'player', timeStr: formatTimeStr(new Date()) })
@@ -3642,6 +3653,8 @@
               id: nextUniqueId(),
               room_code: currentRoom,
               reward_type: 'control_day',
+              title: '控量收官锁定 (' + data.todayCount + '根)',
+              target_days: 0,
               date_str: data.todayStr,
               status: 'locked',
               note: encodeNoteJson({ count: data.todayCount, timeStr: formatTimeStr(new Date()) })
@@ -3696,6 +3709,8 @@
           id: nextUniqueId(),
           room_code: currentRoom,
           reward_type: 'resist_win',
+          title: '扛过3分钟烟瘾',
+          target_days: 0,
           date_str: getTodayStr(),
           status: 'done',
           note: encodeNoteJson({ timeStr: formatTimeStr(new Date()) })
@@ -3816,6 +3831,8 @@
           id: nextUniqueId(),
           room_code: currentRoom,
           reward_type: claimingMilestoneType,
+          title: found.def.title + ' → ' + found.def.prize,
+          target_days: found.def.target,
           date_str: getTodayStr(),
           status: 'pending',
           note: encodeNoteJson({ wish: wish, updatedAt: getTodayStr() + ' ' + formatTimeStr(new Date()) })
@@ -3874,6 +3891,8 @@
           id: nextUniqueId(),
           room_code: currentRoom,
           reward_type: 'penalty_settle',
+          title: '超标罚单销账 (' + dateStr + ')',
+          target_days: 0,
           date_str: dateStr,
           status: 'settled',
           note: encodeNoteJson({
@@ -3933,6 +3952,8 @@
           id: nextUniqueId(),
           room_code: currentRoom,
           reward_type: 'supervisor_note',
+          title: '然总突击查岗批示',
+          target_days: 0,
           date_str: getTodayStr(),
           status: 'active',
           note: encodeNoteJson({ text: msg, timeStr: getTodayStr().slice(5) + ' ' + formatTimeStr(new Date()) })
@@ -4603,7 +4624,7 @@
 
         document.getElementById('diag-body').innerHTML =
           '当前状态：<strong>' + escapeHtml(statusLabel) + '</strong><br/>' +
-          '页面版本：v2.4（已兼容表结构）<br/>' +
+          '页面版本：v2.5（已完全适配数据表）<br/>' +
           '项目地址：' + escapeHtml(SUPABASE_URL) + '<br/>' +
           '密钥前缀：' + escapeHtml(SUPABASE_ANON_KEY.slice(0, 18)) + '…<br/>' +
           '房间口令：' + escapeHtml(currentRoom) + '<br/>' +
