@@ -2270,7 +2270,7 @@
         <!-- 赏单总进度卡 -->
         <div class="cap-hero-card">
           <div class="cap-hero-top">
-            <span class="cap-hero-badge">隐藏赏单</span>
+            <span class="cap-hero-badge">然总盲盒赏单 · 共 8 档</span>
             <span id="cap-progress-num" class="cap-progress-num">0 / 8 档</span>
           </div>
           <div class="cap-progress-track">
@@ -2423,7 +2423,7 @@
       </div>
       <div id="claim-prize-summary" style="font-size:14px; font-weight:800; color:var(--green-dark); margin-bottom:12px;"></div>
       <div class="form-block">
-        <label for="input-claim-wish" class="form-label">填写心愿或约定方式（然总确认后低调安排）</label>
+        <label for="input-claim-wish" class="form-label">填写心愿或约定方式</label>
         <input id="input-claim-wish" type="text" class="text-input-full" placeholder="如：喝什么饮料 / 约哪天吃饭小酌 / 想要啥礼物" maxlength="40" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -2564,7 +2564,7 @@
           title: '单日控量 ≤ 8 根',
           prize: '然总俯卧撑',
           funDesc: '然总老老实实做 10 个俯卧撑，顺便健身。',
-          reqText: '解锁条件：单日控量 ≤ 8 根（历史日有记录自动计，今日睡前点收官锁定即计）',
+          reqText: '解锁条件：单日控量 ≤ 8 根（须当天收官锁定后才拆封揭晓）',
           metric: 'under8Total',
           target: 1,
           unit: '天'
@@ -2605,7 +2605,7 @@
           tierLabel: '第 4 档 · 控量 ≤ 5 根',
           title: '单日控量 ≤ 5 根',
           prize: '指挥然总一天',
-          funDesc: '烟量砍半拿下指挥权！这一天跑腿拿快递、点外卖、选去哪吃都听飞哥指挥（仅限私下低调使唤）。',
+          funDesc: '烟量砍半拿下指挥权！这一天跑腿拿快递、点外卖、选去哪吃都听飞哥指挥。',
           reqText: '解锁条件：单日控量 ≤ 5 根 >= 1 天',
           metric: 'under5Total',
           target: 1,
@@ -2651,7 +2651,7 @@
           title: '单次单日 0 根',
           prize: '挑个礼物',
           funDesc: '拿下单日零烟！挑个平时用得上或喜欢的小礼物。',
-          reqText: '解锁条件：累计核验零烟日 >= 1 天',
+          reqText: '解锁条件：累计收官零烟日 >= 1 天（晚 20:00 后可锁定今日零烟）',
           metric: 'totalZero',
           target: 1,
           unit: '天'
@@ -3962,10 +3962,14 @@
         );
       }
 
-      // 确认今日/昨日零烟日
+      // 确认今日/昨日零烟日（今日需晚 20:00 后收官时段方可锁定，防止白天 0 根提前拆封盲盒）
       async function handleConfirmZeroDay(targetDateStr, asSupervisor) {
         if (isSubmitting) return;
         const data = computeAllData();
+        if (!asSupervisor && targetDateStr === data.todayStr && new Date().getHours() < 20) {
+          showToast('晚 20:00 后才可锁定今日零烟收官，白天的稳住！');
+          return;
+        }
         const cnt = (data.byDate[targetDateStr] || []).length;
         if (cnt > 0) {
           showToast('当天已有抽烟记录，无法确认零烟日');
@@ -4297,7 +4301,7 @@
         const msgMap = {
           approved: '已准！赏单已发券，等兑现后点核销',
           rejected: '已驳回该条申领',
-          done: '已确认核销，低调兑现完成！'
+          done: '已确认核销，兑现完成！'
         };
         showToast(msgMap[nextStatus] || '已更新');
       }
@@ -4490,8 +4494,7 @@
                 '<div class="wb-item-desc">飞哥心愿：' + escapeHtml(wish) + '</div>' +
                 '<input type="text" class="wb-reply-input" id="wb-reply-' + ms.row.id + '" placeholder="给飞哥留一句批复（选填，如：准了，周末安排）" maxlength="40" />' +
                 '<div class="wb-btn-row">' +
-                  '<button type="button" class="btn-ms-green" data-action="sup-approve" data-id="' + ms.row.id + '">确认准了（发券）</button>' +
-                  '<button type="button" class="btn-ms-red" data-action="sup-reject" data-id="' + ms.row.id + '">驳回</button>' +
+                  '<button type="button" class="btn-ms-blue" data-action="sup-done" data-id="' + ms.row.id + '">确认已兑现核销 ✓</button>' +
                 '</div>' +
               '</div>'
             );
@@ -4713,35 +4716,44 @@
                 '按规矩每超 1 根罚 5 俯卧撑或 ¥5 红包，当前待认罚：<strong>' + p + ' 个俯卧撑</strong> 或 <strong>¥' + y + ' 惩罚红包</strong>。' +
               '</div>' +
               '<button type="button" class="btn-penalty-copy" data-action="copy-penalty-ticket">' +
-                (isSup ? '复制超标追责罚单拷打飞哥' : '复制超标认罚检讨发给然总') +
+                (isSup ? '复制追责罚单发给飞哥' : '复制认罚检讨发给然总') +
               '</button>';
           }
         } else {
           penBox.classList.add('hidden');
         }
 
-        // 零烟确认 / 控量收官锁定区
+        // 零烟确认 / 控量收官锁定区（必须当天收官锁定后才拆封对应盲盒奖励）
         const zeroArea = document.getElementById('zero-confirm-area');
+        const currentHour = new Date().getHours();
         if (data.todayCount === 0) {
           if (data.todayZeroActive) {
             zeroArea.innerHTML =
               '<div class="zero-done-badge">' +
-                (data.todayZeroVerified ? '今日零烟日已确认 · 然总复核属实 ✓' : '已确认今日零烟日 ✓（等待然总复核）') +
+                (data.todayZeroVerified ? '今日零烟已收官 · 然总复核属实 ✓' : '今日零烟已收官 ✓（等待然总复核）') +
               '</div>';
           } else if (!isSup) {
-            zeroArea.innerHTML =
-              '<button type="button" class="btn-zero-confirm" data-action="confirm-zero-today">今日一根没抽 · 确认零烟日</button>' +
-              '<div class="control-lock-hint">晚上确认今晚不再抽时再点；确认后若破戒会自动作废</div>';
+            if (currentHour >= 20) {
+              zeroArea.innerHTML =
+                '<button type="button" class="btn-zero-confirm" data-action="confirm-zero-today">晚间收官 · 锁定今日零烟日（0 根）</button>' +
+                '<div class="control-lock-hint">锁定收官后立即拆封对应盲盒赏单；若破戒再抽将自动作废</div>';
+            } else {
+              zeroArea.innerHTML =
+                '<div class="zero-done-badge" style="background:var(--surface-soft);border-color:var(--border-strong);color:var(--text-sub);">' +
+                  '今日目前 0 根 · 晚 20:00 后可点「今日收官」解锁零烟赏单' +
+                '</div>';
+            }
           } else {
             zeroArea.innerHTML = '<div class="control-lock-hint">今日目前 0 根，可在上方确认台直接代签今日零烟</div>';
           }
         } else if (data.todayCount <= data.limit) {
           if (data.todayControlLocked) {
             zeroArea.innerHTML =
-              '<div class="zero-done-badge">今日已锁定 ' + data.todayCount + ' 根控量收官 ✓（已计入减量赏单）</div>';
+              '<div class="zero-done-badge">今日已锁定 ' + data.todayCount + ' 根控量收官 ✓（已计入赏单进度）</div>';
           } else if (!isSup) {
             zeroArea.innerHTML =
-              '<button type="button" class="btn-control-lock" data-action="lock-control-today">今日不再抽了 · 锁定控量收官（' + data.todayCount + ' 根）</button>';
+              '<button type="button" class="btn-control-lock" data-action="lock-control-today">今日不再抽了 · 锁定控量收官（' + data.todayCount + ' 根）</button>' +
+              '<div class="control-lock-hint">未点击收官锁定前，今日不提前拆封任何盲盒奖励</div>';
           } else {
             zeroArea.innerHTML = '';
           }
@@ -4958,7 +4970,7 @@
                 '<button type="button" class="btn-ms-red" data-action="sup-reject-ms" data-id="' + ms.row.id + '">驳回</button>' +
               '</div>';
           } else if (ms.uiState === 'approved') {
-            actionsHtml = '<button type="button" class="btn-ms-blue btn-full" data-action="sup-done" data-id="' + ms.row.id + '">确认已低调兑现核销 ✓</button>';
+            actionsHtml = '<button type="button" class="btn-ms-blue btn-full" data-action="sup-done" data-id="' + ms.row.id + '">确认已兑现核销 ✓</button>';
           }
         }
 
@@ -5383,7 +5395,7 @@
           renderAll();
           syncAllWithCloud(false);
 
-          // 每 30 秒刷新「距上一根已坚持」并监测跨午夜刷新
+          // 每 30 秒刷新「距上一根已坚持」并监测跨午夜与 20:00 收官时段刷新
           setInterval(function () {
             const nowStr = getTodayStr();
             if (nowStr !== activeTodayStr) {
@@ -5391,7 +5403,11 @@
               renderAll();
               syncAllWithCloud(true);
             } else {
-              updateSinceLastLabel(computeAllData());
+              const curData = computeAllData();
+              updateSinceLastLabel(curData);
+              if (curData.todayCount === 0 && !curData.todayZeroActive && new Date().getHours() >= 20) {
+                renderTodayPage(curData);
+              }
             }
           }, 30000);
 
