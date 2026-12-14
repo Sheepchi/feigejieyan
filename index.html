@@ -2510,6 +2510,7 @@
           room_code: row.room_code || currentRoom,
           reward_type: row.reward_type || 'misc',
           title: row.title || ('记录 - ' + (row.reward_type || 'misc')),
+          target_days: typeof row.target_days === 'number' ? row.target_days : 0,
           status: row.status || 'active',
           note: encodeNoteJson(noteObj)
         };
@@ -2524,11 +2525,20 @@
       }
 
       function prepareLogDbPayload(row) {
+        let hourVal = typeof row.hour === 'number' && !isNaN(row.hour) ? row.hour : null;
+        if (hourVal === null && row.time_str) {
+          const parsedH = parseInt(String(row.time_str).split(':')[0], 10);
+          if (!isNaN(parsedH)) hourVal = parsedH;
+        }
+        if (hourVal === null) {
+          hourVal = new Date().getHours();
+        }
         const base = {
           id: row.id,
           room_code: row.room_code || currentRoom,
           date_str: row.date_str,
           time_str: row.time_str,
+          hour: hourVal,
           trigger_tag: row.trigger_tag
         };
         if (!schemaInfo.logsProps) return base;
@@ -2543,14 +2553,20 @@
 
       async function sbWriteWithAutoFix(path, method, payloadObj, extraHeaders) {
         const body = Object.assign({}, payloadObj);
-        for (let attempt = 0; attempt < 6; attempt++) {
+        for (let attempt = 0; attempt < 8; attempt++) {
           try {
             return await sbRequest(path, method, body, extraHeaders);
           } catch (err) {
             const msg = err && err.message ? err.message : '';
-            const match = msg.match(/Could not find the '([^']+)' column/);
-            if (err && err.status === 400 && match && Object.prototype.hasOwnProperty.call(body, match[1])) {
-              delete body[match[1]];
+            const missingMatch = msg.match(/Could not find the '([^']+)' column/);
+            if (err && err.status === 400 && missingMatch && Object.prototype.hasOwnProperty.call(body, missingMatch[1])) {
+              delete body[missingMatch[1]];
+              continue;
+            }
+            const nullMatch = msg.match(/null value in column "([^"]+)"/);
+            if (err && err.status === 400 && nullMatch) {
+              const col = nullMatch[1];
+              body[col] = (col === 'hour' || col === 'target_days' || col === 'count') ? 0 : '记录';
               continue;
             }
             throw err;
@@ -3054,6 +3070,7 @@
             room_code: currentRoom,
             date_str: todayStr,
             time_str: formatTimeStr(now),
+            hour: now.getHours(),
             trigger_tag: selectedTrigger,
             created_at: now.toISOString()
           };
