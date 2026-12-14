@@ -2269,7 +2269,7 @@
           group: 'zero',
           tierLabel: '第 6 档 · 单次 0 根',
           title: '单次单日 0 根',
-          prize: '吃个中不溜的',
+          prize: '吃硬菜',
           funDesc: '拿下单日零烟！整顿像样的硬菜犒劳一下。',
           reqText: '门槛：累计核验零烟日 >= 1 天',
           metric: 'totalZero',
@@ -2567,13 +2567,19 @@
         if (!r || typeof r !== 'object') return null;
         const idNum = Number(r.id);
         if (!Number.isFinite(idNum) || idNum <= 0) return null;
+        const noteStr = r.note == null ? '' : String(r.note);
+        const noteObj = parseNoteJson(noteStr);
+        // 兼容不同表结构的日期字段，优先从字段或 note JSON 内恢复日期
+        const rawDate = [r.date_str, r.target_date, r.reward_date, r.day_str, noteObj.date_str].find(function (v) {
+          return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+        }) || (typeof r.created_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r.created_at) ? r.created_at.slice(0, 10) : getTodayStr());
         return {
           id: idNum,
           room_code: sanitizeRoomCode(r.room_code || currentRoom),
           reward_type: String(r.reward_type || ''),
-          date_str: typeof r.date_str === 'string' ? r.date_str : getTodayStr(),
+          date_str: rawDate,
           status: String(r.status || ''),
-          note: r.note == null ? '' : String(r.note)
+          note: noteStr
         };
       }
 
@@ -2741,51 +2747,105 @@
         }).catch(function (err) {
           clearTimeout(timer);
           if (err && err.name === 'AbortError') {
-            throw new Error('连接 ' + SUPABASE_URL + ' 超时（' + (REQUEST_TIMEOUT_MS / 1000) + ' 秒）');
+            throw new Error('连接 ' + SUPABASE_URL + ' 超时');
           }
           throw err;
         });
       }
 
       async function sbRequest(path, options) {
-        const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/' + path, options);
+        const url = SUPABASE_URL + '/rest/v1/' + path;
+        const res = await fetchWithTimeout(url, options);
+        const text = await res.text();
         if (!res.ok) {
-          let errText = '';
-          try { errText = await res.text(); } catch (e) {}
-          const err = new Error('HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 160) : ''));
+          const err = new Error('HTTP ' + res.status + ': ' + (text || res.statusText || '请求失败'));
           err.status = res.status;
           throw err;
         }
-        if (res.status === 204) return null;
-        const txt = await res.text();
-        if (!txt) return null;
-        try { return JSON.parse(txt); } catch (e) { return null; }
+        if (!text) return null;
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          return null;
+        }
       }
 
-      function updateSyncPill(status, errMsg, detailMsg) {
+      function updateSyncPill(status, errorLabel, detail) {
         syncState.status = status;
         if (status === 'synced') {
-          syncState.lastSuccessAt = formatTimeStr(new Date()) + ':' + pad2(new Date().getSeconds());
+          const now = new Date();
+          syncState.lastSuccessAt = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
           syncState.lastError = '';
           syncState.lastDetail = '云端读写正常';
         } else if (status === 'local') {
-          syncState.lastError = errMsg || '连接失败';
-          syncState.lastDetail = detailMsg || errMsg || '';
+          if (errorLabel !== undefined) syncState.lastError = errorLabel;
+          if (detail !== undefined) syncState.lastDetail = detail;
         }
 
         const pill = document.getElementById('btn-sync-status');
-        const txt = document.getElementById('sync-status-text');
-        if (!pill || !txt) return;
+        const textEl = document.getElementById('sync-status-text');
+        if (!pill || !textEl) return;
 
-        pill.classList.remove('synced', 'syncing', 'local');
-        pill.classList.add(status);
-
+        pill.className = 'sync-pill ' + status;
         if (status === 'synced') {
-          txt.textContent = pendingOps.length > 0 ? ('待补传 ' + pendingOps.length) : '云端已同步';
+          textEl.textContent = '云端已同步';
         } else if (status === 'syncing') {
-          txt.textContent = '同步中…';
+          textEl.textContent = '同步中…';
         } else {
-          txt.textContent = pendingOps.length > 0 ? ('本地暂存(' + pendingOps.length + ')') : '本地模式';
+          textEl.textContent = pendingOps.length > 0 ? ('待补传(' + pendingOps.length + ')') : '本地模式';
+        }
+      }
+
+      // 写入 smoke_rewards 前将 date_str 收进 note JSON 并剔除顶层 date_str，兼容无该列的表结构
+      function prepareRewardCloudPayload(rawPayload) {
+        const copy = Object.assign({}, rawPayload || {});
+        if (copy.date_str !== undefined) {
+          if (copy.note !== undefined) {
+            const noteObj = parseNoteJson(copy.note);
+            if (!noteObj.date_str && copy.date_str) {
+              noteObj.date_str = copy.date_str;
+              copy.note = encodeNoteJson(noteObj);
+            }
+          }
+          delete copy.date_str;
+        }
+        return copy;
+      }
+
+      // 自动适配 smoke_rewards 表字段差异（兼容 PGRST204 缺列与 23502 非空日期列）
+      async function sbRewardWrite(path, method, rawPayload, extraHeaders) {
+        const payload = prepareRewardCloudPayload(rawPayload);
+        for (let attempt = 0; attempt < 4; attempt++) {
+          try {
+            return await sbRequest(path, {
+              method: method,
+              headers: sbHeaders(extraHeaders),
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            const msg = err && err.message ? err.message : '';
+            const matchMissing = msg.match(/Could not find the '([^']+)' column of 'smoke_rewards'/);
+            if (err && err.status === 400 && matchMissing && matchMissing[1] && Object.prototype.hasOwnProperty.call(payload, matchMissing[1])) {
+              const badCol = matchMissing[1];
+              if (badCol !== 'note' && Object.prototype.hasOwnProperty.call(payload, 'note')) {
+                const noteObj = parseNoteJson(payload.note);
+                if (noteObj[badCol] === undefined) {
+                  noteObj[badCol] = payload[badCol];
+                  payload.note = encodeNoteJson(noteObj);
+                }
+              }
+              delete payload[badCol];
+              continue;
+            }
+            const matchNotNull = msg.match(/null value in column "([^"]+)" of relation "smoke_rewards" violates not-null constraint/);
+            if (err && err.status === 400 && matchNotNull && matchNotNull[1] && !Object.prototype.hasOwnProperty.call(payload, matchNotNull[1])) {
+              const reqCol = matchNotNull[1];
+              const fallbackDate = (rawPayload && rawPayload.date_str) || getTodayStr();
+              payload[reqCol] = (reqCol.indexOf('date') !== -1 || reqCol.indexOf('day') !== -1) ? fallbackDate : '';
+              continue;
+            }
+            throw err;
+          }
         }
       }
 
@@ -2812,16 +2872,12 @@
             body: JSON.stringify(Object.assign({ room_code: room }, op.payload))
           });
         } else if (op.kind === 'insert_reward') {
-          await sbRequest('smoke_rewards', {
-            method: 'POST',
-            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-            body: JSON.stringify(op.payload)
+          await sbRewardWrite('smoke_rewards', 'POST', op.payload, {
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
           });
         } else if (op.kind === 'patch_reward') {
-          await sbRequest('smoke_rewards?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encRoom, {
-            method: 'PATCH',
-            headers: sbHeaders({ 'Prefer': 'return=minimal' }),
-            body: JSON.stringify(op.payload)
+          await sbRewardWrite('smoke_rewards?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encRoom, 'PATCH', op.payload, {
+            'Prefer': 'return=minimal'
           });
         } else if (op.kind === 'delete_reward') {
           await sbRequest('smoke_rewards?id=eq.' + encodeURIComponent(op.id) + '&room_code=eq.' + encRoom, {
@@ -2880,6 +2936,9 @@
         if (msg.indexOf('超时') !== -1) return '请求超时（15 秒）';
         if (msg.indexOf('401') !== -1 || msg.indexOf('403') !== -1 || msg.indexOf('permission') !== -1 || msg.indexOf('row-level') !== -1) {
           return '数据库权限被拒（请关闭 RLS）';
+        }
+        if (msg.indexOf('PGRST204') !== -1 || msg.indexOf('HTTP 400') !== -1) {
+          return '数据表字段不匹配（HTTP 400）';
         }
         if (msg.indexOf('404') !== -1 || msg.indexOf('does not exist') !== -1) {
           return '数据表不存在';
@@ -3788,6 +3847,7 @@
         if (!row) return;
         const noteObj = parseNoteJson(row.note);
         if (replyText) noteObj.reply = replyText;
+        if (!noteObj.date_str && row.date_str) noteObj.date_str = row.date_str;
         noteObj.updatedAt = getTodayStr() + ' ' + formatTimeStr(new Date());
 
         row.status = nextStatus;
@@ -4555,6 +4615,8 @@
           tipEl.textContent = '当前云端读写畅通！飞哥打卡与然总查岗数据已实时同步。';
         } else if ((syncState.lastError || '').indexOf('权限') !== -1) {
           tipEl.textContent = '数据库写入权限受限，请在 Supabase SQL Editor 执行关闭 RLS 与 grant 授权语句。';
+        } else if ((syncState.lastError || '').indexOf('字段') !== -1 || (syncState.lastError || '').indexOf('400') !== -1) {
+          tipEl.textContent = '检测到数据表字段差异（HTTP 400），请确认已更新到最新版代码后点「立即重测同步」。';
         } else {
           tipEl.textContent = '国内 5G 晚高峰直连 supabase.co 偶尔会超时，本地记录与待补传队列已安全保存绝不会丢失。可尝试开关一次飞行模式或切 Wi-Fi 后点「立即重测同步」。';
         }
