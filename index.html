@@ -798,7 +798,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
 
     .stats-hero-subtag {
@@ -824,17 +824,17 @@
     }
 
     .stats-hero-num {
-      font-size: 40px;
+      font-size: 54px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -1.5px;
+      letter-spacing: -2px;
       color: #ffffff;
     }
 
     .stats-hero-unit {
-      font-size: 14px;
-      font-weight: 700;
-      color: rgba(241, 245, 249, 0.78);
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(241, 245, 249, 0.82);
     }
 
     .stats-hero-caption {
@@ -1076,7 +1076,7 @@
       margin-top: 3px;
     }
 
-    /* 近 7 天趋势胶囊图（带上限虚线） */
+    /* 近 7 天趋势胶囊图 */
     .trend-legend {
       display: flex;
       align-items: center;
@@ -1101,29 +1101,7 @@
 
     .trend-chart-shell {
       position: relative;
-      padding-top: 12px;
-    }
-
-    .trend-limit-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      border-top: 1.5px dashed rgba(217, 119, 6, 0.55);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .trend-limit-tag {
-      position: absolute;
-      right: 0;
-      top: -18px;
-      font-size: 10px;
-      font-weight: 800;
-      color: #b45309;
-      background: rgba(255, 251, 235, 0.92);
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1px solid #fde68a;
+      padding-top: 4px;
     }
 
     .chart-wrap {
@@ -5338,10 +5316,9 @@
           }).join('');
         }
 
-        // 4. 渲染近 7 天趋势胶囊图（带上限虚线）
+        // 4. 渲染近 7 天趋势胶囊图
         document.getElementById('stats-limit-hint').textContent = '上限 ' + data.limit + ' 根/天';
         const chartCeiling = Math.max(maxCnt, data.limit);
-        const limitBottomPx = 26 + Math.round((data.limit / chartCeiling) * 110);
         const trendEl = document.getElementById('stats-7day-chart');
         if (trendEl) {
           const barsHtml = days.map(function (d) {
@@ -5357,11 +5334,7 @@
             );
           }).join('');
 
-          trendEl.innerHTML =
-            '<div class="trend-limit-line" style="bottom:' + limitBottomPx + 'px;">' +
-              '<span class="trend-limit-tag">上限 ' + data.limit + ' 根</span>' +
-            '</div>' +
-            '<div class="chart-wrap">' + barsHtml + '</div>';
+          trendEl.innerHTML = '<div class="chart-wrap">' + barsHtml + '</div>';
         }
 
         // 5. 高频借口排行
