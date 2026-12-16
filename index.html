@@ -797,21 +797,8 @@
       z-index: 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .stats-hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #dcfce7;
+      justify-content: flex-end;
+      margin-bottom: 6px;
     }
 
     .stats-hero-subtag {
@@ -2254,6 +2241,7 @@
         </div>
         <div class="since-last-pill" id="since-last-pill">今日尚未抽烟，稳住！</div>
         <div id="compare-warn-box" class="hidden"></div>
+        <div id="limit-warn-box" class="hidden"></div>
         <div id="today-penalty-box" class="hidden"></div>
         <div id="today-zero-area"></div>
       </div>
@@ -2470,15 +2458,15 @@
   <div id="modal-redline" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div class="modal-title" style="color: var(--red-dark);">⚠️ 红线警报 · 即将超标</div>
+        <div class="modal-title" style="color: var(--red-dark);">🚨 额度归零 · 滚去冷静</div>
         <button type="button" class="modal-close" id="btn-redline-x">×</button>
       </div>
       <div style="font-size: 14px; color: var(--text-sub); line-height: 1.6;">
-        今天已经到达上限了！再点这根就是超标，将<strong>当场随机拆开 1 个隐藏惩罚盲盒</strong>（具体惩罚保密，开出什么认什么，绝不手软）。冷静 5 秒想清楚！
+        今天一根不剩了！再敢点直接<strong>当场开隐藏惩罚盲盒</strong>，抽到什么认什么，绝不惯着。先滚去冷静 5 秒！
       </div>
       <div class="timer-display" id="redline-countdown" style="color: var(--red);">5</div>
       <div class="modal-btn-row">
-        <button type="button" class="btn-primary" id="btn-redline-abort">算了，不抽了</button>
+        <button type="button" class="btn-primary" id="btn-redline-abort">我怂了，不抽了</button>
         <button type="button" class="btn-danger" id="btn-redline-force" disabled>等 5 秒...</button>
       </div>
     </div>
@@ -2598,41 +2586,41 @@
       const DEFAULT_ROOM = 'feige2026';
       const DEFAULT_SETTINGS = { daily_limit: 10, pack_price: 20, cigs_per_pack: 20 };
 
-      // 15 个借口：多版本低素质毒舌词库 + 同借口复读暴击 + 时间逻辑抓包
+      // 15 个借口：多版本低素质短狠毒舌词库 + 同借口复读暴击 + 时间逻辑抓包
       const TRIGGERS = [
         {
           key: '手欠嘴痒纯犯贱',
           roasts: [
-            '算你还有点逼数，纯犯贱还往肺里灌焦油，贱得我都懒得夸你诚实。',
-            '手欠不会剁手？嘴痒不会啃砖头？非得拿自己那两叶烂肺当烟灰缸？',
-            '狗改不了吃屎，你手改不了摸烟，这副窝囊样看着真让人火大。',
-            '啥事没有纯犯贱也要点一根，你的自制力是连草履虫都不如吧？'
+            '纯犯贱还往肺里灌焦油，贱得我都懒得夸你诚实。',
+            '手欠不会剁了？嘴痒不会啃砖头？非拿自己当烟灰缸？',
+            '狗改不了吃屎，你爪子改不了摸烟，真窝囊！',
+            '啥事没有纯犯贱也要抽，自制力连草履虫都不如！'
           ],
           repeatRoasts: [
-            '今天第 {n} 次「纯犯贱」了！你这贱是按小时续费的还是包年无限次啊？',
-            '第 {n} 回承认自己纯犯贱了，脸皮比防弹衣还厚，光认贱不改是吧？',
-            '嘴上喊着纯犯贱，手一点不含糊，第 {n} 次了，干脆脑门刻个「贱」字算了。'
+            '今天第 {n} 次纯犯贱！你这贱是包年无限续费的？',
+            '第 {n} 回承认犯贱，脸皮比城墙还厚，光认不改是吧？',
+            '嘴上认贱手不含糊，第 {n} 次了，脑门刻个「贱」字得了！'
           ]
         },
         {
           key: '饭后不抽浑身刺挠',
           roasts: [
-            '饭后一根赛活神仙？你是生怕自己活太长抢不到好坟地吧？',
-            '刚吃完饭就往肺里灌毒气，胃在消化饭，肺在消化你的狗命。',
-            '浑身刺挠是长虱子了还是犯烟瘾了？去墙角蹭痒去，少拿吃饭当遮羞布。',
-            '吃饱了就犯贱，猪吃饱了都知道躺着哼哼，你吃饱了急着给自己上香。'
+            '刚吃完饭就急着灌毒气，生怕嘴巴不够臭？',
+            '浑身刺挠去墙角蹭痒去，少拿吃饭当遮羞布！',
+            '猪吃饱都知道躺着哼哼，你吃饱急着熏自己，真出息。',
+            '吃完饭就犯贱，你这嘴是离了烟不会喘气了？'
           ],
           repeatRoasts: [
-            '一天吃 {n} 顿猪饲料呢？你这是刚吃完饭还是压根嘴就没停过？',
-            '第 {n} 次饭后刺挠了！饭桶转世啊你，每隔俩小时吃一顿专为了配烟是吧？',
-            '你这哪是吃饭配烟，纯属拿吃饭当借口炫烟，今天都吃第 {n} 顿了撑不死你！'
+            '一天吃 {n} 顿猪饲料呢？你这是刚吃完饭还是嘴压根没停过？',
+            '第 {n} 次饭后刺挠！饭桶转世啊，两小时吃一顿专为了配烟？',
+            '今天都第 {n} 顿饭后烟了，装都不装了是吧，纯纯炫烟机器！'
           ],
           timeCheck: function (h) {
             if (h >= 0 && h <= 6) {
-              return '凌晨 ' + h + ' 点多你吃哪门子饭？半夜偷吃狗粮还是梦游啃桌角了？瞎编借口都不过脑子！';
+              return '凌晨 ' + h + ' 点吃哪门子饭？偷吃狗粮还是梦游啃桌角了？瞎编！';
             }
             if ((h >= 9 && h <= 10) || (h >= 15 && h <= 16) || h >= 22) {
-              return '这鬼点（' + h + ' 点多）吃哪门子正经饭？零食塞两口也算饭后？凑借口连脸都不要了！';
+              return h + ' 点多吃哪门子正经饭？塞两口零食也算饭后？脸呢？';
             }
             return '';
           }
@@ -2640,19 +2628,19 @@
         {
           key: '拉屎没烟拉不出来',
           roasts: [
-            '蹲坑还要点根烟，厕所生化武器全靠你嘴里和屁股两头联合研发。',
-            '别人带手机进厕所，你带毒气弹，马桶天天闻你的味儿都想连夜辞职。',
-            '没烟拉不出来？那你以后干脆别拉了憋着吧，肠道是烧焦油驱动的吗？',
-            '一边往外排毒一边往肺里吸毒，你这人体永动机算是让你玩明白了。'
+            '蹲坑还点烟，厕所生化武器全靠你嘴和屁股两头研发。',
+            '没烟拉不出来就憋着！肠道是烧焦油驱动的？',
+            '马桶天天闻你这老烟味都想连夜辞职，恶心不恶心！',
+            '一边排毒一边吸毒，脑子长屁股里去了？'
           ],
           repeatRoasts: [
-            '今天第 {n} 次拉屎抽烟了！哪来这么多屎拉啊？直肠直通车是吧，拉的是屎还是你的肺活量？',
-            '一天拉 {n} 回，你是吃泻药了还是掉粪坑里腌入味了？马桶都被你蹲包浆了！',
-            '第 {n} 次拿拉屎当借口！别人上厕所排泄，你上厕所进货吸毒气，怎么这么多屎拉啊？'
+            '今天第 {n} 次拉屎抽烟！哪来这么多屎拉啊？直肠直通车是吧？',
+            '一天拉 {n} 回，吃泻药了还是掉粪坑腌入味了？马桶都让你蹲包浆了！',
+            '第 {n} 次拿拉屎当幌子！怎么这么多屎拉，拉的是屎还是你的肺活量？'
           ],
           timeCheck: function (h) {
             if (h >= 0 && h <= 4) {
-              return '大半夜 ' + h + ' 点不睡觉跑厕所点烟拉屎，马桶半夜加班都想顺着下水道上来抽你！';
+              return '大半夜 ' + h + ' 点跑厕所点烟拉屎，马桶加班都想上来抽你！';
             }
             return '';
           }
@@ -2660,19 +2648,19 @@
         {
           key: '打游戏红温破防',
           roasts: [
-            '菜就多练，抽烟能给你加暴击还是能帮你把脑子里的水烘干？',
-            '队友坑你你就坑自己的肺，对面看了笑嘻了，纯纯送人头又送命的大冤种。',
-            '打个破游戏都能红温破防到点烟，心态脆得跟薯片似的还玩啥游戏啊？',
-            '输了游戏又输了肺，顺便再输个赏单，你这波三输大满贯真是绝了。'
+            '菜就多练！抽烟能给你加暴击还是把脑子里的水烘干？',
+            '输了游戏又熏烂肺，对面笑嘻了，纯纯大冤种！',
+            '打个破游戏破防到点烟，心态脆得跟纸糊似的还玩啥？',
+            '菜成狗还赖烟瘾，又菜又爱抽，废物套餐配齐了。'
           ],
           repeatRoasts: [
-            '今天红温第 {n} 次了！菜成这样还死磕，你是专门开游戏给自己找借口抽烟的吧？',
-            '第 {n} 回破防点烟！干脆把游戏卸载了算了，段位没上去肺先黑成煤炭了。',
-            '一把破防一次，今天都破防 {n} 回了，心理承受能力还不如小学生！'
+            '今天红温第 {n} 次了！菜成这样还死磕，专开游戏找借口抽烟吧？',
+            '第 {n} 回破防点烟！干脆卸载得了，段位没涨肺先黑成煤球！',
+            '一把破防一次，都 {n} 回了，心理素质连小学生都不如！'
           ],
           timeCheck: function (h) {
             if (h >= 1 && h <= 5) {
-              return '凌晨 ' + h + ' 点还在打游戏红温抽烟，通宵掉分又掉命，你可真是个人才！';
+              return '凌晨 ' + h + ' 点还在打游戏红温猛抽，又菜又废，绝了！';
             }
             return '';
           }
@@ -2680,18 +2668,18 @@
         {
           key: '工作压力大想续命',
           roasts: [
-            '活干不完怪尼古丁不够？大脑缺氧只会越抽越傻逼，活还是得你自己干。',
-            '压力没少一分，肺先替你扛了全套伤害，抽完该挨的骂照样躲不掉。',
-            '别拿工作当遮羞布了，全天下就你一个人上班？怎么别人不靠吸毒气续命？',
-            '你这哪是续命，纯属花钱给自己减寿，老板看了都得夸你拼命。'
+            '活干不完怪尼古丁不够？越抽脑子越傻，活还得你自己干！',
+            '全天下就你一个人上班？怎么别人不靠吸毒气装忙？',
+            '压力没少一分，身上烟臭涨三分，纯属摸鱼找借口！',
+            '别拿工作当挡箭牌了，干活不行抽烟第一名！'
           ],
           repeatRoasts: [
-            '今天工作压力大第 {n} 次了！你是当总统日理万机呢还是啥活没干光顾着下楼抽烟了？',
-            '第 {n} 次拿工作挡枪！抽烟的时间加起来活早干完了，纯属摸鱼找借口！'
+            '今天工作压力大第 {n} 次了！当总统日理万机呢还是光顾着下楼抽烟？',
+            '第 {n} 次拿工作挡枪！抽烟的时间活早干完了，真能装！'
           ],
           timeCheck: function (h) {
             if (h >= 23 || h <= 5) {
-              return '这都几点了还工作压力大？就算加班抽烟也只会让你猝死得更快，老实滚去睡觉！';
+              return '这都 ' + h + ' 点了还工作压力大？效率低还猛抽，滚去睡觉！';
             }
             return '';
           }
@@ -2699,19 +2687,19 @@
         {
           key: '哥们递烟实在不好意思拒',
           roasts: [
-            '别人递烟你就接，怎么没见别人给你转钱的时候你跑这么快？',
-            '人家递根破烟你就骨头软得像面条，嘴上喊戒烟结果全靠别人牵着鼻子走？',
-            '不好意思拒别人，好意思让自己的肺替你的塑料面子买单？真窝囊。',
-            '怕驳别人面子不怕然总骂死你？你这社交软骨病得拿鞋底抽两下才能好。'
+            '谁递烟你都接，骨头软得跟面条似的，真窝囊！',
+            '怕驳别人面子不怕然总骂死你？软骨病得拿鞋底抽！',
+            '别人给你递根草就屁颠屁颠叼上，出息呢？',
+            '嘴上喊戒烟，结果谁都能拿根烟牵着你鼻子走，废物！'
           ],
           repeatRoasts: [
-            '今天第 {n} 次「哥们递烟」了！四海之内皆你爹是吧？谁递都接，别人递鹤顶红你也抹不开面子喝？',
-            '第 {n} 回接烟了！你身边是住了一群烟草推销员，还是其实是你自己凑上去蹭的？',
-            '一天被递 {n} 根，你这哪是不好意思拒，纯属见烟眼开、恨不得自己张嘴去叼！'
+            '今天第 {n} 次哥们递烟！四海之内皆你爹？谁递都接！',
+            '第 {n} 回接烟了！身边住了一群烟贩子还是你自己凑上去蹭的？',
+            '一天被递 {n} 根，见烟眼开恨不得直接张嘴去叼吧？'
           ],
           timeCheck: function (h) {
             if (h >= 0 && h <= 6) {
-              return '大清早/半夜 ' + h + ' 点多哪来的哥们给你递烟？跟鬼交朋友呢？编瞎话都不打草稿！';
+              return h + ' 点多哪来的哥们递烟？跟空气交朋友呢？编瞎话不打草稿！';
             }
             return '';
           }
@@ -2719,37 +2707,37 @@
         {
           key: '无聊刷手机顺手点一根',
           roasts: [
-            '闲得蛋疼就去拧螺丝，拿香烟当安抚奶嘴，多大个人了还没断奶？',
-            '刷个破短视频顺手烧一根，你的时间跟你的肺一样贱得不值钱吗？',
-            '手和嘴总得闲一个，你偏偏手滑手机嘴吸焦油，两头一起烂。',
-            '无聊就抽烟，那你这辈子得无聊成啥样才能把自己抽进 ICU 啊？'
+            '闲得蛋疼去拧螺丝！拿香烟当安抚奶嘴，还没断奶？',
+            '手滑手机嘴吸焦油，两头一起烂，纯纯废人！',
+            '无聊就点烟，你的脑子空得只能拿烟雾填满？',
+            '顺手点一根？你这爪子是不听使唤还是纯欠抽？'
           ],
           repeatRoasts: [
-            '今天第 {n} 次「无聊顺手点」了！你是有多闲啊？干脆把烟盒直接焊死在手机壳上得了！',
-            '顺手点一根、又顺手点一根，都第 {n} 次顺手了，你这手是帕金森还是专门长来点打火机的？'
+            '今天第 {n} 次无聊顺手点！干脆把烟盒焊死在手机壳上得了！',
+            '都第 {n} 次「顺手」了！手长帕金森专按打火机是吧？'
           ]
         },
         {
           key: '早起睁眼第一口提神',
           roasts: [
-            '睁眼第一口就是焦油，你的肺连声早安都没听见就直接被你闷死。',
-            '起床不喝水先点烟，一大早就给自己的器官上刑，真是个狠人。',
-            '靠尼古丁提神，你这破身体离开烟连开机都开不了了是吧？',
-            '大清早嘴巴还没刷先灌一口老烟味，臭得苍蝇飞过去都得熏晕。'
+            '起床不喝水先灌焦油，牙还没刷先熏自己，真够埋汰！',
+            '大清早嘴巴臭得苍蝇飞过去都熏晕，纯纯老烟枪！',
+            '离了烟连开机都开不了？身体废成这样还有脸抽！',
+            '睁眼第一口就犯贱，今天又白瞎了！'
           ],
           repeatRoasts: [
-            '今天第 {n} 次「早起睁眼」了！你一天睡几回啊？回笼觉睡一觉算一次早起是吧，脸呢？',
-            '第 {n} 回早起第一口！你这是仰卧起坐式起床呢，躺下睁眼一次抽一根？'
+            '今天第 {n} 次「早起睁眼」？睡一回回笼觉算一次早起，脸呢？',
+            '第 {n} 回早起第一口！仰卧起坐式起床专为了骗烟抽？'
           ],
           timeCheck: function (h) {
             if (h >= 10 && h <= 13) {
-              return '日上三竿都 ' + h + ' 点多了才滚起床，猪都没你能睡，还有脸选「早起睁眼」？睡懒觉配抽烟，废人套餐配齐了！';
+              return '日上三竿 ' + h + ' 点才滚起床，猪都没你能睡，还有脸选早起？';
             }
             if (h >= 14 && h <= 23) {
-              return '这都 ' + h + ' 点了太阳都要落山了还「早起睁眼」？你过的是美国时间还是脸皮厚到瞎点借口？';
+              return h + ' 点太阳都快落山了还早起？过美国时间还是瞎几把点？';
             }
             if (h >= 0 && h <= 4) {
-              return '凌晨 ' + h + ' 点你早起个屁啊！压根没睡在这儿糊弄鬼呢吧？';
+              return '凌晨 ' + h + ' 点早起个屁！压根没睡在这糊弄鬼呢？';
             }
             return '';
           }
@@ -2757,31 +2745,31 @@
         {
           key: '洗澡前后必整一根',
           roasts: [
-            '刚洗完澡人模狗样的，转头就把自己熏成腊肉老烟囱，水费白交了。',
-            '洗前一根洗后一根，你是洗澡还是给自己的烟熏味做腌制入味？',
-            '浴室里水汽配毒烟，你家排气扇看了你都想原地爆炸。',
-            '洗个澡都忍不住那点贱瘾，干脆别洗了直接拿烟灰搓澡算了。'
+            '刚洗干净转头把自己熏成腊肉，水费白交了！',
+            '洗前一根洗后一根，洗澡还是给烟臭做腌制入味？',
+            '洗个澡都忍不了那点贱瘾，直接拿烟灰搓澡得了！',
+            '浴室抽烟臭气熏天，排气扇都想原地罢工！'
           ],
           repeatRoasts: [
-            '今天第 {n} 次洗澡抽烟了！你是掉水缸里了还是有洁癖？一天洗 {n} 回皮都快搓秃噜皮了吧！',
-            '洗完前抽、洗完后抽，今天都第 {n} 根洗澡烟了，你这哪是爱干净，纯属拿浴室当吸烟室！'
+            '今天第 {n} 次洗澡抽烟！掉水缸里了？一天洗 {n} 回皮都搓秃噜了！',
+            '都第 {n} 根洗澡烟了！哪是爱干净，纯拿浴室当吸烟室！'
           ]
         },
         {
           key: '睡前不抽翻来覆去',
           roasts: [
-            '尼古丁是兴奋剂，越抽越睡不着，你这纯粹是瘾大还爱给自己洗脑。',
-            '临睡前还要往肺里塞口毒气，今晚准备熏死自己顺便熏臭枕头？',
-            '翻来覆去睡不着就数羊，数不着就做俯卧撑，非得点根烟给自己助眠？',
-            '临门一脚临睡前破戒，白天的忍耐全让你这一根作得干干净净。'
+            '尼古丁越抽越兴奋，瘾大还爱瞎洗脑，蠢死了！',
+            '临睡前还要灌口毒气，熏臭被窝熏臭枕头，真埋汰！',
+            '睡不着就去做俯卧撑，非得点烟犯贱？',
+            '临门一脚临睡破戒，白天的忍耐全喂狗了！'
           ],
           repeatRoasts: [
-            '今天第 {n} 次「睡前抽一根」了！你是准备睡到下辈子还是假装睡觉专门骗烟抽？',
-            '睡前抽完一根又来第 {n} 根，你这觉是非得抽昏迷了才肯睡是吧？'
+            '今天第 {n} 次睡前抽！准备睡到下辈子还是假装睡觉骗烟抽？',
+            '睡前连着第 {n} 根！非得把自己熏晕了才肯睡是吧？'
           ],
           timeCheck: function (h) {
             if (h >= 6 && h <= 20) {
-              return '大白天 ' + h + ' 点多你睡哪门子觉？刚吃完就睡，真打算彻底往猪的方向进化了？';
+              return '大白天 ' + h + ' 点多睡哪门子觉？吃完就睡真往猪进化了？';
             }
             return '';
           }
@@ -2789,18 +2777,18 @@
         {
           key: '喝完酒脑子直接离线',
           roasts: [
-            '烟酒齐下，你的肝和肺连夜手拉手去阎王爷那儿递辞职信了。',
-            '喝两口马尿就管不住嘴，酒壮怂人胆，顺便把你那点可怜的自制力冲进了下水道。',
-            '脑子离线了手倒挺清醒，精准摸烟点打火机，我看你不是醉了是装醉犯贱。',
-            '喝完酒就狂炫，明天醒来宿醉配口臭再配隐藏惩罚，爽死你算了。'
+            '喝两口马尿就管不住嘴，那点自制力全冲下水道了！',
+            '脑子离线手倒挺准，我看不是醉了，是装醉犯贱！',
+            '酒蒙子配老烟鬼，宿醉口臭一套配齐，绝了！',
+            '喝点酒就狂炫，明天醒来认罚的时候别嚎！'
           ],
           repeatRoasts: [
-            '喝完酒连着点第 {n} 根了！真把烟当花生米下酒呢？再抽明天嗓子直接冒烟变公鸭！',
-            '第 {n} 次借酒撒疯抽烟，你是来戒烟的还是来给自己做烟熏醉猪的？'
+            '喝完酒连点第 {n} 根！真把烟当花生米下酒呢？',
+            '第 {n} 次借酒撒疯抽烟，烟熏醉猪就是你吧？'
           ],
           timeCheck: function (h) {
             if (h >= 5 && h <= 11) {
-              return '大清早 ' + h + ' 点多就喝上酒了？早酒配老烟，你这是直接开启退休老大爷模式了？';
+              return '大清早 ' + h + ' 点就灌酒抽烟？彻底摆烂变老酒鬼了？';
             }
             return '';
           }
@@ -2808,18 +2796,18 @@
         {
           key: '开车堵路气得冒烟',
           roasts: [
-            '外面尾气已经够毒了，车里还要搞内循环毒气室，嫌自己吸得不够纯？',
-            '路怒症配尼古丁，车里一股陈年老烟味，坐你车的人都要戴防毒面具。',
-            '堵车你气得冒烟，点根烟路就能通？除了把车熏臭、肺熏黑，屁用没有。',
-            '堵一会儿车就急眼点烟，你这暴脾气配弱意志力真是绝配。'
+            '车里搞毒气室，臭得坐你车的人都要戴防毒面具！',
+            '点根烟路就能通？除了把车熏臭、肺熏黑，屁用没有！',
+            '堵会儿车就急眼点烟，暴脾气配弱意志力，真废！',
+            '外面吸尾气里面吸焦油，嫌自己吸得不够纯？'
           ],
           repeatRoasts: [
-            '今天堵车抽第 {n} 根了！你是在高速上搭帐篷过夜了还是绕着高架专门找堵车抽烟？',
-            '第 {n} 次拿堵车当借口，车里烟雾缭绕的，交警见了还以为你车自燃了！'
+            '今天堵车抽第 {n} 根了！绕着高架专门找堵车抽烟呢？',
+            '第 {n} 次拿堵车当幌子，车里冒烟交警以为你车自燃了！'
           ],
           timeCheck: function (h) {
             if (h >= 0 && h <= 5) {
-              return '大半夜 ' + h + ' 点马路上鬼影子都没一个，你堵哪门子车？跟孤魂野鬼抢道呢？瞎点借口！';
+              return '大半夜 ' + h + ' 点路上鬼影都没有，你堵哪门子车？瞎点！';
             }
             return '';
           }
@@ -2827,18 +2815,18 @@
         {
           key: '熬夜干活强行续命',
           roasts: [
-            '熬夜加抽烟，黑白无常的 VIP 接送车已经开到你楼下双闪等客了。',
-            '该睡不睡搁这猛抽，你管这叫续命？这叫拿汽油给自己的命加速火化。',
-            '干活效率低全靠熬夜硬撑，撑不住就吸焦油，典型的又菜又作死。',
-            '大半夜把肺当排烟管使，明天顶着黑眼圈和一身烟臭继续装努力。'
+            '效率低才熬夜，撑不住就吸焦油，又菜又爱作！',
+            '大半夜把肺当排烟管使，明天顶着黑眼圈一身臭味继续装！',
+            '该睡不睡搁这猛抽，续个屁命，纯纯折腾自己！',
+            '活没干出屁来，烟灰缸先堆成山了，真有本事！'
           ],
           repeatRoasts: [
-            '熬夜第 {n} 根了！活没干完烟盒快空了，再续下去直接续到急诊室去了！',
-            '第 {n} 次熬夜续命，你是真嫌自己命太硬、非要拿烟熬成脆皮是吧？'
+            '熬夜第 {n} 根了！活没干完烟盒空了，真够废的！',
+            '第 {n} 次熬夜续命，滚去睡觉少拿干活当挡箭牌！'
           ],
           timeCheck: function (h) {
             if (h >= 6 && h <= 21) {
-              return '大白天 ' + h + ' 点多你熬哪门子夜？睁眼说瞎话连钟表都不看，借口随便乱点是吧？';
+              return '大白天 ' + h + ' 点多熬哪门子夜？连表都不看瞎点借口！';
             }
             return '';
           }
@@ -2846,31 +2834,31 @@
         {
           key: '干完活奖励自己一口',
           roasts: [
-            '干完活奖励自己吸一口毒气？你对「奖励」俩字是不是有啥大病级误解？',
-            '喝杯冰美式吃顿好的不行，非得奖励自己的肺吃顿焦油自助餐？',
-            '稍微干点活就迫不及待奖励自己一根烟，巴甫洛夫的狗都没你条件反射快。',
-            '这波自我奖励直接把自己奖成老烟鬼，脑回路清奇得像刚被门夹过。'
+            '干完活奖励自己吸毒气？脑子被门夹过吧！',
+            '巴甫洛夫的狗都没你条件反射快，干点破事就奖烟！',
+            '这波自我奖励直接奖成老烟鬼，真是个大聪明！',
+            '吃顿好的不行，非奖励肺吃焦油自助餐，贱不贱啊！'
           ],
           repeatRoasts: [
-            '今天干完活奖励自己第 {n} 次了！倒杯水、回条微信都算干完活是吧？你也太好哄了！',
-            '第 {n} 回自我奖励！别人干完大项目才庆祝，你放个屁都得给自己点根烟颁奖？'
+            '今天奖励自己第 {n} 次了！倒杯水回条微信都算干完活？真好哄！',
+            '第 {n} 回自我颁奖！放个屁都得给自己点根烟庆祝是吧？'
           ]
         },
         {
           key: '深夜emo装深沉',
           roasts: [
-            '大半夜吐烟圈也吐不出半毛钱哲学，只会吐出一口黏糊糊的黄痰。',
-            'emo 完明天照样当牛马搬砖，只有越来越黑的肺陪你演苦情戏。',
-            '装什么忧郁男主呢？烟味熏得十米开外没人敢近身，纯属自作多情。',
-            '心里那点破事抽烟能解决个屁，抽完照样空虚照样被然总骂。'
+            '吐烟圈吐不出哲学，只会吐出一口老黄痰！',
+            '装什么忧郁男主？浑身烟臭十米开外没人敢近身！',
+            '抽完照样空虚照样挨骂，矫情个屁！',
+            '少拿 emo 装深沉了，就是嘴贱犯烟瘾！'
           ],
           repeatRoasts: [
-            '今天 emo 第 {n} 回了！你哪来那么多戏啊？一晚上演八集苦情剧，烟雾机都没你能喷！',
-            '第 {n} 次装深沉！深沉个鬼啊，就是嘴馋找了个文艺点的借口犯贱！'
+            '今天 emo 第 {n} 回了！哪来那么多戏，烟雾机都没你能喷！',
+            '第 {n} 次装深沉！深沉个鬼，就是嘴馋找个文艺借口犯贱！'
           ],
           timeCheck: function (h) {
             if (h >= 6 && h <= 20) {
-              return '大太阳底下 ' + h + ' 点多你深夜 emo 个锤子啊！白天就开始无病呻吟，想抽直接说别硬凑！';
+              return '大太阳底下 ' + h + ' 点多你深夜 emo 个锤子！想抽直接说别硬凑！';
             }
             return '';
           }
@@ -2925,39 +2913,39 @@
       const CLAPBACK_STAGES = [
         {
           tag: '⚡ 然总反杀（1/3）',
-          quote: '哟，还敢顶嘴？有这嘴硬的劲头拿去戒烟，上周就毕业了！',
+          quote: '还敢顶嘴？有这嘴硬的本事拿去戒烟，也不至于窝囊成这德行！',
           btnText: '我还不服'
         },
         {
           tag: '🔥 然总红温警告（2/3）',
-          quote: '再顶一句试试？抽的时候理直气壮，记账的时候死鸭子嘴硬是吧？',
+          quote: '抽的时候理直气壮，挨骂的时候死鸭子嘴硬？再顶一句直接加罚！',
           btnText: '继续硬刚'
         },
         {
           tag: '🚨 彻底红温 · 顶嘴加罚',
-          quote: '行，嘴最硬就你飞哥！顶嘴三次直接追加 10 个俯卧撑，赶紧认罚，少一个都不算数！',
+          quote: '嘴真够硬的！顶嘴三次直接加罚 10 个俯卧撑，滚去做完找然总销账！',
           btnText: ''
         }
       ];
 
       // 然总端 16 条超狠「被死盯监控」查岗批示（无漏记/补录/拍照字眼）
       const SUPERVISOR_QUICK_NOTES = [
-        '别往兜里摸了，你刚伸手我就盯着后台呢，敢点一下试试？',
-        '打火机给我放下！点这一根你今天直接算彻底烂透，别怪我不客气。',
-        '刚站起来准备溜去阳台或厕所偷抽？给我滚回座位坐好。',
-        '我现在死盯着你这页面呢，数字敢跳一下我直接电话轰炸。',
-        '烟盒给我扔远点，多大个人了连根草都戒不掉，废物点心？',
-        '刚吃完饭嘴又贱了吧？把那口瘾给我硬咽回去，老子正看着你呢。',
-        '别以为切后台我就瞎了，你敢点 +1 我这边秒弹窗，不信你试试。',
-        '手痒是吧？要不把你手绑起来？今天这数给我焊死，敢涨一根直接开喷。',
-        '你现在满脑子就想着点烟是吧？出息呢？被一根烟拴着脖子走？',
-        '心里咯噔一下了吧？没错，我一直在刷你后台，赶紧把摸出来的烟塞回去。',
-        '躲哪去抽都没用，我全天候挂后台死盯你，敢破戒今晚别想安生。',
-        '烟瘾又犯了？忍着！连三分钟都扛不住，以后别在我面前吹自己有毅力。',
-        '高能警报：然总已开启死盯模式，今天你要是敢超标，隐藏惩罚够你喝一壶。',
-        '别鬼鬼祟祟眼神乱飘了，你这会儿打什么歪主意我门儿清，老实待着。',
-        '今天我就闲着没事干，专门挂在这儿看你几点破防、几点犯贱。',
-        '把刚叼嘴上的那根给我吐出来！我盯着呢，别逼我当场红温骂死你。'
+        '别往兜里摸了！我死盯着后台呢，手敢动一下试试？',
+        '打火机给我放下！敢点这一根你今天就是纯废物！',
+        '刚站起来想溜去阳台或厕所偷抽？给我滚回去坐好！',
+        '我现在正死盯你这破页面呢，数字敢跳一下我直接电话轰炸！',
+        '烟盒扔远点！连根破草都戒不掉，真够窝囊的！',
+        '刚吃完饭嘴又贱了吧？把瘾给我硬咽回去，老子正看着你呢！',
+        '别以为切后台我就看不见，敢点 +1 这边秒弹窗，不信试试！',
+        '爪子痒是吧？要不要给你捆起来？今天这数给我焊死！',
+        '满脑子就想着抽烟，出息呢？被一根烟拴着脖子遛？',
+        '心里咯噔一下了吧？赶紧把摸出来的烟塞回去，我在刷你后台！',
+        '躲哪去抽都没用，全天候挂后台死盯你，敢破戒今晚别想安生！',
+        '烟瘾犯了就给我死忍着！三分钟都扛不住还吹什么毅力？',
+        '高能警报：然总死盯模式全开！今天敢超标，隐藏惩罚够你喝一壶！',
+        '眼神乱飘干嘛呢？打什么歪主意我门儿清，老实待着！',
+        '今天我闲得很，就挂在这看你几点犯贱、几点破防！',
+        '把嘴上那根给我吐出来！正盯着呢，别逼我当场开喷！'
       ];
 
       // 8 档盲盒赏单定义
@@ -3173,6 +3161,18 @@
         const parts = String(timeStr).split(':').map(Number);
         if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return 9999;
         return parts[0] * 60 + parts[1];
+      }
+
+      function parseLogMinutes(log) {
+        if (!log) return 9999;
+        const m = parseMinutesOfDay(log.time_str);
+        if (m < 1440) return m;
+        if (typeof log.hour === 'number' && !isNaN(log.hour)) return log.hour * 60;
+        if (log.created_at) {
+          const dt = new Date(log.created_at);
+          if (!isNaN(dt.getTime())) return dt.getHours() * 60 + dt.getMinutes();
+        }
+        return 9999;
       }
 
       function formatDurationMins(totalMins) {
@@ -3932,9 +3932,12 @@
         const nowObj = new Date();
         const nowMins = nowObj.getHours() * 60 + nowObj.getMinutes();
         const yesterdaySameTimeCount = yesterdayLogs.filter(function (l) {
-          return parseMinutesOfDay(l.time_str) <= nowMins;
+          return parseLogMinutes(l) <= nowMins;
         }).length;
         const yesterdayWasTracked = Boolean(autoCompletedPastDays[yesterdayStr] || yesterdayCount > 0 || validZeroMap[yesterdayStr]);
+        const pickWarn = function (arr) {
+          return arr[(todayCount + nowObj.getHours()) % arr.length];
+        };
 
         let compareWarning = null;
         if (todayCount > 0 && yesterdayWasTracked) {
@@ -3942,30 +3945,74 @@
             const risePct = Math.round(((todayCount - yesterdayCount) / yesterdayCount) * 100);
             compareWarning = {
               level: 'surge',
-              title: '🚨 彻底摆烂警报 · 已反超昨天全天（+' + risePct + '%）',
-              text: '昨天一整天才抽 ' + yesterdayCount + ' 根，今天还没过完就已经干到 ' + todayCount + ' 根了！越戒越猛，干脆把「戒烟」俩字抠了改叫「飞哥炫烟」算了！'
+              title: '🚨 越戒越烂 · 已反超昨天（+' + risePct + '%）',
+              text: pickWarn([
+                '昨天全天 ' + yesterdayCount + ' 根，今天这就 ' + todayCount + ' 根了。戒个屁的烟，脸都不要了？',
+                '昨天才 ' + yesterdayCount + ' 根，今天直接干到 ' + todayCount + ' 根。自制力全喂狗了？',
+                '昨天 ' + yesterdayCount + ' 根，今天 ' + todayCount + ' 根。死性不改，别装戒烟了！'
+              ])
             };
-          } else if (yesterdayCount === 0 && todayCount >= 2) {
+          } else if (yesterdayCount === 0 && todayCount >= 1) {
             compareWarning = {
               level: 'surge',
-              title: '🚨 报复性反弹警报 · 昨天 0 根今天猛炫',
-              text: '昨天 0 根装了一天圣人，今天就原形毕露直接干到 ' + todayCount + ' 根了？装一天憋坏了吧，连本带利往死里补呢？'
+              title: '🚨 破功现形 · 昨天 0 根今天 ' + todayCount + ' 根',
+              text: pickWarn([
+                '昨天装了一天人，今天就忍不住当回老烟鬼？真窝囊。',
+                '才忍一天就破防干到 ' + todayCount + ' 根，就这点出息？',
+                '昨天白忍了，今天 ' + todayCount + ' 根直接打回原形，纯废物。'
+              ])
             };
-          } else if (
-            todayCount > yesterdaySameTimeCount &&
-            (
-              (todayCount - yesterdaySameTimeCount >= 2) ||
-              (yesterdaySameTimeCount > 0 && todayCount / yesterdaySameTimeCount >= 1.5) ||
-              (yesterdaySameTimeCount === 0 && todayCount >= 2)
-            )
-          ) {
+          } else if (todayCount > yesterdaySameTimeCount) {
             const extraPace = todayCount - yesterdaySameTimeCount;
+            const isSevere = extraPace >= 2 || (yesterdaySameTimeCount > 0 && todayCount / yesterdaySameTimeCount >= 1.4);
+            compareWarning = {
+              level: isSevere ? 'surge' : 'pace',
+              title: isSevere
+                ? ('🚨 抽疯了？比昨天此时多 ' + extraPace + ' 根')
+                : '⚠️ 又犯贱了 · 比昨天此时多 1 根',
+              text: isSevere
+                ? pickWarn([
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。嘴贱到停不下来了？',
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。越戒越猛，真管不住你那张破嘴？',
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。再不闭嘴今晚直接烂透！'
+                  ])
+                : pickWarn([
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。管不住嘴就直说，别装戒烟！',
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。就差这根续命？真没出息！',
+                    '昨天此时 ' + yesterdaySameTimeCount + ' 根，今天 ' + todayCount + ' 根。死性不改，赶紧把烟扔了！'
+                  ])
+            };
+          } else if (yesterdayCount > 0 && todayCount === yesterdayCount) {
             compareWarning = {
               level: 'pace',
-              title: '⚠️ 抽烟超速警报 · 比昨天此时多 ' + extraPace + ' 根',
-              text: '昨天这会儿才抽 ' + yesterdaySameTimeCount + ' 根，今天这会儿已经干到 ' + todayCount + ' 根了！抽这么急赶着投胎呢，再不踩刹车今晚必炸！'
+              title: '⚠️ 已追平昨天全天（' + yesterdayCount + ' 根）',
+              text: pickWarn([
+                '天还没黑就抽满昨天的量，再敢点一根就是彻底摆烂！',
+                '已经 ' + todayCount + ' 根追平昨天了。再抽就是纯犯贱，滚去忍着！'
+              ])
             };
           }
+        }
+
+        let limitWarning = null;
+        if (todayCount === limit) {
+          limitWarning = {
+            level: 'surge',
+            title: '🔥 额度归零（' + todayCount + '/' + limit + ' 根）',
+            text: pickWarn([
+              '一根不剩！再敢点下一根当场开隐藏惩罚盲盒，看你多头铁！',
+              '今天已满额！敢超标立刻认罚，别逼我当场开喷！'
+            ])
+          };
+        } else if (limit >= 3 && todayCount === limit - 1) {
+          limitWarning = {
+            level: 'pace',
+            title: '⚠️ 仅剩最后 1 根（' + todayCount + '/' + limit + ' 根）',
+            text: pickWarn([
+              '就剩 1 根额度了，非得抽到超标挨罚才舒服？忍着！',
+              '离超标挨罚只差一步，有点出息别去碰打火机！'
+            ])
+          };
         }
 
         const yesterdayZeroRow = zeroRowsByDate[yesterdayStr] || null;
@@ -3982,6 +4029,7 @@
           yesterdayCount: yesterdayCount,
           yesterdaySameTimeCount: yesterdaySameTimeCount,
           compareWarning: compareWarning,
+          limitWarning: limitWarning,
           todayCost: todayCount * pricePerCig,
           totalCigs: stateLogs.length,
           totalCost: stateLogs.length * pricePerCig,
@@ -4056,21 +4104,21 @@
         else if (gapMins !== null && gapMins <= 30) {
           tag = '⚡ ' + gapMins + ' 分钟内连抽暴击';
           const chainRoasts = [
-            '上一根烟屁股还没凉呢（才隔 ' + gapMins + ' 分钟）就续上了？把香烟当氧气管往鼻孔里插呢？',
-            '才过 ' + gapMins + ' 分钟又来一根！你这肺是烧煤锅炉吗，一刻不往里添柴就熄火？',
-            gapMins + ' 分钟连抽两根，你是真怕尼古丁浓度降下来显得自己像个健康人吧？'
+            '才隔 ' + gapMins + ' 分钟又续上了？把香烟当氧气管往鼻孔里插呢？',
+            '刚过 ' + gapMins + ' 分钟就犯贱！你这肺是烧煤锅炉，离火就熄？',
+            gapMins + ' 分钟连炫两根，纯纯没脑子的老烟奴！'
           ];
           quote = pickRandomItem(chainRoasts);
         }
         // 优先级 4：凌晨 0~4 点熬夜叠加嘲讽
         else if (hour >= 0 && hour <= 4) {
           tag = '🌙 凌晨 ' + hour + ' 点作死抽烟';
-          quote = baseRoast + '（顺便一提，大半夜 ' + hour + ' 点不睡觉猛抽，真是给阎王爷冲季度 KPI 呢！）';
+          quote = baseRoast + '（大半夜 ' + hour + ' 点不睡觉猛抽，真是个纯废人！）';
         }
 
         // 若已经命中时间或复读，且同时 20 分钟内连抽，再追加一句连抽补刀
         if (gapMins !== null && gapMins <= 20 && tag.indexOf('连抽') === -1) {
-          quote += ' 而且离上一根才隔 ' + gapMins + ' 分钟，接得这么紧，真当自己是烟囱啊！';
+          quote += ' 才隔 ' + gapMins + ' 分钟又接上，真当自己是烟囱啊！';
         }
 
         return { tag: tag, quote: quote };
@@ -4253,7 +4301,7 @@
               clearInterval(redlineTimerId);
               cdEl.textContent = '0';
               forceBtn.disabled = false;
-              forceBtn.textContent = '头铁，就要抽';
+              forceBtn.textContent = '我纯犯贱，就要抽';
             } else {
               cdEl.textContent = String(sec);
               forceBtn.textContent = '等 ' + sec + ' 秒...';
@@ -4893,6 +4941,20 @@
           cmpBox.innerHTML = '';
         }
 
+        // 临近上限 / 触顶红线警示条（超过上限时由下方惩罚盲盒框接管）
+        const limBox = document.getElementById('limit-warn-box');
+        if (limBox) {
+          if (data.limitWarning) {
+            limBox.className = 'compare-warn-box ' + data.limitWarning.level;
+            limBox.innerHTML =
+              '<div class="compare-warn-title">' + escapeHtml(data.limitWarning.title) + '</div>' +
+              '<div>' + escapeHtml(data.limitWarning.text) + '</div>';
+          } else {
+            limBox.className = 'hidden';
+            limBox.innerHTML = '';
+          }
+        }
+
         // 超标隐藏惩罚盲盒 / 顶嘴加罚区
         const penBox = document.getElementById('today-penalty-box');
         if (data.todayCount > data.limit || data.todayPenaltyBoxes.length > 0) {
@@ -5110,7 +5172,6 @@
         if (heroEl) {
           heroEl.innerHTML =
             '<div class="stats-hero-top">' +
-              '<span class="stats-hero-pill">戒烟数据透视</span>' +
               '<span class="stats-hero-subtag">近 7 天日均 ' + avg7 + ' 根</span>' +
             '</div>' +
             '<div class="stats-hero-main">' +
@@ -5635,7 +5696,7 @@
         const matchedTables = schemaInfo.logsTable + ' / ' + schemaInfo.rewardsTable + (schemaInfo.settingsTable ? (' / ' + schemaInfo.settingsTable) : '（参数共用赏单表）');
         const lines = [
           '<strong>当前状态：</strong>' + escapeHtml(syncState.label),
-          '<strong>页面版本：</strong>v2.13（剔除 12-13 补录时间与冗余文案）',
+          '<strong>页面版本：</strong>v2.18（精简直骂版警示文案）',
           '<strong>项目地址：</strong>' + escapeHtml(SUPABASE_URL),
           '<strong>密钥前缀：</strong>' + escapeHtml(keyPreview),
           '<strong>匹配数据表：</strong>' + escapeHtml(matchedTables),
@@ -5828,7 +5889,7 @@
         document.getElementById('btn-redline-x').addEventListener('click', closeRedlineModal);
         document.getElementById('btn-redline-abort').addEventListener('click', function () {
           closeRedlineModal();
-          showToast('算你悬崖勒马，保住了今天！');
+          showToast('算你还有点逼数，没敢破防！');
         });
         document.getElementById('btn-redline-force').addEventListener('click', function () {
           closeRedlineModal();
