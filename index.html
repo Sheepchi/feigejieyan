@@ -1212,9 +1212,9 @@
 
     .period-row {
       display: grid;
-      grid-template-columns: 32px 76px 1fr 68px;
+      grid-template-columns: 32px 72px 1fr 76px;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 7px 9px;
       border-radius: 13px;
       background: #f9fbfa;
@@ -1310,6 +1310,17 @@
       color: var(--text-muted);
       margin-left: 3px;
     }
+
+    .period-avg {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .period-row.is-peak .period-avg { color: #b91c1c; }
+    .period-row.is-empty .period-avg { color: var(--text-muted); }
 
     /* 高频借口排行 */
     .rank-list {
@@ -2563,7 +2574,7 @@
       const SUPABASE_KEY = 'sb_publishable_JPWgZ67a5VCPghiYVMbbUw_8yHDsrpl';
       const DEFAULT_ROOM = 'feige2026';
       const DEFAULT_SETTINGS = { daily_limit: 10, pack_price: 20, cigs_per_pack: 20 };
-
+      const COMPARE_WARN_START_HOUR = 18; // 仅在 18:00 及之后触发「比前一天多」警示
       // 15 个借口：多版本低素质短狠毒舌词库 + 同借口复读暴击 + 时间逻辑抓包
       const TRIGGERS = [
         {
@@ -3918,7 +3929,7 @@
         };
 
         let compareWarning = null;
-        if (todayCount > 0 && yesterdayWasTracked) {
+        if (todayCount > 0 && yesterdayWasTracked && nowObj.getHours() >= COMPARE_WARN_START_HOUR) {
           if (yesterdayCount > 0 && todayCount > yesterdayCount) {
             const risePct = Math.round(((todayCount - yesterdayCount) / yesterdayCount) * 100);
             compareWarning = {
@@ -5250,6 +5261,7 @@
         ];
 
         let countedLogs = 0;
+        const periodDateSet = {};
         stateLogs.forEach(function (l) {
           const logDate = l.date_str || (l.created_at ? formatLocalDate(new Date(l.created_at)) : '');
           if (EXCLUDED_TIME_DATES[logDate]) return;
@@ -5263,9 +5275,13 @@
             if (p) {
               p.cnt++;
               countedLogs++;
+              if (logDate) periodDateSet[logDate] = true;
             }
           }
         });
+
+        // 统计有效天数（有时间戳记录的有效天数 + 有效零烟日）
+        const validPeriodDays = Object.keys(periodDateSet).length + (data.totalZero || 0);
 
         let peakPeriod = periods[0];
         let maxPeriodCnt = 0;
@@ -5280,11 +5296,12 @@
         const peakBannerEl = document.getElementById('stats-period-peak');
         if (maxPeriodCnt > 0 && countedLogs > 0) {
           const peakPct = Math.round((maxPeriodCnt / countedLogs) * 100);
-          if (peakHintEl) peakHintEl.textContent = '共分析 ' + countedLogs + ' 根';
+          const peakAvg = validPeriodDays > 0 ? (maxPeriodCnt / validPeriodDays).toFixed(1) : '0.0';
+          if (peakHintEl) peakHintEl.textContent = '共 ' + validPeriodDays + ' 天 · ' + countedLogs + ' 根';
           if (peakBannerEl) {
             peakBannerEl.innerHTML =
               '<div class="period-peak-banner">' +
-                '<div class="period-peak-left">最高危：' + peakPeriod.name + '（' + peakPeriod.range + '）共 ' + maxPeriodCnt + ' 根</div>' +
+                '<div class="period-peak-left">最高危：' + peakPeriod.name + '（' + peakPeriod.range + '）日均 ' + peakAvg + ' 根</div>' +
                 '<span class="period-peak-pill">占比 ' + peakPct + '%</span>' +
               '</div>';
           }
@@ -5297,6 +5314,9 @@
         if (periodListEl) {
           periodListEl.innerHTML = periods.map(function (p) {
             const sharePct = countedLogs > 0 ? Math.round((p.cnt / countedLogs) * 100) : 0;
+            const avgText = (validPeriodDays > 0 && p.cnt > 0)
+              ? ('日均 ' + (p.cnt / validPeriodDays).toFixed(1) + ' 根')
+              : '日均 0 根';
             const barWidth = maxPeriodCnt > 0 && p.cnt > 0 ? Math.max(8, Math.round((p.cnt / maxPeriodCnt) * 100)) : 0;
             const isPeak = p.cnt > 0 && p.cnt === maxPeriodCnt;
             const isMid = !isPeak && maxPeriodCnt > 0 && p.cnt >= maxPeriodCnt * 0.6;
@@ -5310,66 +5330,79 @@
                   '<div class="period-range">' + p.range + '</div>' +
                 '</div>' +
                 '<div class="period-track"><div class="' + fillCls + '" style="width:' + barWidth + '%;"></div></div>' +
-                '<div class="period-val-col"><span class="period-cnt">' + p.cnt + '根</span><span class="period-pct">' + sharePct + '%</span></div>' +
-              '</div>'
-            );
-          }).join('');
-        }
-
-        // 4. 渲染近 7 天趋势胶囊图
-        document.getElementById('stats-limit-hint').textContent = '上限 ' + data.limit + ' 根/天';
-        const chartCeiling = Math.max(maxCnt, data.limit);
-        const trendEl = document.getElementById('stats-7day-chart');
-        if (trendEl) {
-          const barsHtml = days.map(function (d) {
-            const hPct = d.cnt === 0 ? 4 : Math.max(10, Math.round((d.cnt / chartCeiling) * 100));
-            const barCls = d.cnt > data.limit ? 'chart-bar over' : (d.cnt === 0 ? 'chart-bar zero' : 'chart-bar');
-            const numCls = d.cnt > data.limit ? 'chart-num over' : (d.cnt === 0 ? 'chart-num zero' : 'chart-num');
-            return (
-              '<div class="chart-col">' +
-                '<div class="' + numCls + '">' + d.cnt + '</div>' +
-                '<div class="chart-bar-track"><div class="' + barCls + '" style="height:' + hPct + '%;"></div></div>' +
-                '<div class="chart-date' + (d.isToday ? ' today' : '') + '">' + d.label + '</div>' +
-              '</div>'
-            );
-          }).join('');
-
-          trendEl.innerHTML = '<div class="chart-wrap">' + barsHtml + '</div>';
-        }
-
-        // 5. 高频借口排行
-        const trigCount = {};
-        stateLogs.forEach(function (l) {
-          const k = l.trigger_tag || '未标注';
-          trigCount[k] = (trigCount[k] || 0) + 1;
-        });
-        const sortedTrigs = Object.keys(trigCount).map(function (k) {
-          return { key: k, count: trigCount[k] };
-        }).sort(function (a, b) { return b.count - a.count; }).slice(0, 6);
-
-        const trigBox = document.getElementById('stats-trigger-list');
-        if (sortedTrigs.length === 0) {
-          trigBox.innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:12px 0;">暂无抽烟借口数据</div>';
-        } else {
-          const topCnt = sortedTrigs[0].count;
-          trigBox.innerHTML = sortedTrigs.map(function (item, idx) {
-            const pct = Math.round((item.count / topCnt) * 100);
-            const share = stateLogs.length > 0 ? Math.round((item.count / stateLogs.length) * 100) : 0;
-            const rankCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
-            const fillCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : '');
-            return (
-              '<div class="rank-row">' +
-                '<div class="rank-badge' + rankCls + '">0' + (idx + 1) + '</div>' +
-                '<div class="rank-main">' +
-                  '<div class="rank-head">' +
-                    '<span class="rank-label">' + escapeHtml(item.key) + '</span>' +
-                    '<span class="rank-count">' + item.count + ' 根 · ' + share + '%</span>' +
-                  '</div>' +
-                  '<div class="rank-track"><div class="rank-fill' + fillCls + '" style="width:' + pct + '%;"></div></div>' +
+                '<div class="period-val-col">' +
+                  '<div><span class="period-cnt">' + p.cnt + '根</span><span class="period-pct">' + sharePct + '%</span></div>' +
+                  '<div class="period-avg">' + avgText + '</div>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
+        }
+
+        // 4. 渲染「近 7 天趋势」胶囊柱状图
+        const limitHintEl = document.getElementById('stats-limit-hint');
+        if (limitHintEl) {
+          limitHintEl.textContent = '上限 ' + data.limit + ' 根/天';
+        }
+        const chartEl = document.getElementById('stats-7day-chart');
+        if (chartEl) {
+          const chartCeiling = Math.max(maxCnt, data.limit, 1);
+          chartEl.innerHTML =
+            '<div class="chart-wrap">' +
+              days.map(function (d) {
+                const isOver = d.cnt > data.limit;
+                const isZero = d.cnt === 0;
+                const pctH = isZero ? 4 : Math.max(10, Math.round((d.cnt / chartCeiling) * 100));
+                const numCls = 'chart-num' + (isOver ? ' over' : (isZero ? ' zero' : ''));
+                const barCls = 'chart-bar' + (isOver ? ' over' : (isZero ? ' zero' : ''));
+                const dateCls = 'chart-date' + (d.isToday ? ' today' : '');
+                return (
+                  '<div class="chart-col">' +
+                    '<div class="' + numCls + '">' + d.cnt + '</div>' +
+                    '<div class="chart-bar-track"><div class="' + barCls + '" style="height:' + pctH + '%;"></div></div>' +
+                    '<div class="' + dateCls + '">' + escapeHtml(d.label) + '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>';
+        }
+
+        // 5. 渲染「高频借口排行」
+        const trigMap = {};
+        stateLogs.forEach(function (l) {
+          const k = l.trigger_tag || '未标注';
+          trigMap[k] = (trigMap[k] || 0) + 1;
+        });
+        const sortedTrigs = Object.keys(trigMap)
+          .map(function (k) { return { key: k, count: trigMap[k] }; })
+          .sort(function (a, b) { return b.count - a.count; });
+
+        const trigListEl = document.getElementById('stats-trigger-list');
+        if (trigListEl) {
+          if (sortedTrigs.length === 0) {
+            trigListEl.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:12px 0;">暂无抽烟记录，继续保持！</div>';
+          } else {
+            const topCount = sortedTrigs[0].count || 1;
+            const totalTrigLogs = stateLogs.length || 1;
+            trigListEl.innerHTML = sortedTrigs.slice(0, 6).map(function (item, idx) {
+              const barPct = Math.max(8, Math.round((item.count / topCount) * 100));
+              const sharePct = Math.round((item.count / totalTrigLogs) * 100);
+              const badgeCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
+              const fillCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : '');
+              return (
+                '<div class="rank-row">' +
+                  '<div class="rank-badge' + badgeCls + '">' + pad2(idx + 1) + '</div>' +
+                  '<div class="rank-main">' +
+                    '<div class="rank-head">' +
+                      '<span class="rank-label">' + escapeHtml(item.key) + '</span>' +
+                      '<span class="rank-count">' + item.count + ' 根 (' + sharePct + '%)</span>' +
+                    '</div>' +
+                    '<div class="rank-track"><div class="rank-fill' + fillCls + '" style="width:' + barPct + '%;"></div></div>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
         }
 
         // 6. 结构化「阶段观察」
@@ -5669,7 +5702,7 @@
         const matchedTables = schemaInfo.logsTable + ' / ' + schemaInfo.rewardsTable + (schemaInfo.settingsTable ? (' / ' + schemaInfo.settingsTable) : '（参数共用赏单表）');
         const lines = [
           '<strong>当前状态：</strong>' + escapeHtml(syncState.label),
-          '<strong>页面版本：</strong>v2.18（精简直骂版警示文案）',
+          '<strong>页面版本：</strong>v2.19（18:00 后同比警示 + 时段日均）',
           '<strong>项目地址：</strong>' + escapeHtml(SUPABASE_URL),
           '<strong>密钥前缀：</strong>' + escapeHtml(keyPreview),
           '<strong>匹配数据表：</strong>' + escapeHtml(matchedTables),
