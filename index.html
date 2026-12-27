@@ -3274,6 +3274,43 @@
       background: linear-gradient(180deg, #fca5a5 0%, #ef4444 100%);
     }
 
+    @keyframes challengeXSlam {
+      0% { opacity: 0; transform: scale(1.55) rotate(-18deg); }
+      65% { opacity: 1; transform: scale(0.94) rotate(-6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+    }
+
+    @keyframes challengeXPulse {
+      0%, 100% { filter: drop-shadow(0 4px 10px rgba(220, 38, 38, 0.52)); }
+      50% { filter: drop-shadow(0 4px 16px rgba(248, 113, 113, 0.82)); }
+    }
+
+    .challenge-card.ch-failed .challenge-head,
+    .challenge-card.ch-failed .challenge-body,
+    .challenge-card.ch-failed .challenge-foot {
+      opacity: 0.92;
+    }
+
+    .challenge-fail-x-overlay {
+      position: absolute;
+      right: 14px;
+      top: 46%;
+      transform: translateY(-50%);
+      width: 64px;
+      height: 64px;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .challenge-fail-x-svg {
+      width: 64px;
+      height: 64px;
+      animation: challengeXSlam 0.4s cubic-bezier(0.22, 1, 0.36, 1) both, challengeXPulse 2.6s ease-in-out 0.45s infinite;
+    }
+
     .challenge-head {
       position: relative;
       z-index: 1;
@@ -3412,6 +3449,8 @@
     }
 
     .btn-ch-reroll {
+      position: relative;
+      z-index: 6;
       padding: 5px 11px;
       border-radius: 999px;
       background: rgba(250, 204, 21, 0.2);
@@ -4231,6 +4270,237 @@
     body[data-theme="gold"] .btn-cancel,
     body[data-theme="gold"] .role-opt-btn,
     body[data-theme="gold"] .modal-close { background: #2a2419; color: #e2d5bc; border-color: #463a25; }
+
+    /* ==================== 统计分析页专属进阶动效 ==================== */
+    @keyframes statsCellPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes achCardWaveIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+      68% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes achTapSpring {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.93) rotate(-1.5deg); }
+      65% { transform: scale(1.04) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes achIconBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-4deg); }
+    }
+
+    @keyframes spanLightRun {
+      0% { left: -28%; opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { left: 108%; opacity: 0; }
+    }
+
+    @keyframes chartNumPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.75); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes badgeFlipPop {
+      0% { opacity: 0; transform: perspective(360px) rotateY(-80deg) scale(0.8); }
+      65% { opacity: 1; transform: perspective(360px) rotateY(12deg) scale(1.08); }
+      100% { opacity: 1; transform: perspective(360px) rotateY(0deg) scale(1); }
+    }
+
+    @keyframes statsSlideFromLeft {
+      0% { opacity: 0; transform: translateX(-14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes peakBannerPulse {
+      0%, 100% { box-shadow: 0 2px 10px rgba(220, 38, 38, 0.08); }
+      50% { box-shadow: 0 4px 18px rgba(220, 38, 38, 0.2); }
+    }
+
+    @keyframes top1BadgeGlow {
+      0%, 100% { box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 3px 14px rgba(239, 68, 68, 0.52); }
+    }
+
+    /* 周报按钮流光与呼吸 */
+    .btn-weekly-report {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-weekly-report::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      animation: btnShimmer 3.6s ease-in-out infinite;
+    }
+
+    /* 勋章墙已点亮光效、图标微悬浮与点击回弹 */
+    .ach-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ach-card.unlocked::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-24deg);
+      pointer-events: none;
+      animation: challengeSheen 5.2s ease-in-out infinite;
+    }
+
+    .ach-card.unlocked .ach-icon {
+      animation: achIconBob 3.2s ease-in-out infinite;
+    }
+
+    .ach-card.ach-tap-pop {
+      animation: achTapSpring 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    /* 清醒抽烟跨度光点滑行 */
+    .rhythm-span-track {
+      overflow: hidden;
+    }
+
+    .rhythm-span-track::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -28%;
+      width: 28%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+      animation: spanLightRun 2.8s ease-in-out infinite;
+    }
+
+    /* 高危时段横幅、峰值进度条与 TOP 1 排行微光 */
+    .period-peak-banner {
+      animation: peakBannerPulse 2.8s ease-in-out infinite;
+    }
+
+    .period-fill,
+    .rank-fill {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .period-fill.peak::after,
+    .rank-fill.top1::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: progressSheen 3s ease-in-out infinite;
+    }
+
+    .chart-bar.over {
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.28);
+    }
+
+    .rank-badge.top1 {
+      animation: top1BadgeGlow 2.4s ease-in-out infinite;
+    }
+
+    /* 切入统计页时的错落波浪入场 */
+    #tab-stats.tab-enter-anim .stats-strip-cell {
+      animation: statsCellPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .stats-strip-cell:nth-child(1) { animation-delay: 0.06s; }
+    #tab-stats.tab-enter-anim .stats-strip-cell:nth-child(2) { animation-delay: 0.13s; }
+    #tab-stats.tab-enter-anim .stats-strip-cell:nth-child(3) { animation-delay: 0.20s; }
+
+    #tab-stats.tab-enter-anim .ach-card {
+      animation: achCardWaveIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .ach-card:nth-child(1) { animation-delay: 0.03s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(2) { animation-delay: 0.06s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(3) { animation-delay: 0.09s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(4) { animation-delay: 0.12s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(5) { animation-delay: 0.15s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(6) { animation-delay: 0.18s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(7) { animation-delay: 0.21s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(8) { animation-delay: 0.24s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(9) { animation-delay: 0.27s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(10) { animation-delay: 0.30s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(11) { animation-delay: 0.33s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(12) { animation-delay: 0.36s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(13) { animation-delay: 0.39s; }
+    #tab-stats.tab-enter-anim .ach-card:nth-child(14) { animation-delay: 0.42s; }
+
+    #tab-stats.tab-enter-anim .rhythm-spot,
+    #tab-stats.tab-enter-anim .rhythm-day-span,
+    #tab-stats.tab-enter-anim .rhythm-extreme-pill {
+      animation: statsCellPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .rhythm-spot:nth-child(2) { animation-delay: 0.07s; }
+    #tab-stats.tab-enter-anim .rhythm-day-span { animation-delay: 0.12s; }
+    #tab-stats.tab-enter-anim .rhythm-extreme-pill:nth-child(1) { animation-delay: 0.16s; }
+    #tab-stats.tab-enter-anim .rhythm-extreme-pill:nth-child(2) { animation-delay: 0.22s; }
+
+    #tab-stats.tab-enter-anim .period-row {
+      animation: statsSlideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .period-row:nth-child(1) { animation-delay: 0.04s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(2) { animation-delay: 0.08s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(3) { animation-delay: 0.12s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(4) { animation-delay: 0.16s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(5) { animation-delay: 0.20s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(6) { animation-delay: 0.24s; }
+    #tab-stats.tab-enter-anim .period-row:nth-child(7) { animation-delay: 0.28s; }
+
+    #tab-stats.tab-enter-anim .chart-num {
+      animation: chartNumPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .chart-col:nth-child(1) .chart-num { animation-delay: 0.08s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(2) .chart-num { animation-delay: 0.12s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(3) .chart-num { animation-delay: 0.16s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(4) .chart-num { animation-delay: 0.20s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(5) .chart-num { animation-delay: 0.24s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(6) .chart-num { animation-delay: 0.28s; }
+    #tab-stats.tab-enter-anim .chart-col:nth-child(7) .chart-num { animation-delay: 0.32s; }
+
+    #tab-stats.tab-enter-anim .rank-badge {
+      animation: badgeFlipPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .rank-row:nth-child(1) .rank-badge { animation-delay: 0.06s; }
+    #tab-stats.tab-enter-anim .rank-row:nth-child(2) .rank-badge { animation-delay: 0.14s; }
+    #tab-stats.tab-enter-anim .rank-row:nth-child(3) .rank-badge { animation-delay: 0.22s; }
+
+    #tab-stats.tab-enter-anim .insight-item {
+      animation: statsSlideFromLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #tab-stats.tab-enter-anim .insight-item:nth-child(1) { animation-delay: 0.08s; }
+    #tab-stats.tab-enter-anim .insight-item:nth-child(2) { animation-delay: 0.16s; }
+    #tab-stats.tab-enter-anim .insight-item:nth-child(3) { animation-delay: 0.24s; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -5115,20 +5385,18 @@
         '把嘴上那根给我吐出来！正盯着呢，别逼我当场开喷！'
       ];
 
-      // 然总端对「飞哥憋住邀功」的 12 条快捷翻牌回复（傲娇可爱带点贱：5 条嘴硬赞赏 + 5 条现实奖励 + 2 条回怼）
+      // 然总端对「飞哥憋住邀功」的 10 条快捷翻牌回复（傲娇可爱带点贱：9 条赞赏/线下奖励 + 1 条回怼）
       const SUPERVISOR_BRAG_REPLIES = [
         { kind: 'flower', label: '手滑赏了朵花 🌸', text: '别自作多情，我只是手滑点到了赏花，顺便觉得你今天勉强像个人类 🌸' },
         { kind: 'flower', label: '居然没破功，稀奇 ✨', text: '太阳打西边出来了？居然真憋住了，本来还等着看你笑话，先给朵花哄哄 ✨' },
         { kind: 'flower', label: '求夸成功，勉强摸头 🐶', text: '憋住一根就屁颠屁颠跑来讨赏，行吧，看你这么乖，勉强赏你一朵花 🐶🌸' },
         { kind: 'flower', label: '害我白备骂人词 😤', text: '刚新想了十句毒舌台词准备喷你，全让你憋回去了，罚你收下这朵小红花 🌸' },
         { kind: 'flower', label: '刚顺眼了零点一秒 💫', text: '客观评价，刚刚忍住的那瞬间确实有点帅，不过仅限刚才那零点一秒 💫' },
-        { kind: 'flower', label: '赏杯奶茶/咖啡 🧋', text: '别误会我大方，只是看你嘴馋可怜，下次请你喝杯奶茶或咖啡堵嘴 🧋' },
-        { kind: 'flower', label: '下顿吃啥你点菜 🍽️', text: '看在你这么能憋的份上，下顿饭归你点菜，但要是点难吃了照样喷你 🍽️' },
-        { kind: 'flower', label: '记账：捏肩 5 分钟 💆', text: '勉强给你记上一笔 5 分钟捏肩，表现不好随时收回，自己看着办 💆' },
-        { kind: 'flower', label: '赏零食/加个鸡腿 🍗', text: '省下烟钱算你长了点脑子，赏你加个鸡腿或买包零食，比吸焦油强多了 🍗' },
-        { kind: 'flower', label: '特批免骂 1 小时 🛡️', text: '这波算你争气，特批免骂 1 小时，过时不候，抓紧享受难得的温柔 🛡️' },
-        { kind: 'roast', label: '就这？开屏上了 🙄', text: '才忍住一根就急着领奖，怎么不顺手给自己颁个年度自律大奖 🙄' },
-        { kind: 'roast', label: '别飘，盯着你呢 👀', text: '刚憋住一根尾巴就翘天上去了？我眼睛还挂在后台盯着呢，继续忍着 👀' }
+        { kind: 'flower', label: '记账：捏肩 5 分钟 💆', text: '先记账上，下次见面勉强给你按五分钟肩膀，要是中途破戒直接作废 💆' },
+        { kind: 'flower', label: '无条件站你这边 1 次 🤝', text: '算你立一功，下次不管啥小事我无条件站你这边撑腰，先记小本本上 🤝' },
+        { kind: 'flower', label: '允许捏脸 1 次 🤏', text: '看在你真忍住了的份上，下次见面破例让你捏一下脸，敢下重手直接反杀 🤏' },
+        { kind: 'flower', label: '不过分小要求 1 个 🎟️', text: '记账上一个「不过分的小要求」，想好了随时找我兑现，敢狮子大开口直接撕票 🎟️' },
+        { kind: 'roast', label: '就这？开屏上了 🙄', text: '才忍住一根就急着领奖，怎么不顺手给自己颁个年度自律大奖 🙄' }
       ];
 
       // 8 档盲盒赏单定义（100% 保留原版盲盒形态与内容）
@@ -5339,18 +5607,52 @@
       ];
 
       const APP_VERSION = 'v3.4';
+      const CHALLENGE_PENALTY_START_DATE = '2026-12-28';
       const EXCLUDED_TIME_DATES = { '2026-12-13': true };
       const NON_MILESTONE_TYPES = {
         sup_note: true,
+        supervisor_note: true,
         zero_checkin: true,
         control_lock: true,
         resist_win: true,
         penalty: true,
         room_settings: true,
+        app_settings: true,
+        settings: true,
         ban_hour: true,
         brag_hold: true,
         daily_challenge: true
       };
+
+      // 历史已拆封盲盒底稿（仅在默认房间缺失对应档位时自动还原，不覆盖云端更新后的状态）
+      const RESTORED_HISTORY_BOXES = [
+        {
+          id: 1734000008001,
+          room_code: DEFAULT_ROOM,
+          reward_type: 'cap_8',
+          title: '然总俯卧撑',
+          status: 'done',
+          note: JSON.stringify({ wish: '明天一起', reply: '撑不了别硬撑' })
+        },
+        {
+          id: 1734000007001,
+          room_code: DEFAULT_ROOM,
+          reward_type: 'cap_7',
+          title: '免喷一天，然总只说好听的',
+          status: 'approved',
+          note: JSON.stringify({ wish: '那我就要犯贱了', reply: '窝囊一天' })
+        },
+        {
+          id: 1734000006001,
+          room_code: DEFAULT_ROOM,
+          reward_type: 'cap_6',
+          title: '吃顿小的',
+          status: 'done',
+          note: JSON.stringify({ wish: '今天的劳，我吃双板你吃面包', reply: '' })
+        }
+      ];
+
+      let backfilledHistoryBoxesThisSession = false;
 
       // =========================================================================
       // 2. 全局运行状态
@@ -5358,47 +5660,46 @@
       let currentRoom = DEFAULT_ROOM;
       let currentRole = 'player';
       let draftRole = 'player';
-      let currentTheme = 'default';
       let activeTab = 'today';
+      let selectedTrigger = TRIGGERS[0].key;
+      let currentTheme = 'default';
 
       let stateLogs = [];
       let stateRewards = [];
       let stateSettings = Object.assign({}, DEFAULT_SETTINGS);
       let pendingOps = [];
 
-      let selectedTrigger = TRIGGERS[0].key;
+      let lastAddedLogId = null;
+      let justUnlockedType = '';
       let currentClaimType = '';
       let currentConfirmAction = null;
-      let justUnlockedType = '';
-      let lastAddedLogId = '';
-      let lastWeeklyReportText = '';
-      let lastStatsSnapshot = null;
-      let historyBackFn = null;
-      let lastBragSentAt = 0;
+      let clapbackCount = 0;
+      let clapbackAllowed = false;
 
+      let redlineTimerId = null;
+      let redlineSecondsLeft = 5;
       let resistTimerId = null;
       let resistSecondsLeft = 180;
       let miniGameMode = 'muyu';
       let miniGameTaps = 0;
       let miniGameBest = 0;
+      let audioCtx = null;
       let breathTimerId = null;
       let breathPhaseIdx = 0;
       let breathSecLeft = 4;
       let breathCycles = 0;
-      let audioCtx = null;
 
-      let redlineTimerId = null;
-      let redlineSecondsLeft = 5;
-
-      let clapbackCount = 0;
-      let clapbackAllowed = false;
       let toastTimerId = null;
+      let lastStatsSnapshot = null;
+      let historyBackFn = null;
+      let lastBragSentAt = 0;
+      let lastWeeklyReportText = '';
 
       const syncState = {
         status: 'syncing',
         label: '同步中...',
-        lastSuccess: '',
-        detail: '准备连接云端'
+        detail: '',
+        lastSuccess: ''
       };
 
       const dbSchema = {
@@ -5407,10 +5708,121 @@
         recordCols: {
           date: 'record_date',
           time: 'record_time',
-          hour: 'hour',
           trigger: 'trigger_tag'
         }
       };
+
+      function mapMilestoneType(rawType, rawTitle) {
+        const t = String(rawType || '').trim();
+        if (NON_MILESTONE_TYPES[t]) return t;
+        if (ALL_MILESTONES.some(function (cfg) { return cfg.type === t; })) return t;
+
+        const lower = t.toLowerCase();
+        const aliasMap = {
+          cap8: 'cap_8', ctrl_8: 'cap_8', control_8: 'cap_8', limit_8: 'cap_8', tier_1: 'cap_8', tier1: 'cap_8', lv1: 'cap_8', lv_1: 'cap_8', level_1: 'cap_8', box_1: 'cap_8',
+          cap7: 'cap_7', ctrl_7: 'cap_7', control_7: 'cap_7', limit_7: 'cap_7', tier_2: 'cap_7', tier2: 'cap_7', lv2: 'cap_7', lv_2: 'cap_7', level_2: 'cap_7', box_2: 'cap_7',
+          cap6: 'cap_6', ctrl_6: 'cap_6', control_6: 'cap_6', limit_6: 'cap_6', tier_3: 'cap_6', tier3: 'cap_6', lv3: 'cap_6', lv_3: 'cap_6', level_3: 'cap_6', box_3: 'cap_6',
+          cap5: 'cap_5', ctrl_5: 'cap_5', control_5: 'cap_5', limit_5: 'cap_5', tier_4: 'cap_5', tier4: 'cap_5', lv4: 'cap_5', lv_4: 'cap_5', level_4: 'cap_5', box_4: 'cap_5',
+          cap4: 'cap_4', ctrl_4: 'cap_4', control_4: 'cap_4', limit_4: 'cap_4', tier_5: 'cap_4', tier5: 'cap_4', lv5: 'cap_4', lv_5: 'cap_4', level_5: 'cap_4', box_5: 'cap_4',
+          cap3: 'cap_3', ctrl_3: 'cap_3', control_3: 'cap_3', limit_3: 'cap_3', tier_6: 'cap_3', tier6: 'cap_3', lv6: 'cap_3', lv_6: 'cap_3', level_6: 'cap_3', box_6: 'cap_3',
+          zero1: 'zero_1', first_zero: 'zero_1', zero_day_1: 'zero_1', tier_7: 'zero_1', tier7: 'zero_1', lv7: 'zero_1', lv_7: 'zero_1', level_7: 'zero_1', box_7: 'zero_1',
+          zero7: 'zero_7', zero_streak_7: 'zero_7', streak_7: 'zero_7', tier_8: 'zero_7', tier8: 'zero_7', lv8: 'zero_7', lv_8: 'zero_7', level_8: 'zero_7', box_8: 'zero_7'
+        };
+        if (lower && aliasMap[lower]) return aliasMap[lower];
+
+        const title = String(rawTitle || '').trim();
+        if (title) {
+          const matchedCfg = ALL_MILESTONES.find(function (cfg) {
+            return title.indexOf(cfg.prize) !== -1 || title.indexOf(cfg.rarity) !== -1 || title.indexOf(cfg.title) !== -1;
+          });
+          if (matchedCfg) return matchedCfg.type;
+          if (title.indexOf('俯卧撑') !== -1) return 'cap_8';
+          if (title.indexOf('免喷') !== -1) return 'cap_7';
+          if (title.indexOf('吃顿小的') !== -1) return 'cap_6';
+          if (title.indexOf('奶茶') !== -1 || title.indexOf('咖啡') !== -1) return 'cap_5';
+          if (title.indexOf('捏肩') !== -1 || title.indexOf('按摩') !== -1) return 'cap_4';
+          if (title.indexOf('小愿望') !== -1) return 'cap_3';
+          if (title.indexOf('破冰') !== -1) return 'zero_1';
+          if (title.indexOf('一顿大的') !== -1) return 'zero_7';
+        }
+        return t;
+      }
+
+      function normalizeRewardRow(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const rawType = String(raw.reward_type || raw.type || raw.milestone_type || '').trim();
+        const rawTitle = String(raw.title || raw.prize || raw.reward_title || '').trim();
+        const normType = mapMilestoneType(rawType, rawTitle);
+
+        let normStatus = String(raw.status || raw.state || '').trim().toLowerCase();
+        if (!normStatus) normStatus = 'unlocked';
+        if (normStatus === 'opened' || normStatus === '已拆封') normStatus = 'unlocked';
+        if (normStatus === 'claimed' || normStatus === 'pending_approval' || normStatus === 'requested' || normStatus === '待然总批准' || normStatus === '待批准') normStatus = 'pending';
+        if (normStatus === 'passed' || normStatus === '然总已准' || normStatus === '已准') normStatus = 'approved';
+        if (normStatus === 'redeemed' || normStatus === 'completed' || normStatus === 'fulfilled' || normStatus === 'verified' || normStatus === '已兑现') normStatus = 'done';
+
+        let noteVal = raw.note == null ? '' : String(raw.note);
+        if (!NON_MILESTONE_TYPES[normType]) {
+          const colWish = String(raw.wish || raw.player_wish || '').trim();
+          const colReply = String(raw.reply || raw.supervisor_reply || '').trim();
+          if (colWish || colReply) {
+            const parsed = parseClaimNote(noteVal);
+            noteVal = JSON.stringify({
+              wish: colWish || parsed.wish,
+              reply: colReply || parsed.reply
+            });
+          }
+        }
+
+        return {
+          id: raw.id != null ? raw.id : Date.now(),
+          room_code: raw.room_code || currentRoom,
+          reward_type: normType,
+          title: rawTitle,
+          status: normStatus,
+          note: noteVal,
+          created_at: raw.created_at || ''
+        };
+      }
+
+      function parseClaimNote(note) {
+        if (!note) return { wish: '', reply: '' };
+        try {
+          const obj = JSON.parse(note);
+          if (obj && typeof obj === 'object') {
+            return {
+              wish: String(obj.wish || obj.player_wish || ''),
+              reply: String(obj.reply || obj.supervisor_reply || '')
+            };
+          }
+        } catch (e) { /* ignore */ }
+        const text = String(note);
+        let wish = '';
+        let reply = '';
+        const wishMatch = text.match(/飞哥心愿[：:]\s*([^\n]+)/);
+        const replyMatch = text.match(/然总批复[：:]\s*([^\n]+)/);
+        if (wishMatch || replyMatch) {
+          wish = wishMatch ? wishMatch[1].trim() : '';
+          reply = replyMatch ? replyMatch[1].trim() : '';
+          return { wish: wish, reply: reply };
+        }
+        return { wish: text, reply: '' };
+      }
+
+      function ensureRestoredHistoryBoxes() {
+        if (currentRoom !== DEFAULT_ROOM) return false;
+        let changed = false;
+        RESTORED_HISTORY_BOXES.forEach(function (item) {
+          const exists = stateRewards.some(function (r) {
+            return r && r.reward_type === item.reward_type;
+          });
+          if (!exists) {
+            stateRewards.push(normalizeRewardRow(item));
+            changed = true;
+          }
+        });
+        return changed;
+      }
 
       // =========================================================================
       // 3. 基础工具函数
@@ -5554,30 +5966,6 @@
           trigger_tag: trig,
           created_at: raw.created_at || ''
         };
-      }
-
-      function normalizeRewardRow(raw) {
-        if (!raw || typeof raw !== 'object') return null;
-        return {
-          id: raw.id != null ? raw.id : Date.now(),
-          room_code: raw.room_code || currentRoom,
-          reward_type: String(raw.reward_type || '').trim(),
-          title: String(raw.title || '').trim(),
-          status: String(raw.status || '').trim() || 'unlocked',
-          note: raw.note == null ? '' : String(raw.note),
-          created_at: raw.created_at || ''
-        };
-      }
-
-      function parseClaimNote(note) {
-        if (!note) return { wish: '', reply: '' };
-        try {
-          const obj = JSON.parse(note);
-          if (obj && typeof obj === 'object') {
-            return { wish: String(obj.wish || ''), reply: String(obj.reply || '') };
-          }
-        } catch (e) { /* ignore */ }
-        return { wish: String(note), reply: '' };
       }
 
       function showToast(msg) {
@@ -5776,6 +6164,7 @@
           stateSettings = Object.assign({}, DEFAULT_SETTINGS);
           pendingOps = [];
         }
+        ensureRestoredHistoryBoxes();
       }
 
       // =========================================================================
@@ -5919,8 +6308,51 @@
           }
           if (Array.isArray(rews)) {
             if (rews.length) dbSchema.rewards = Object.keys(rews[0] || {});
-            if (!pendingOps.some(function (op) { return op.kind === 'insert_reward' || op.kind === 'update_reward'; })) {
-              stateRewards = rews.map(normalizeRewardRow).filter(Boolean);
+            const hasPendingRewardOp = pendingOps.some(function (op) {
+              return op.kind === 'insert_reward' || op.kind === 'update_reward';
+            });
+            if (!hasPendingRewardOp) {
+              const cloudRewards = rews.map(normalizeRewardRow).filter(Boolean);
+              const cloudTypes = {};
+              const cloudIds = {};
+              cloudRewards.forEach(function (r) {
+                if (r.reward_type) cloudTypes[r.reward_type] = true;
+                cloudIds[String(r.id)] = true;
+              });
+              const preservedLocal = (stateRewards || []).filter(function (localRow) {
+                if (!localRow || NON_MILESTONE_TYPES[localRow.reward_type]) return false;
+                const sameId = cloudIds[String(localRow.id)];
+                const sameType = localRow.reward_type && cloudTypes[localRow.reward_type];
+                return !sameId && !sameType;
+              });
+              stateRewards = cloudRewards.concat(preservedLocal);
+              ensureRestoredHistoryBoxes();
+
+              // 若云端缺失已还原的历史盲盒，静默补传一次使双端保持一致
+              if (currentRoom === DEFAULT_ROOM && !backfilledHistoryBoxesThisSession) {
+                backfilledHistoryBoxesThisSession = true;
+                let needFlush = false;
+                RESTORED_HISTORY_BOXES.forEach(function (item) {
+                  if (!cloudTypes[item.reward_type] && !cloudIds[String(item.id)]) {
+                    const rowToSync = stateRewards.find(function (r) { return r && r.reward_type === item.reward_type; }) || item;
+                    pendingOps.push({
+                      kind: 'insert_reward',
+                      payload: {
+                        id: rowToSync.id,
+                        room_code: currentRoom,
+                        reward_type: rowToSync.reward_type,
+                        title: rowToSync.title,
+                        status: rowToSync.status,
+                        note: rowToSync.note
+                      }
+                    });
+                    needFlush = true;
+                  }
+                });
+                if (needFlush) {
+                  await flushPendingOps();
+                }
+              }
             }
           }
 
@@ -6041,10 +6473,26 @@
         });
 
         // 8 档盲盒进度与状态
+        const milestoneTypeSet = {};
+        ALL_MILESTONES.forEach(function (cfg) { milestoneTypeSet[cfg.type] = true; });
         const rewardByType = {};
+        const legacyRewards = [];
+        const statusRank = { done: 4, approved: 3, pending: 2, unlocked: 1 };
         stateRewards.forEach(function (r) {
-          if (!NON_MILESTONE_TYPES[r.reward_type] && !rewardByType[r.reward_type]) {
+          if (NON_MILESTONE_TYPES[r.reward_type]) return;
+          if (!r.reward_type || !milestoneTypeSet[r.reward_type]) {
+            legacyRewards.push(r);
+            return;
+          }
+          const prev = rewardByType[r.reward_type];
+          if (!prev) {
             rewardByType[r.reward_type] = r;
+          } else {
+            const prevScore = statusRank[prev.status] || 0;
+            const curScore = statusRank[r.status] || 0;
+            if (curScore > prevScore || (curScore === prevScore && Number(r.id || 0) > Number(prev.id || 0))) {
+              rewardByType[r.reward_type] = r;
+            }
           }
         });
 
@@ -6070,70 +6518,63 @@
           return {
             cfg: cfg,
             row: row,
-            progress: Math.min(progress, cfg.targetDays),
-            rawProgress: progress,
+            progress: progress,
             isReached: isReached,
             uiState: uiState
           };
         });
 
-        // 昨日零烟是否可补签
-        const yesterdayHasLogs = (dailyLogsMap[yesterday] || []).length > 0;
-        const canMakeupYesterdayZero = !yesterdayHasLogs && !zeroSet[yesterday] && stateLogs.length > 0 && earliestDate < today;
-
-        // 活跃然总批示
+        // 活跃盯防批示
         const activeSupNote = stateRewards.find(function (r) {
-          return r.reward_type === 'sup_note' && r.status === 'active' && r.note;
+          return r.reward_type === 'sup_note' && r.status === 'active';
         }) || null;
 
         // 活跃 1 小时禁烟令
         let activeBanHour = null;
-        const banRow = stateRewards.find(function (r) { return r.reward_type === 'ban_hour' && r.status === 'active'; });
-        if (banRow) {
+        const banRows = stateRewards.filter(function (r) {
+          return r.reward_type === 'ban_hour' && r.status === 'active';
+        });
+        for (let i = 0; i < banRows.length; i++) {
           try {
-            const bm = JSON.parse(banRow.note || '{}');
-            if (bm && Number(bm.endTs) > now.getTime()) {
-              activeBanHour = { row: banRow, endTs: Number(bm.endTs), startTs: Number(bm.startTs) || 0 };
+            const meta = JSON.parse(banRows[i].note || '{}');
+            if (meta && Number(meta.endTs) > Date.now()) {
+              activeBanHour = {
+                row: banRows[i],
+                startTs: Number(meta.startTs) || 0,
+                endTs: Number(meta.endTs)
+              };
+              break;
             }
           } catch (e) { /* ignore */ }
         }
 
-        // 惩罚清单
-        const allPenalties = stateRewards.filter(function (r) { return r.reward_type === 'penalty'; });
+        // 惩罚账单（自动隐藏生效日期之前产生的「挑战破功」豁免期罚单）
+        const allPenalties = stateRewards.filter(function (r) {
+          if (r.reward_type !== 'penalty') return false;
+          if (String(r.title || '').indexOf('挑战破功：') === 0) {
+            const ds = normalizeDateStr(r.note) || normalizeDateStr(r.created_at);
+            if (ds && ds < CHALLENGE_PENALTY_START_DATE) return false;
+          }
+          return true;
+        });
         const pendingPenalties = allPenalties.filter(function (r) { return r.status !== 'done'; });
         const todayPenalties = allPenalties.filter(function (r) {
-          const ds = normalizeDateStr(r.created_at) || normalizeDateStr(r.note) || getDateStr(new Date(Number(r.id) || Date.now()));
-          return ds === today || r.status !== 'done';
+          return normalizeDateStr(r.note) === today || r.status !== 'done';
         });
 
-        // 邀功与小红花
+        // 飞哥憋住邀功
         const allBrags = stateRewards.filter(function (r) { return r.reward_type === 'brag_hold'; });
         const pendingBrags = allBrags.filter(function (r) { return r.status === 'pending'; });
         const todayFlowers = allBrags.filter(function (r) {
-          const ds = normalizeDateStr(r.title) || getDateStr(new Date(Number(r.id) || Date.now()));
-          return r.status === 'flower' && ds === today;
+          return normalizeDateStr(r.title) === today && r.status === 'flower';
         }).length;
         const latestRepliedBrag = allBrags.find(function (r) {
-          const ds = normalizeDateStr(r.title) || getDateStr(new Date(Number(r.id) || Date.now()));
-          return (r.status === 'flower' || r.status === 'roast') && ds === today;
+          return r.status === 'flower' || r.status === 'roast';
         }) || null;
 
-        // 今日挑战令（然总钦点优先，否则按日期哈希自动选）
-        const customChRow = stateRewards.find(function (r) {
-          return r.reward_type === 'daily_challenge' && normalizeDateStr(r.title) === today && r.status !== 'voided';
-        });
-        let chCfg = null;
-        if (customChRow) {
-          try {
-            const cm = JSON.parse(customChRow.note || '{}');
-            chCfg = DAILY_CHALLENGES.find(function (c) { return c.id === cm.challengeId; }) || null;
-          } catch (e) { /* ignore */ }
-        }
-        if (!chCfg) {
-          let hash = 0;
-          for (let i = 0; i < today.length; i++) hash = (hash * 31 + today.charCodeAt(i)) % 997;
-          chCfg = DAILY_CHALLENGES[hash % DAILY_CHALLENGES.length];
-        }
+        // 昨日零烟可补签
+        const yesterdayLogs = dailyLogsMap[yesterday] || [];
+        const canMakeupYesterdayZero = yesterdayLogs.length === 0 && !zeroSet[yesterday] && earliestDate < yesterday;
 
         const baseData = {
           now: now,
@@ -6152,6 +6593,7 @@
           todayControlLocked: todayControlLocked,
           canMakeupYesterdayZero: canMakeupYesterdayZero,
           milestones: milestones,
+          legacyRewards: legacyRewards,
           activeSupNote: activeSupNote,
           activeBanHour: activeBanHour,
           allPenalties: allPenalties,
@@ -6162,6 +6604,24 @@
           todayFlowers: todayFlowers,
           latestRepliedBrag: latestRepliedBrag
         };
+
+        // 每日随机挑战令（优先使用然总当天钦点的挑战题）
+        let chCfg = null;
+        const customChRow = stateRewards.find(function (r) {
+          return r.reward_type === 'daily_challenge' && normalizeDateStr(r.title) === today && r.status === 'active';
+        });
+        if (customChRow && customChRow.note) {
+          try {
+            const cMeta = JSON.parse(customChRow.note);
+            if (cMeta && cMeta.challengeId) {
+              chCfg = DAILY_CHALLENGES.find(function (c) { return c.id === cMeta.challengeId; }) || null;
+            }
+          } catch (e) { /* ignore */ }
+        }
+        if (!chCfg) {
+          const daySeed = today.split('-').reduce(function (s, v) { return s + (parseInt(v, 10) || 0); }, 0);
+          chCfg = DAILY_CHALLENGES[daySeed % DAILY_CHALLENGES.length];
+        }
 
         const chEval = chCfg.check(baseData);
         baseData.dailyChallenge = {
@@ -6365,21 +6825,40 @@
         }
       }
 
+      function getLungSvg(level) {
+        const palettes = {
+          1: { fill: '#fda4af', stroke: '#ffe4e6', trachea: '#f8fafc', extra: '<path d="M27.5 6.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#fef08a"/><circle cx="8.5" cy="9.5" r="1.4" fill="#bbf7d0"/>' },
+          2: { fill: '#f0b6a8', stroke: '#fde8e2', trachea: '#f1f5f9', extra: '<path d="M10.5 22.5c1-1.2 2.2-1.2 3 0" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/><path d="M22.5 24c1-1.2 2.2-1.2 3 0" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>' },
+          3: { fill: '#c88d55', stroke: '#fde68a', trachea: '#e2e8f0', extra: '<circle cx="10.5" cy="23" r="2.1" fill="#5c3415" opacity="0.65"/><circle cx="25.2" cy="21" r="1.8" fill="#5c3415" opacity="0.65"/><circle cx="23.5" cy="26.2" r="1.5" fill="#451a03" opacity="0.55"/>' },
+          4: { fill: '#7c4328', stroke: '#fdba74', trachea: '#cbd5e1', extra: '<circle cx="10.2" cy="20.5" r="2.2" fill="#29150b" opacity="0.78"/><circle cx="12.4" cy="26.2" r="2" fill="#29150b" opacity="0.78"/><circle cx="25.4" cy="20" r="2.3" fill="#29150b" opacity="0.78"/><circle cx="23.8" cy="26" r="1.9" fill="#29150b" opacity="0.78"/><path d="M18 4.2c1.2-1.2 2.8-1.2 3.5-2.4" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>' },
+          5: { fill: '#27272a', stroke: '#fca5a5', trachea: '#cbd5e1', extra: '<path d="M9.5 20l3 2.5-2 2.8M26.5 19.5l-3 2.6 2 2.8" stroke="#f87171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.5" cy="26.5" r="1.5" fill="#ef4444"/><circle cx="24.5" cy="26.5" r="1.5" fill="#ef4444"/><path d="M16.5 4.2c0-1.6 1.5-2.2 1.5-3.4M20.2 4.6c0-1.3 1.4-1.8 1.4-2.8" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/>' }
+        };
+        const p = palettes[level] || palettes[1];
+        return (
+          '<svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">' +
+            '<path d="M18 5.5v10.2m0-2l-4.2 3.8m4.2-3.8l4.2 3.8" stroke="' + p.trachea + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M14.6 12.2C9.6 11.7 5.6 16.6 5.6 23.4c0 4.8 3 7.3 6.6 6.6 2.3-.5 3.6-2.5 3.6-5.5v-9.1c0-1.8-.5-3-1.2-3.2z" fill="' + p.fill + '" stroke="' + p.stroke + '" stroke-width="1.5"/>' +
+            '<path d="M21.4 12.2c5-.5 9 4.4 9 11.2 0 4.8-3 7.3-6.6 6.6-2.3-.5-3.6-2.5-3.6-5.5v-9.1c0-1.8.5-3 1.2-3.2z" fill="' + p.fill + '" stroke="' + p.stroke + '" stroke-width="1.5"/>' +
+            p.extra +
+          '</svg>'
+        );
+      }
+
       function getLungStatusInfo(count, limit) {
         if (count === 0) {
-          return { cls: '', emoji: '🌿', name: '纯净圣体', desc: '滴烟未沾，肺部清透发亮！', tag: 'LV.1 满血', purity: 5 };
+          return { cls: '', emoji: getLungSvg(1), name: '纯净圣体', desc: '滴烟未沾，肺部清透发亮！', tag: 'LV.1 满血', purity: 5 };
         }
         const ratio = count / Math.max(1, limit);
         if (ratio <= 0.4) {
-          return { cls: '', emoji: '🍃', name: '轻烟练习生', desc: '还能稳住，别再往嘴里塞了', tag: 'LV.2 良好', purity: 4 };
+          return { cls: '', emoji: getLungSvg(2), name: '轻烟练习生', desc: '还能稳住，别再往嘴里塞了', tag: 'LV.2 良好', purity: 4 };
         }
         if (ratio <= 0.75) {
-          return { cls: 'lv-mid', emoji: '🌫️', name: '半熟烟熏肺', desc: '焦油开始堆积，赶紧刹车！', tag: 'LV.3 预警', purity: 3 };
+          return { cls: 'lv-mid', emoji: getLungSvg(3), name: '半熟烟熏肺', desc: '焦油开始堆积，赶紧刹车！', tag: 'LV.3 预警', purity: 3 };
         }
         if (count <= limit) {
-          return { cls: 'lv-mid', emoji: '🥓', name: '特级烟熏腊肉', desc: '贴着红线蹦迪，再抽直接爆表！', tag: 'LV.4 危险', purity: 2 };
+          return { cls: 'lv-mid', emoji: getLungSvg(4), name: '特级烟熏腊肉', desc: '贴着红线蹦迪，再抽直接爆表！', tag: 'LV.4 危险', purity: 2 };
         }
-        return { cls: 'lv-bad', emoji: '🌋', name: '移动加特林烟囱', desc: '已经彻底超标，肺部拉响防空警报！', tag: 'LV.5 爆表', purity: 1 };
+        return { cls: 'lv-bad', emoji: getLungSvg(5), name: '移动加特林烟囱', desc: '已经彻底超标，肺部拉响防空警报！', tag: 'LV.5 爆表', purity: 1 };
       }
 
       function renderTodayPage(data) {
@@ -6539,8 +7018,39 @@
         const ch = data.dailyChallenge;
         const chCard = document.getElementById('daily-challenge-card');
         chCard.className = 'challenge-card' + (ch.state === 'done' ? ' ch-done' : (ch.state === 'failed' ? ' ch-failed' : ''));
+        const chPenaltyActive = data.today >= CHALLENGE_PENALTY_START_DATE;
+        const existingChPenalty = ch.state === 'failed'
+          ? stateRewards.find(function (r) {
+              return r.reward_type === 'penalty' &&
+                normalizeDateStr(r.note) === data.today &&
+                String(r.title || '').indexOf('挑战破功：') === 0 &&
+                String(r.note || '').indexOf('「' + ch.title + '」') !== -1;
+            })
+          : null;
+        const chFootDisplay = ch.state === 'failed'
+          ? (ch.footText + (!chPenaltyActive
+              ? ' · 今日豁免，明天起破功开罚'
+              : (existingChPenalty ? ' · 已领破功罚单（点击查看）' : ' · 点击红叉领取破功惩罚 💣')))
+          : ch.footText;
+        const chFailXHtml = ch.state === 'failed'
+          ? ('<div class="challenge-fail-x-overlay" aria-hidden="true">' +
+              '<svg class="challenge-fail-x-svg" viewBox="0 0 64 64" fill="none">' +
+                '<defs>' +
+                  '<linearGradient id="chFailXGrad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">' +
+                    '<stop offset="0%" stop-color="#fca5a5"></stop>' +
+                    '<stop offset="45%" stop-color="#ef4444"></stop>' +
+                    '<stop offset="100%" stop-color="#b91c1c"></stop>' +
+                  '</linearGradient>' +
+                '</defs>' +
+                '<circle cx="32" cy="32" r="27" fill="rgba(185, 28, 28, 0.2)" stroke="rgba(248, 113, 113, 0.72)" stroke-width="2.4" stroke-dasharray="6 4"></circle>' +
+                '<line x1="20" y1="20" x2="44" y2="44" stroke="url(#chFailXGrad)" stroke-width="6.5" stroke-linecap="round"></line>' +
+                '<line x1="44" y1="20" x2="20" y2="44" stroke="url(#chFailXGrad)" stroke-width="6.5" stroke-linecap="round"></line>' +
+              '</svg>' +
+            '</div>')
+          : '';
         chCard.innerHTML =
           '<span class="challenge-sheen"></span>' +
+          chFailXHtml +
           '<div class="challenge-head">' +
             '<span class="challenge-badge">🎯 今日限定挑战令</span>' +
             '<span class="challenge-status-pill ' + ch.state + '">' + escapeHtml(ch.statusText) + '</span>' +
@@ -6553,7 +7063,7 @@
             '</div>' +
           '</div>' +
           '<div class="challenge-foot">' +
-            '<span>' + escapeHtml(ch.footText) + '</span>' +
+            '<span>' + escapeHtml(chFootDisplay) + '</span>' +
             (isSup ? '<button type="button" class="btn-ch-reroll" data-action="reroll-challenge">🎲 然总换一题</button>' : '') +
           '</div>';
 
@@ -7846,6 +8356,82 @@
         showToast('已钦点新挑战：' + nextCfg.title);
       }
 
+      function triggerChallengeFailPenalty(chData, chCardEl) {
+        const data = computeAllData();
+        if (data.today < CHALLENGE_PENALTY_START_DATE) {
+          triggerClassAnim(chCardEl, 'modal-shake', 360);
+          showToast('今日豁免不罚，明天（' + CHALLENGE_PENALTY_START_DATE + '）起破功正式开罚！');
+          return;
+        }
+        const existingPen = stateRewards.find(function (r) {
+          return r.reward_type === 'penalty' &&
+            normalizeDateStr(r.note) === data.today &&
+            String(r.title || '').indexOf('挑战破功：') === 0 &&
+            String(r.note || '').indexOf('「' + chData.title + '」') !== -1;
+        });
+
+        triggerClassAnim(chCardEl, 'modal-shake', 380);
+        spawnParticles('smoke', chCardEl, 14);
+
+        if (existingPen) {
+          const settled = existingPen.status === 'done';
+          const cleanTitle = String(existingPen.title || '').replace(/^挑战破功：/, '');
+          showFeedbackModal({
+            title: '💣 挑战破功罚单',
+            tag: settled ? '✓ 本次破功惩罚已销账' : '❌ 破功惩罚待执行',
+            isPraise: settled,
+            quote: settled
+              ? '这单破功惩罚已经销账了，下次挑战给我长点记性！'
+              : '破功罚单早就开出来了，别戳红叉装糊涂！老实做完找然总销账！',
+            penaltyRevealHtml:
+              '<span class="fb-penalty-reveal-tag">' + (settled ? '✓ 已销账罚单' : '💣 今日挑战破功罚单') + '</span>' +
+              '<div class="fb-penalty-reveal-title">' + escapeHtml(cleanTitle) + '</div>' +
+              '<div class="fb-penalty-reveal-desc">' + escapeHtml(existingPen.note || '') + '</div>',
+            summary: '破功挑战：' + chData.title,
+            stat1Label: '挑战状态',
+            stat1Val: '已破功 ❌',
+            stat2Label: '罚单状态',
+            stat2Val: settled ? '已销账 ✓' : '待销账',
+            allowClapback: !settled && currentRole !== 'sup'
+          });
+          return;
+        }
+
+        const picked = pickRandom(HIDDEN_PENALTIES);
+        const now = new Date();
+        const timeStr = getTimeStr(now);
+        const penRow = {
+          id: Date.now(),
+          room_code: currentRoom,
+          reward_type: 'penalty',
+          title: '挑战破功：' + picked.title,
+          status: 'pending',
+          note: data.today + ' ' + timeStr + ' · 「' + chData.title + '」破功 · ' + picked.desc
+        };
+        stateRewards.unshift(normalizeRewardRow(penRow));
+        saveLocalState();
+        enqueueAndSync({ kind: 'insert_reward', payload: penRow });
+        renderAll();
+
+        const updatedData = computeAllData();
+        showFeedbackModal({
+          title: '🚨 挑战破功 · 处刑开奖',
+          tag: '❌ 红叉破功惩罚触发',
+          isPraise: false,
+          quote: '今日挑战令直接被大红叉处刑！既然管不住嘴，就老实认领这份破功惩罚吧！',
+          penaltyRevealHtml:
+            '<span class="fb-penalty-reveal-tag">💣 挑战破功 · 隐藏惩罚盲盒已开奖</span>' +
+            '<div class="fb-penalty-reveal-title">' + escapeHtml(picked.title) + '</div>' +
+            '<div class="fb-penalty-reveal-desc">' + escapeHtml(picked.desc) + '（已同步至惩罚账单与然总查岗台）</div>',
+          summary: '破功挑战：' + chData.title,
+          stat1Label: '挑战状态',
+          stat1Val: '已破功 ❌',
+          stat2Label: '待销账罚单',
+          stat2Val: updatedData.pendingPenalties.length + ' 条',
+          allowClapback: currentRole !== 'sup'
+        });
+      }
+
       function openWeeklyReportModal() {
         const data = computeAllData();
         let thisWeek = 0;
@@ -8295,7 +8881,7 @@
         const targetSec = document.getElementById('tab-' + tabName);
         if (targetSec) {
           targetSec.classList.add('active');
-          triggerClassAnim(targetSec, 'tab-enter-anim', 680);
+          triggerClassAnim(targetSec, 'tab-enter-anim', 1150);
         }
         document.querySelectorAll('.nav-btn').forEach(function (btn) {
           const isAct = btn.getAttribute('data-tab') === tabName;
@@ -8477,12 +9063,15 @@
             rerollDailyChallenge();
           } else if (action === 'tap-challenge') {
             const chCard = document.getElementById('daily-challenge-card');
-            triggerClassAnim(chCard, 'challenge-swap-anim', 500);
             const chData = computeAllData().dailyChallenge;
-            if (chData && chData.state === 'done') {
+            if (chData && chData.state === 'failed') {
+              triggerChallengeFailPenalty(chData, chCard);
+            } else if (chData && chData.state === 'done') {
+              triggerClassAnim(chCard, 'challenge-swap-anim', 500);
               spawnParticles('confetti', chCard, 20);
               showToast('🏆 今日挑战已达成，太稳了！');
             } else if (chData) {
+              triggerClassAnim(chCard, 'challenge-swap-anim', 500);
               showToast('🎯 今日挑战：' + chData.title);
             }
           } else if (action === 'jump-medal-wall') {
@@ -8497,10 +9086,12 @@
           } else if (action === 'open-weekly-report') {
             openWeeklyReportModal();
           } else if (action === 'tap-ach') {
+            triggerClassAnim(btn, 'ach-tap-pop', 420);
             const achId = btn.getAttribute('data-ach-id');
             const data = computeAllData();
             const ach = (data.achievements || []).find(function (a) { return a.id === achId; });
             if (ach) {
+              if (ach.unlocked) spawnParticles('confetti', btn, 12);
               showToast(ach.icon + ' ' + ach.name + '：' + ach.desc + '（' + (ach.unlocked ? '已达成' : ach.progress) + '）');
             }
           } else if (action === 'pick-trigger') {
