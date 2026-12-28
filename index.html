@@ -4493,6 +4493,8 @@
     #tab-stats.tab-enter-anim .rank-row:nth-child(1) .rank-badge { animation-delay: 0.06s; }
     #tab-stats.tab-enter-anim .rank-row:nth-child(2) .rank-badge { animation-delay: 0.14s; }
     #tab-stats.tab-enter-anim .rank-row:nth-child(3) .rank-badge { animation-delay: 0.22s; }
+    #tab-stats.tab-enter-anim .rank-row:nth-child(4) .rank-badge { animation-delay: 0.30s; }
+    #tab-stats.tab-enter-anim .rank-row:nth-child(5) .rank-badge { animation-delay: 0.38s; }
 
     #tab-stats.tab-enter-anim .insight-item {
       animation: statsSlideFromLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -4662,7 +4664,6 @@
             </span>
             <span class="card-title">抽烟间隔与节奏</span>
           </div>
-          <span class="card-sub">点击查历史</span>
         </div>
         <div id="stats-rhythm-body"></div>
       </div>
@@ -4701,7 +4702,7 @@
         <div class="trend-chart-shell" id="stats-7day-chart"></div>
       </div>
 
-      <!-- 高频借口排行 TOP 3 -->
+      <!-- 高频借口排行 TOP 5 -->
       <div class="card">
         <div class="card-head">
           <div class="stats-card-title-wrap">
@@ -4710,7 +4711,7 @@
             </span>
             <span class="card-title">高频借口排行</span>
           </div>
-          <span class="card-sub">TOP 3 · 点击看记录</span>
+          <span class="card-sub">TOP 5</span>
         </div>
         <div class="rank-list" id="stats-trigger-list"></div>
       </div>
@@ -5359,151 +5360,225 @@
           btnText: '继续硬刚'
         },
         {
-          tag: '🚨 彻底红温 · 顶嘴加罚',
-          quote: '嘴真够硬的！顶嘴三次直接加罚 10 个俯卧撑，滚去做完找然总销账！',
-          btnText: ''
+          tag: '💥 然总终极处刑（3/3）',
+          quote: '行，嘴硬是吧？直接加罚 10 个俯卧撑并同步然总端，老实认栽！',
+          btnText: '我错了'
         }
       ];
 
-      // 然总端 16 条超狠「被死盯监控」查岗批示（无漏记/补录/拍照字眼）
+      // 然总端快捷挂屏盯防批示
       const SUPERVISOR_QUICK_NOTES = [
-        '别往兜里摸了！我死盯着后台呢，手敢动一下试试？',
-        '打火机给我放下！敢点这一根你今天就是纯废物！',
-        '刚站起来想溜去阳台或厕所偷抽？给我滚回去坐好！',
-        '我现在正死盯你这破页面呢，数字敢跳一下我直接电话轰炸！',
-        '烟盒扔远点！连根破草都戒不掉，真够窝囊的！',
-        '刚吃完饭嘴又贱了吧？把瘾给我硬咽回去，老子正看着你呢！',
-        '别以为切后台我就看不见，敢点 +1 这边秒弹窗，不信试试！',
-        '爪子痒是吧？要不要给你捆起来？今天这数给我焊死！',
-        '满脑子就想着抽烟，出息呢？被一根烟拴着脖子遛？',
-        '心里咯噔一下了吧？赶紧把摸出来的烟塞回去，我在刷你后台！',
-        '躲哪去抽都没用，全天候挂后台死盯你，敢破戒今晚别想安生！',
-        '烟瘾犯了就给我死忍着！三分钟都扛不住还吹什么毅力？',
-        '高能警报：然总死盯模式全开！今天敢超标，隐藏惩罚够你喝一壶！',
-        '眼神乱飘干嘛呢？打什么歪主意我门儿清，老实待着！',
-        '今天我闲得很，就挂在这看你几点犯贱、几点破防！',
-        '把嘴上那根给我吐出来！正盯着呢，别逼我当场开喷！'
+        '心里咯噔一下了吧？手往兜里摸啥呢，老实把烟塞回去，我在刷你后台呢 👀',
+        '怎么半天没动静，不会躲角落偷抽完不敢记吧？心虚的样子真好笑 😏',
+        '这根数今天要是敢再往上蹦一下，你那点可怜的自制力就可以原地宣告死亡了 🪦',
+        '别装死，吃完饭嘴又贱了吧？忍住啊，别一会儿熏得自己跟个老烟囱似的 🚬',
+        '好久没看你破功笑话了，今天准备演哪出？手欠还是蹲坑拉不出来？ 🤡',
+        '你那点出息也就值两根烟了，有本事今天一根别多抽，气死我算你赢 😤',
+        '打火机放下！离下一档盲盒就差临门一脚，别临到头犯蠢把自己玩没了 🎁',
+        '我赌你撑不过一小时就得手痒点 +1，不服就憋着打我脸，快点 🤨',
+        '今天居然还没超标，太阳打西边出来了？别飘，我正拿放大镜盯着你呢 🔍',
+        '再敢顺手摸烟，今晚直接给你记大过，以后见一次笑话你一次 📢'
       ];
 
-      // 然总端对「飞哥憋住邀功」的 10 条快捷翻牌回复（傲娇可爱带点贱：9 条赞赏/线下奖励 + 1 条回怼）
+      // 然总端邀功翻牌回复（10 条：9 赞赏/线下小奖励 + 1 回怼）
       const SUPERVISOR_BRAG_REPLIES = [
-        { kind: 'flower', label: '手滑赏了朵花 🌸', text: '别自作多情，我只是手滑点到了赏花，顺便觉得你今天勉强像个人类 🌸' },
-        { kind: 'flower', label: '居然没破功，稀奇 ✨', text: '太阳打西边出来了？居然真憋住了，本来还等着看你笑话，先给朵花哄哄 ✨' },
-        { kind: 'flower', label: '求夸成功，勉强摸头 🐶', text: '憋住一根就屁颠屁颠跑来讨赏，行吧，看你这么乖，勉强赏你一朵花 🐶🌸' },
-        { kind: 'flower', label: '害我白备骂人词 😤', text: '刚新想了十句毒舌台词准备喷你，全让你憋回去了，罚你收下这朵小红花 🌸' },
-        { kind: 'flower', label: '刚顺眼了零点一秒 💫', text: '客观评价，刚刚忍住的那瞬间确实有点帅，不过仅限刚才那零点一秒 💫' },
-        { kind: 'flower', label: '记账：捏肩 5 分钟 💆', text: '先记账上，下次见面勉强给你按五分钟肩膀，要是中途破戒直接作废 💆' },
-        { kind: 'flower', label: '无条件站你这边 1 次 🤝', text: '算你立一功，下次不管啥小事我无条件站你这边撑腰，先记小本本上 🤝' },
-        { kind: 'flower', label: '允许捏脸 1 次 🤏', text: '看在你真忍住了的份上，下次见面破例让你捏一下脸，敢下重手直接反杀 🤏' },
-        { kind: 'flower', label: '不过分小要求 1 个 🎟️', text: '记账上一个「不过分的小要求」，想好了随时找我兑现，敢狮子大开口直接撕票 🎟️' },
-        { kind: 'roast', label: '就这？开屏上了 🙄', text: '才忍住一根就急着领奖，怎么不顺手给自己颁个年度自律大奖 🙄' }
+        {
+          kind: 'flower',
+          label: '手滑赏了朵花 🌸',
+          text: '别自作多情，我只是手滑点到了赏花，顺便觉得你今天勉强像个人类 🌸'
+        },
+        {
+          kind: 'flower',
+          label: '居然没破功，稀奇 ✨',
+          text: '太阳打西边出来了？居然真憋住了，本来还等着看你笑话，先给朵花哄哄 ✨'
+        },
+        {
+          kind: 'flower',
+          label: '求夸成功，勉强摸头 🐶',
+          text: '憋住一根就屁颠屁颠跑来讨赏，行吧，看你这么乖，勉强赏你一朵花 🐶🌸'
+        },
+        {
+          kind: 'flower',
+          label: '害我白备骂人词 😤',
+          text: '刚新想了十句毒舌台词准备喷你，全让你憋回去了，罚你收下这朵小红花 🌸'
+        },
+        {
+          kind: 'flower',
+          label: '刚顺眼了零点一秒 💫',
+          text: '客观评价，刚刚忍住的那瞬间确实有点帅，不过仅限刚才那零点一秒 💫'
+        },
+        {
+          kind: 'flower',
+          label: '记账：捏肩 5 分钟 💆',
+          text: '先记账上，下次见面勉强给你按五分钟肩膀，要是中途破戒直接作废 💆'
+        },
+        {
+          kind: 'flower',
+          label: '无条件站你这边 1 次 🤝',
+          text: '算你立一功，下次不管啥小事我无条件站你这边撑腰，先记小本本上 🤝'
+        },
+        {
+          kind: 'flower',
+          label: '允许捏脸 1 次 🤏',
+          text: '看在你真忍住了的份上，下次见面破例让你捏一下脸，敢下重手直接反杀 🤏'
+        },
+        {
+          kind: 'flower',
+          label: '不过分小要求 1 个 🎟️',
+          text: '记账上一个「不过分的小要求」，想好了随时找我兑现，敢狮子大开口直接撕票 🎟️'
+        },
+        {
+          kind: 'roast',
+          label: '就这？开屏上了 🙄',
+          text: '才忍住一根就急着领奖，怎么不顺手给自己颁个年度自律大奖 🙄'
+        }
       ];
 
-      // 8 档盲盒赏单定义（100% 保留原版盲盒形态与内容）
+      // 8 档盲盒赏单定义
       const ALL_MILESTONES = [
         {
-          type: 'cap_8',
+          type: 'taper_8',
+          group: 'taper',
           rarity: 'LV.1 青铜盲盒',
+          iconKey: 'pushup',
+          icon: 'pushup',
           tierLabel: '第 1 档 · 控量 ≤ 8 根',
           title: '单日控量 ≤ 8 根',
-          reqText: '解锁条件：单日控量 ≤ 8 根（收官或次日自动识别，达标后可随时拆封）',
-          mode: 'cap',
-          maxCount: 8,
-          targetDays: 1,
           prize: '然总俯卧撑',
           funDesc: '然总老老实实做 10 个俯卧撑，顺便健身。',
-          icon: 'bolt'
+          reqText: '解锁条件：单日控量 ≤ 8 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under8Total',
+          target: 1,
+          unit: '天',
+          mode: 'cap',
+          maxCount: 8,
+          targetDays: 1
         },
         {
-          type: 'cap_7',
+          type: 'taper_7',
+          group: 'taper',
           rarity: 'LV.2 白银盲盒',
+          iconKey: 'chat',
+          icon: 'chat',
           tierLabel: '第 2 档 · 控量 ≤ 7 根',
           title: '单日控量 ≤ 7 根',
-          reqText: '解锁条件：单日控量 ≤ 7 根（收官或次日自动识别，达标后可随时拆封）',
-          mode: 'cap',
-          maxCount: 7,
-          targetDays: 1,
           prize: '免喷一天，然总只说好听的',
           funDesc: '停火一天，然总全程只说好听的。',
-          icon: 'chat'
+          reqText: '解锁条件：单日控量 ≤ 7 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under7Total',
+          target: 1,
+          unit: '天',
+          mode: 'cap',
+          maxCount: 7,
+          targetDays: 1
         },
         {
-          type: 'cap_6',
+          type: 'taper_6',
+          group: 'taper',
           rarity: 'LV.3 黄金盲盒',
+          iconKey: 'bowl',
+          icon: 'bowl',
           tierLabel: '第 3 档 · 控量 ≤ 6 根',
           title: '单日控量 ≤ 6 根',
-          reqText: '解锁条件：单日控量 ≤ 6 根（收官或次日自动识别，达标后可随时拆封）',
-          mode: 'cap',
-          maxCount: 6,
-          targetDays: 1,
           prize: '吃顿小的',
           funDesc: '稳稳压到 6 根以内，安排一顿舒舒服服的小餐。',
-          icon: 'bowl'
+          reqText: '解锁条件：单日控量 ≤ 6 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under6Total',
+          target: 1,
+          unit: '天',
+          mode: 'cap',
+          maxCount: 6,
+          targetDays: 1
         },
         {
-          type: 'cap_5',
+          type: 'taper_5',
+          group: 'taper',
           rarity: 'LV.4 铂金盲盒',
+          iconKey: 'crown',
+          icon: 'crown',
           tierLabel: '第 4 档 · 控量 ≤ 5 根',
           title: '单日控量 ≤ 5 根',
+          prize: '指挥然总一天',
+          funDesc: '全天听你差遣，跑腿点单指哪打哪。',
           reqText: '解锁条件：单日控量 ≤ 5 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under5Total',
+          target: 1,
+          unit: '天',
           mode: 'cap',
           maxCount: 5,
-          targetDays: 1,
-          prize: '奶茶咖啡自由',
-          funDesc: '稳压到 5 根以内，想喝哪家饮品然总买单。',
-          icon: 'cup'
+          targetDays: 1
         },
         {
-          type: 'cap_4',
-          rarity: 'LV.5 钻石盲盒',
+          type: 'taper_4',
+          group: 'taper',
+          rarity: 'LV.5 翡翠盲盒',
+          iconKey: 'drink',
+          icon: 'drink',
           tierLabel: '第 5 档 · 控量 ≤ 4 根',
           title: '单日控量 ≤ 4 根',
+          prize: '小酌',
+          funDesc: '控到 4 根以内，约上一顿微醺小酌。',
           reqText: '解锁条件：单日控量 ≤ 4 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under4Total',
+          target: 1,
+          unit: '天',
           mode: 'cap',
           maxCount: 4,
-          targetDays: 1,
-          prize: '然总捏肩按摩 15 分钟',
-          funDesc: '一天只剩 4 根，然总亲自上阵按肩解乏。',
-          icon: 'heart'
+          targetDays: 1
         },
         {
-          type: 'cap_3',
-          rarity: 'LV.6 星耀盲盒',
+          type: 'taper_3',
+          group: 'taper',
+          rarity: 'LV.6 曜石盲盒',
+          iconKey: 'meal',
+          icon: 'meal',
           tierLabel: '第 6 档 · 控量 ≤ 3 根',
           title: '单日控量 ≤ 3 根',
+          prize: '吃个中不溜的',
+          funDesc: '压到 3 根以内实力过硬，安排一顿中不溜的好饭。',
           reqText: '解锁条件：单日控量 ≤ 3 根（收官或次日自动识别，达标后可随时拆封）',
+          metric: 'under3Total',
+          target: 1,
+          unit: '天',
           mode: 'cap',
           maxCount: 3,
-          targetDays: 1,
-          prize: '实现一个小愿望',
-          funDesc: '狠压到 3 根以内，提个合理小愿望然总安排！',
-          icon: 'star'
+          targetDays: 1
         },
         {
-          type: 'zero_1',
-          rarity: 'LV.7 王者盲盒',
-          tierLabel: '第 7 档 · 首次零烟日',
-          title: '累计 1 天有效零烟',
-          reqText: '解锁条件：完成 1 天全天 0 根并确认零烟打卡',
+          type: 'milestone_1',
+          group: 'zero',
+          rarity: 'LV.7 钻石盲盒',
+          iconKey: 'gift',
+          icon: 'gift',
+          tierLabel: '第 7 档 · 单次 0 根',
+          title: '单次单日 0 根',
+          prize: '挑个礼物',
+          funDesc: '拿下单日零烟！挑个平时用得上或喜欢的小礼物。',
+          reqText: '解锁条件：累计零烟日 >= 1 天（晚 20:00 收官或次日自动识别）',
+          metric: 'totalZero',
+          target: 1,
+          unit: '天',
           mode: 'zero',
           maxCount: 0,
-          targetDays: 1,
-          prize: '零烟破冰重奖礼物',
-          funDesc: '人生高光时刻，全天 0 根破冰必须重奖！',
-          icon: 'gift'
+          targetDays: 1
         },
         {
-          type: 'zero_7',
+          type: 'milestone_7',
+          group: 'zero',
           rarity: 'LV.8 终极王牌',
+          iconKey: 'trophy',
+          icon: 'trophy',
           tierLabel: '第 8 档 · 连续 7 天 0 根',
-          title: '连续 7 天有效零烟',
-          reqText: '解锁条件：连续 7 天全天 0 根打卡，通关终极戒烟大赏',
+          title: '连续 7 天 0 根',
+          prize: '吃个大的',
+          funDesc: '连扛 7 天一根不碰，直接安排一顿大的！',
+          reqText: '解锁条件：最长连续零烟日 >= 7 天（自动累计）',
+          metric: 'longestStreak',
+          target: 7,
+          unit: '天',
           mode: 'zero_streak',
           maxCount: 0,
-          targetDays: 7,
-          prize: '安排一顿大的',
-          funDesc: '连续 7 天一根未碰，终极毕业直接安排一顿大的！',
-          icon: 'trophy'
+          targetDays: 7
         }
       ];
 
@@ -5629,7 +5704,7 @@
         {
           id: 1734000008001,
           room_code: DEFAULT_ROOM,
-          reward_type: 'cap_8',
+          reward_type: 'taper_8',
           title: '然总俯卧撑',
           status: 'done',
           note: JSON.stringify({ wish: '明天一起', reply: '撑不了别硬撑' })
@@ -5637,7 +5712,7 @@
         {
           id: 1734000007001,
           room_code: DEFAULT_ROOM,
-          reward_type: 'cap_7',
+          reward_type: 'taper_7',
           title: '免喷一天，然总只说好听的',
           status: 'approved',
           note: JSON.stringify({ wish: '那我就要犯贱了', reply: '窝囊一天' })
@@ -5645,7 +5720,7 @@
         {
           id: 1734000006001,
           room_code: DEFAULT_ROOM,
-          reward_type: 'cap_6',
+          reward_type: 'taper_6',
           title: '吃顿小的',
           status: 'done',
           note: JSON.stringify({ wish: '今天的劳，我吃双板你吃面包', reply: '' })
@@ -5719,14 +5794,14 @@
 
         const lower = t.toLowerCase();
         const aliasMap = {
-          cap8: 'cap_8', ctrl_8: 'cap_8', control_8: 'cap_8', limit_8: 'cap_8', tier_1: 'cap_8', tier1: 'cap_8', lv1: 'cap_8', lv_1: 'cap_8', level_1: 'cap_8', box_1: 'cap_8',
-          cap7: 'cap_7', ctrl_7: 'cap_7', control_7: 'cap_7', limit_7: 'cap_7', tier_2: 'cap_7', tier2: 'cap_7', lv2: 'cap_7', lv_2: 'cap_7', level_2: 'cap_7', box_2: 'cap_7',
-          cap6: 'cap_6', ctrl_6: 'cap_6', control_6: 'cap_6', limit_6: 'cap_6', tier_3: 'cap_6', tier3: 'cap_6', lv3: 'cap_6', lv_3: 'cap_6', level_3: 'cap_6', box_3: 'cap_6',
-          cap5: 'cap_5', ctrl_5: 'cap_5', control_5: 'cap_5', limit_5: 'cap_5', tier_4: 'cap_5', tier4: 'cap_5', lv4: 'cap_5', lv_4: 'cap_5', level_4: 'cap_5', box_4: 'cap_5',
-          cap4: 'cap_4', ctrl_4: 'cap_4', control_4: 'cap_4', limit_4: 'cap_4', tier_5: 'cap_4', tier5: 'cap_4', lv5: 'cap_4', lv_5: 'cap_4', level_5: 'cap_4', box_5: 'cap_4',
-          cap3: 'cap_3', ctrl_3: 'cap_3', control_3: 'cap_3', limit_3: 'cap_3', tier_6: 'cap_3', tier6: 'cap_3', lv6: 'cap_3', lv_6: 'cap_3', level_6: 'cap_3', box_6: 'cap_3',
-          zero1: 'zero_1', first_zero: 'zero_1', zero_day_1: 'zero_1', tier_7: 'zero_1', tier7: 'zero_1', lv7: 'zero_1', lv_7: 'zero_1', level_7: 'zero_1', box_7: 'zero_1',
-          zero7: 'zero_7', zero_streak_7: 'zero_7', streak_7: 'zero_7', tier_8: 'zero_7', tier8: 'zero_7', lv8: 'zero_7', lv_8: 'zero_7', level_8: 'zero_7', box_8: 'zero_7'
+          taper_8: 'taper_8', cap_8: 'taper_8', cap8: 'taper_8', ctrl_8: 'taper_8', control_8: 'taper_8', limit_8: 'taper_8', tier_1: 'taper_8', tier1: 'taper_8', lv1: 'taper_8', lv_1: 'taper_8', level_1: 'taper_8', box_1: 'taper_8',
+          taper_7: 'taper_7', cap_7: 'taper_7', cap7: 'taper_7', ctrl_7: 'taper_7', control_7: 'taper_7', limit_7: 'taper_7', tier_2: 'taper_7', tier2: 'taper_7', lv2: 'taper_7', lv_2: 'taper_7', level_2: 'taper_7', box_2: 'taper_7',
+          taper_6: 'taper_6', cap_6: 'taper_6', cap6: 'taper_6', ctrl_6: 'taper_6', control_6: 'taper_6', limit_6: 'taper_6', tier_3: 'taper_6', tier3: 'taper_6', lv3: 'taper_6', lv_3: 'taper_6', level_3: 'taper_6', box_3: 'taper_6',
+          taper_5: 'taper_5', cap_5: 'taper_5', cap5: 'taper_5', ctrl_5: 'taper_5', control_5: 'taper_5', limit_5: 'taper_5', tier_4: 'taper_5', tier4: 'taper_5', lv4: 'taper_5', lv_4: 'taper_5', level_4: 'taper_5', box_4: 'taper_5',
+          taper_4: 'taper_4', cap_4: 'taper_4', cap4: 'taper_4', ctrl_4: 'taper_4', control_4: 'taper_4', limit_4: 'taper_4', tier_5: 'taper_4', tier5: 'taper_4', lv5: 'taper_4', lv_5: 'taper_4', level_5: 'taper_4', box_5: 'taper_4',
+          taper_3: 'taper_3', cap_3: 'taper_3', cap3: 'taper_3', ctrl_3: 'taper_3', control_3: 'taper_3', limit_3: 'taper_3', tier_6: 'taper_3', tier6: 'taper_3', lv6: 'taper_3', lv_6: 'taper_3', level_6: 'taper_3', box_6: 'taper_3',
+          milestone_1: 'milestone_1', zero_1: 'milestone_1', zero1: 'milestone_1', first_zero: 'milestone_1', zero_day_1: 'milestone_1', tier_7: 'milestone_1', tier7: 'milestone_1', lv7: 'milestone_1', lv_7: 'milestone_1', level_7: 'milestone_1', box_7: 'milestone_1',
+          milestone_7: 'milestone_7', zero_7: 'milestone_7', zero7: 'milestone_7', zero_streak_7: 'milestone_7', streak_7: 'milestone_7', tier_8: 'milestone_7', tier8: 'milestone_7', lv8: 'milestone_7', lv_8: 'milestone_7', level_8: 'milestone_7', box_8: 'milestone_7'
         };
         if (lower && aliasMap[lower]) return aliasMap[lower];
 
@@ -5736,14 +5811,14 @@
             return title.indexOf(cfg.prize) !== -1 || title.indexOf(cfg.rarity) !== -1 || title.indexOf(cfg.title) !== -1;
           });
           if (matchedCfg) return matchedCfg.type;
-          if (title.indexOf('俯卧撑') !== -1) return 'cap_8';
-          if (title.indexOf('免喷') !== -1) return 'cap_7';
-          if (title.indexOf('吃顿小的') !== -1) return 'cap_6';
-          if (title.indexOf('奶茶') !== -1 || title.indexOf('咖啡') !== -1) return 'cap_5';
-          if (title.indexOf('捏肩') !== -1 || title.indexOf('按摩') !== -1) return 'cap_4';
-          if (title.indexOf('小愿望') !== -1) return 'cap_3';
-          if (title.indexOf('破冰') !== -1) return 'zero_1';
-          if (title.indexOf('一顿大的') !== -1) return 'zero_7';
+          if (title.indexOf('俯卧撑') !== -1) return 'taper_8';
+          if (title.indexOf('免喷') !== -1) return 'taper_7';
+          if (title.indexOf('吃顿小的') !== -1) return 'taper_6';
+          if (title.indexOf('指挥然总') !== -1) return 'taper_5';
+          if (title.indexOf('小酌') !== -1) return 'taper_4';
+          if (title.indexOf('中不溜') !== -1) return 'taper_3';
+          if (title.indexOf('挑个礼物') !== -1 || title.indexOf('破冰') !== -1) return 'milestone_1';
+          if (title.indexOf('吃个大的') !== -1 || title.indexOf('一顿大的') !== -1) return 'milestone_7';
         }
         return t;
       }
@@ -6057,9 +6132,13 @@
 
       function getMilestoneIconSvg(name) {
         const svgs = {
+          pushup: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
           bolt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
           chat: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>',
           bowl: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M8 7V5"></path><path d="M12 7V4"></path><path d="M16 7V5"></path></svg>',
+          crown: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20L20 7l-5 4-3-6-3 6-5-4-2 11z"></path></svg>',
+          drink: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"></path><path d="M12 15v7"></path><path d="M5 3h14l-2 7a5 5 0 0 1-10 0L5 3z"></path></svg>',
+          meal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>',
           cup: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>',
           heart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
           star: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
@@ -7364,12 +7443,10 @@
             '<div class="rhythm-spot stats-tap" data-action="hist-day" data-date="' + data.today + '">' +
               '<div class="rhythm-spot-lbl">今日平均间隔</div>' +
               '<div class="rhythm-spot-val">' + (avgTodayGap ? formatDurationMins(avgTodayGap) : '暂无') + '</div>' +
-              '<div class="rhythm-spot-sub">点看今日明细 ›</div>' +
             '</div>' +
             '<div class="rhythm-spot neutral stats-tap" data-action="hist-rhythm-all">' +
               '<div class="rhythm-spot-lbl">历史平均间隔</div>' +
               '<div class="rhythm-spot-val">' + (avgAllGap ? formatDurationMins(avgAllGap) : '暂无') + '</div>' +
-              '<div class="rhythm-spot-sub">已剔除跨夜睡眠 ›</div>' +
             '</div>' +
           '</div>' +
           '<div class="rhythm-day-span">' +
@@ -7388,14 +7465,14 @@
           '</div>' +
           '<div class="rhythm-extreme-row">' +
             '<div class="rhythm-extreme-pill warn stats-tap" data-action="hist-min-gap">' +
-              '<div class="rhythm-extreme-head"><span>最短连抽</span><span>详情 ›</span></div>' +
+              '<div class="rhythm-extreme-head"><span>最短连抽</span><span>›</span></div>' +
               '<div class="rhythm-extreme-val">' + (minGapObj ? formatDurationMins(minGapObj.gap) : '暂无') + '</div>' +
               '<div class="rhythm-extreme-sub">' + (minGapObj ? (formatShortDate(minGapObj.date) + ' ' + minGapObj.fromTime + '→' + minGapObj.toTime) : '尚无连抽记录') + '</div>' +
             '</div>' +
             '<div class="rhythm-extreme-pill good stats-tap" data-action="hist-endurance-rank">' +
-              '<div class="rhythm-extreme-head"><span>日内最长忍耐</span><span>排行 ›</span></div>' +
+              '<div class="rhythm-extreme-head"><span>日内最长忍耐</span><span>›</span></div>' +
               '<div class="rhythm-extreme-val">' + (maxGapObj ? formatDurationMins(maxGapObj.gap) : '暂无') + '</div>' +
-              '<div class="rhythm-extreme-sub">' + (maxGapObj ? (formatShortDate(maxGapObj.date) + ' 清醒扛住 · 点看榜') : '暂无清醒间隔') + '</div>' +
+              '<div class="rhythm-extreme-sub">' + (maxGapObj ? (formatShortDate(maxGapObj.date) + ' 清醒扛住') : '暂无清醒间隔') + '</div>' +
             '</div>' +
           '</div>';
 
@@ -7439,7 +7516,7 @@
           if (p.count > 0 && (!peakPeriod || p.count > peakPeriod.count)) peakPeriod = p;
         });
 
-        document.getElementById('stats-peak-hour-hint').textContent = '统计 ' + periodDays + ' 天 · 点击看明细';
+        document.getElementById('stats-peak-hour-hint').textContent = '统计 ' + periodDays + ' 天';
         document.getElementById('stats-period-peak').innerHTML = peakPeriod
           ? ('<div class="period-peak-banner"><span class="period-peak-left">🔥 高危重灾区：' + peakPeriod.name + '（' + peakPeriod.range + '）</span><span class="period-peak-pill">日均 ' + peakPeriod.avg.toFixed(1) + ' 根 · ' + peakPeriod.pct + '%</span></div>')
           : '';
@@ -7468,7 +7545,7 @@
         }).join('');
 
         // 5. 近 7 天趋势（去参考线，点击柱子查当日记录）
-        document.getElementById('stats-limit-hint').textContent = '上限 ' + data.limit + ' 根/天 · 点击查明细';
+        document.getElementById('stats-limit-hint').textContent = '上限 ' + data.limit + ' 根/天';
         const days7 = [];
         let max7 = data.limit;
         for (let i = 6; i >= 0; i--) {
@@ -7495,7 +7572,7 @@
             }).join('') +
           '</div>';
 
-        // 6. 高频借口排行（严格排 TOP 3，按真实 trigger_tag 统计，支持点击查历史）
+        // 6. 高频借口排行（严格排 TOP 5，按真实 trigger_tag 统计，支持点击查历史）
         const trigCounts = {};
         stateLogs.forEach(function (l) {
           const k = String(l.trigger_tag || '').trim() || '未记录借口';
@@ -7504,7 +7581,7 @@
         const topTriggers = Object.keys(trigCounts)
           .map(function (k) { return { key: k, count: trigCounts[k] }; })
           .sort(function (a, b) { return b.count - a.count; })
-          .slice(0, 3);
+          .slice(0, 5);
 
         const trigListEl = document.getElementById('stats-trigger-list');
         if (!topTriggers.length) {
@@ -7514,7 +7591,7 @@
           trigListEl.innerHTML = topTriggers.map(function (t, idx) {
             const pct = totalCigs > 0 ? Math.round((t.count / totalCigs) * 100) : 0;
             const barW = Math.max(12, Math.round((t.count / Math.max(1, maxT)) * 100));
-            const topCls = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : 'top3');
+            const topCls = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : (idx === 2 ? 'top3' : ''));
             return (
               '<div class="rank-row stats-tap" data-action="hist-trigger" data-trigger="' + escapeHtml(t.key) + '">' +
                 '<div class="rank-badge ' + topCls + '">0' + (idx + 1) + '</div>' +
@@ -7720,7 +7797,9 @@
       function openHistoryModal(title, sub, summaryHtml, bodyHtml, backFn) {
         historyBackFn = typeof backFn === 'function' ? backFn : null;
         document.getElementById('hist-modal-title').textContent = title;
-        document.getElementById('hist-modal-sub').textContent = sub || '';
+        const subEl = document.getElementById('hist-modal-sub');
+        subEl.textContent = sub || '';
+        subEl.classList.toggle('hidden', !sub);
         const sumEl = document.getElementById('hist-modal-summary');
         sumEl.innerHTML =
           (historyBackFn ? '<button type="button" class="hist-back-btn" data-action="hist-back">← 返回忍耐排行</button>' : '') +
@@ -7812,7 +7891,6 @@
           showToast('暂无有效清醒忍耐排行');
           return;
         }
-        const summaryHtml = '<div class="hist-summary-bar"><span>已自动剔除凌晨跨夜睡眠与补录日</span><span>共收录 TOP ' + list.length + '</span></div>';
         const bodyHtml = list.map(function (g, idx) {
           const topCls = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : (idx === 2 ? 'top3' : ''));
           return (
@@ -7828,7 +7906,7 @@
             '</div>'
           );
         }).join('');
-        openHistoryModal('🏆 日内最长忍耐排行榜', '点击任意名次可下钻查看当日完整时间线', summaryHtml, bodyHtml, null);
+        openHistoryModal('🏆 日内最长忍耐排行榜', '', '', bodyHtml, null);
       }
 
       // =========================================================================
@@ -9144,7 +9222,7 @@
           } else if (action === 'hist-all') {
             openHistoryModal(
               '全部历史抽烟记录',
-              '共 ' + stateLogs.length + ' 根（按日期倒序展示最近 45 天）',
+              '共 ' + stateLogs.length + ' 根',
               '',
               renderGroupedLogsHtml(stateLogs),
               null
@@ -9169,7 +9247,7 @@
             const cnt = data.dailyLogsMap[ds] ? data.dailyLogsMap[ds].length : 0;
             openHistoryModal(
               ds + ' 抽烟明细',
-              '共 ' + cnt + ' 根 · 含日内间隔与睡眠识别',
+              '共 ' + cnt + ' 根',
               '',
               renderDayDetailHtml(ds, [], false),
               null
@@ -9189,7 +9267,7 @@
                   );
                 }).join('')
               : '<div class="hist-empty">暂无抽烟日期记录</div>';
-            openHistoryModal('按日期查看抽烟节奏', '点击任意一天查看完整时间线与间隔', '', bodyHtml, null);
+            openHistoryModal('按日期查看抽烟节奏', '', '', bodyHtml, null);
           } else if (action === 'hist-min-gap') {
             const snap = lastStatsSnapshot;
             const g = snap && snap.minGapObj;
