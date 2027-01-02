@@ -46,7 +46,7 @@
       overflow-x: hidden;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
       border: none;
       outline: none;
@@ -768,6 +768,29 @@
       font-size: 13px;
       font-weight: 800;
       flex-shrink: 0;
+    }
+
+    .btn-backfill-mini {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .log-overnight-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      margin-right: 4px;
+      vertical-align: 1px;
     }
 
     /* 统计页 · 现代精致数据面板 */
@@ -4139,6 +4162,9 @@
     body[data-theme="cyber"] .btn-cancel,
     body[data-theme="cyber"] .role-opt-btn,
     body[data-theme="cyber"] .modal-close { background: #1e2e40; color: #cbd5e1; border-color: #2f4761; }
+    body[data-theme="cyber"] .role-opt-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+    body[data-theme="cyber"] input,
+    body[data-theme="cyber"] select { color-scheme: dark; }
 
     /* 皮肤 C：复古通缉令报纸风 */
     body[data-theme="wanted"] {
@@ -4270,6 +4296,9 @@
     body[data-theme="gold"] .btn-cancel,
     body[data-theme="gold"] .role-opt-btn,
     body[data-theme="gold"] .modal-close { background: #2a2419; color: #e2d5bc; border-color: #463a25; }
+    body[data-theme="gold"] .role-opt-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+    body[data-theme="gold"] input,
+    body[data-theme="gold"] select { color-scheme: dark; }
 
     /* ==================== 统计分析页专属进阶动效 ==================== */
     @keyframes statsCellPop {
@@ -4504,6 +4533,247 @@
     #tab-stats.tab-enter-anim .insight-item:nth-child(2) { animation-delay: 0.16s; }
     #tab-stats.tab-enter-anim .insight-item:nth-child(3) { animation-delay: 0.24s; }
 
+    /* ==================== 顶部防拥挤排布 & 首页根数字体与动效升级 ==================== */
+    .label-short {
+      display: none;
+    }
+
+    .brand-group {
+      flex: 1;
+      min-width: 0;
+      gap: 6px;
+    }
+
+    .hero-count-wrap {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 7px;
+      margin: 4px 0 14px;
+      padding: 6px 0 2px;
+      isolation: isolate;
+    }
+
+    .hero-count-wrap::before {
+      content: "";
+      position: absolute;
+      width: 152px;
+      height: 76px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(22, 163, 74, 0.2) 0%, rgba(22, 163, 74, 0) 72%);
+      filter: blur(8px);
+      z-index: -1;
+      pointer-events: none;
+      animation: heroAuraPulse 3.4s ease-in-out infinite;
+    }
+
+    .hero-count-wrap.is-warn::before {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0) 72%);
+    }
+
+    .hero-count-wrap.is-over::before {
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, rgba(220, 38, 38, 0) 72%);
+      animation-duration: 1.8s;
+    }
+
+    @keyframes heroAuraPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+      50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes heroNumFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes heroNumShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes heroCountSpring {
+      0% { transform: scale(0.76) translateY(4px); }
+      45% { transform: scale(1.14) translateY(-4px); }
+      72% { transform: scale(0.96) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .hero-count {
+      display: inline-block;
+      font-family: "DIN Alternate", "SF Pro Display", "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -3px;
+      padding: 2px 6px;
+      color: var(--green-dark);
+      background: linear-gradient(135deg, #0f5c39 0%, #16a34a 45%, #34d399 75%, #0f5c39 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 14px rgba(22, 121, 76, 0.2));
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: heroNumFloat 3.6s ease-in-out infinite, heroNumShimmer 5.5s ease-in-out infinite;
+    }
+
+    .hero-count.pop-anim {
+      animation: heroCountSpring 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .hero-unit {
+      letter-spacing: 0.5px;
+    }
+
+    body[data-theme="cyber"] .role-badge {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+    }
+
+    body[data-theme="cyber"] .sync-pill {
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    body[data-theme="cyber"] .hero-count {
+      background: linear-gradient(135deg, #86efac 0%, #22c55e 48%, #4ade80 80%, #bbf7d0 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(34, 197, 94, 0.32));
+    }
+
+    body[data-theme="wanted"] .hero-count {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 48%, #52796f 78%, #1b4332 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body[data-theme="gold"] .role-badge {
+      background: rgba(212, 175, 55, 0.2);
+      color: #f5d061;
+      border: 1px solid rgba(212, 175, 55, 0.48);
+    }
+
+    body[data-theme="gold"] .sync-pill {
+      border-color: rgba(212, 175, 55, 0.38);
+    }
+
+    body[data-theme="gold"] .hero-count-wrap::before {
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, rgba(212, 175, 55, 0) 72%);
+    }
+
+    body[data-theme="gold"] .hero-count {
+      background: linear-gradient(135deg, #fef08a 0%, #f5d061 42%, #d4af37 72%, #fff3b0 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.34));
+    }
+
+    .hero-count.warn,
+    body[data-theme="cyber"] .hero-count.warn,
+    body[data-theme="wanted"] .hero-count.warn,
+    body[data-theme="gold"] .hero-count.warn {
+      color: var(--amber);
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 48%, #fde047 78%, #d97706 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.28));
+    }
+
+    .hero-count.over,
+    body[data-theme="cyber"] .hero-count.over,
+    body[data-theme="wanted"] .hero-count.over,
+    body[data-theme="gold"] .hero-count.over {
+      color: var(--red);
+      background: linear-gradient(135deg, #991b1b 0%, #ef4444 48%, #fb7185 78%, #dc2626 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(220, 38, 38, 0.38));
+      animation: heroNumFloat 1.9s ease-in-out infinite, heroNumShimmer 2.8s ease-in-out infinite;
+    }
+
+    /* 手机窄屏顶部防拥挤紧凑排布（重点优化然总查岗端） */
+    @media (max-width: 440px) {
+      .app-header {
+        padding: 9px 12px;
+      }
+
+      .header-inner {
+        gap: 6px;
+      }
+
+      .brand-group {
+        gap: 5px;
+        overflow: hidden;
+      }
+
+      .brand-title {
+        font-size: 16.5px;
+        flex-shrink: 0;
+      }
+
+      .role-badge {
+        font-size: 10.5px;
+        padding: 2px 7px;
+        flex-shrink: 0;
+      }
+
+      .sync-pill {
+        padding: 3px 8px;
+        font-size: 11px;
+        gap: 4px;
+        min-width: 0;
+        max-width: 88px;
+        overflow: hidden;
+      }
+
+      #sync-pill-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-actions {
+        gap: 5px;
+      }
+
+      .theme-icon-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+      }
+
+      .settings-pill-btn {
+        padding: 5px 9px;
+        font-size: 12px;
+        gap: 3px;
+      }
+
+      .label-full {
+        display: none;
+      }
+
+      .label-short {
+        display: inline;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -4519,7 +4789,7 @@
     <div class="header-inner">
       <div class="brand-group">
         <span class="brand-title">飞哥戒烟</span>
-        <span id="header-role-badge" class="role-badge hidden">然总查岗</span>
+        <span id="header-role-badge" class="role-badge hidden"><span class="label-full">然总查岗</span><span class="label-short">查岗</span></span>
         <button type="button" id="sync-pill" class="sync-pill syncing">
           <span class="sync-dot"></span>
           <span id="sync-pill-text">同步中...</span>
@@ -4527,7 +4797,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="btn-cycle-theme" class="theme-icon-btn" title="切换主题皮肤">🎨</button>
-        <button type="button" id="btn-open-settings" class="settings-pill-btn">⚙ 口令与视角</button>
+        <button type="button" id="btn-open-settings" class="settings-pill-btn">⚙ <span class="label-full">口令与视角</span><span class="label-short">设置</span></button>
       </div>
     </div>
   </header>
@@ -4632,7 +4902,10 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title">今日明细</div>
-          <div class="card-sub">共 <span id="today-logs-count">0</span> 条</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn-backfill-mini" id="btn-open-backfill">+ 补录</button>
+            <div class="card-sub">共 <span id="today-logs-count">0</span> 条</div>
+          </div>
         </div>
         <div id="today-logs-list"></div>
       </div>
@@ -5006,6 +5279,35 @@
       <div id="hist-modal-body"></div>
       <div class="modal-btn-row">
         <button type="button" class="btn-primary" id="btn-hist-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：补录抽烟记录 -->
+  <div id="modal-backfill" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">补录抽烟记录</div>
+        <button type="button" class="modal-close" id="btn-backfill-x">×</button>
+      </div>
+      <div class="form-field" style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px;">
+        <div>
+          <label class="form-label" for="backfill-date">日期</label>
+          <input type="date" class="form-input" id="backfill-date" />
+        </div>
+        <div>
+          <label class="form-label" for="backfill-time">时间</label>
+          <input type="time" class="form-input" id="backfill-time" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="backfill-trigger">抽烟借口</label>
+        <select class="form-input" id="backfill-trigger"></select>
+      </div>
+      <div id="backfill-overnight-hint" class="diag-tip hidden" style="margin-bottom: 4px;"></div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-cancel" id="btn-backfill-cancel">取消</button>
+        <button type="button" class="btn-primary" id="btn-backfill-submit">确认补录</button>
       </div>
     </div>
   </div>
@@ -5590,9 +5892,9 @@
           title: '午间清零令：12:00 前一根不碰',
           desc: '上午稳住别破戒，熬过中午 12 点直接达成！',
           check: function (data) {
-            const morningCount = data.todayLogs.filter(function (l) { return getLogMinutes(l) < 12 * 60; }).length;
+            const morningCount = data.todayLogs.filter(function (l) { return getLogicalDayMinutes(l, data.today) < 12 * 60; }).length;
             if (morningCount > 0) return { state: 'failed', statusText: '已破功', footText: '上午已抽 ' + morningCount + ' 根，明天再战！' };
-            if (data.now.getHours() >= 12) return { state: 'done', statusText: '已达成 ✓', footText: '12:00 前滴烟未沾，自律狠人！' };
+            if (data.logicalHour >= 12) return { state: 'done', statusText: '已达成 ✓', footText: '12:00 前滴烟未沾，自律狠人！' };
             return { state: 'active', statusText: '挑战中', footText: '距离中午 12:00 稳住即可通关！' };
           }
         },
@@ -5605,15 +5907,14 @@
             const sorted = sortLogsAsc(data.todayLogs);
             let minGap = Infinity;
             for (let i = 1; i < sorted.length; i++) {
-              const prevM = getLogMinutes(sorted[i - 1]);
-              const curM = getLogMinutes(sorted[i]);
-              const g = curM - prevM;
+              const prevM = getLogicalDayMinutes(sorted[i - 1], data.today);
+              const g = Math.round((getLogTimestamp(sorted[i]) - getLogTimestamp(sorted[i - 1])) / 60000);
               if (g < 5) continue;
               if (prevM < 360 && g >= 180) continue;
               if (g < minGap) minGap = g;
             }
             if (minGap < 120) return { state: 'failed', statusText: '已破功', footText: '今日最短间隔仅 ' + formatDurationMins(minGap) + '，太急了！' };
-            if (data.now.getHours() >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
               return { state: 'done', statusText: '已达成 ✓', footText: '全天节奏拉得很开，漂亮！' };
             }
             return { state: 'active', statusText: '挑战中', footText: sorted.length <= 1 ? '目前保持完美，继续憋住！' : ('当前最短间隔 ' + formatDurationMins(minGap) + '，保持 ≥ 2 小时！') };
@@ -5629,7 +5930,7 @@
               return l.trigger_tag === '饭后不抽浑身刺挠' || l.trigger_tag === '拉屎没烟拉不出来';
             });
             if (hit.length > 0) return { state: 'failed', statusText: '已破功', footText: '破功借口：「' + hit[0].trigger_tag + '」' };
-            if (data.now.getHours() >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
               return { state: 'done', statusText: '已达成 ✓', footText: '成功戒掉饭后和厕所习惯烟！' };
             }
             return { state: 'active', statusText: '挑战中', footText: '目前 0 次触发饭后/拉屎烟，继续顶住！' };
@@ -5643,7 +5944,7 @@
           check: function (data) {
             const target = Math.max(1, data.limit - 2);
             if (data.todayCount > target) return { state: 'failed', statusText: '已破功', footText: '今日已抽 ' + data.todayCount + ' 根（挑战线 ≤ ' + target + ' 根）' };
-            if (data.now.getHours() >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
               return { state: 'done', statusText: '已达成 ✓', footText: '成功压在 ' + target + ' 根以内，然总刮目相看！' };
             }
             return { state: 'active', statusText: '挑战中', footText: '当前 ' + data.todayCount + ' / ' + target + ' 根，还剩 ' + (target - data.todayCount) + ' 根空间' };
@@ -5655,10 +5956,170 @@
           title: '夜间封烟令：21:00 后一根不碰',
           desc: '晚上 9 点后彻底收工封烟，给肺部一个干净的夜晚。',
           check: function (data) {
-            const late = data.todayLogs.filter(function (l) { return getLogMinutes(l) >= 21 * 60; });
+            const late = data.todayLogs.filter(function (l) { return getLogicalDayMinutes(l, data.today) >= 21 * 60; });
             if (late.length > 0) return { state: 'failed', statusText: '已破功', footText: '21:00 后偷抽了 ' + late.length + ' 根！' };
-            if (data.now.getHours() >= 23 || data.todayZeroChecked) return { state: 'done', statusText: '已达成 ✓', footText: '21:00 后稳稳刹车，睡个清爽觉！' };
-            return { state: 'active', statusText: '挑战中', footText: data.now.getHours() >= 21 ? '已进入封烟时段，咬牙忍住别点！' : '今晚 21:00 准时封烟，提前做好准备' };
+            if (data.logicalHour >= 23 || data.todayZeroChecked) return { state: 'done', statusText: '已达成 ✓', footText: '21:00 后稳稳刹车，睡个清爽觉！' };
+            return { state: 'active', statusText: '挑战中', footText: data.logicalHour >= 21 ? '已进入封烟时段，咬牙忍住别点！' : '今晚 21:00 准时封烟，提前做好准备' };
+          }
+        },
+        {
+          id: 'ch_afternoon_clean',
+          icon: '☕',
+          title: '下午茶戒断令：14:00 - 18:00 一根不碰',
+          desc: '熬过犯困摸鱼的下午高危窗口，用喝水代替点烟！',
+          check: function (data) {
+            const afternoonLogs = data.todayLogs.filter(function (l) {
+              const m = getLogicalDayMinutes(l, data.today);
+              return m >= 14 * 60 && m < 18 * 60;
+            });
+            if (afternoonLogs.length > 0) return { state: 'failed', statusText: '已破功', footText: '下午 14:00-18:00 破戒抽了 ' + afternoonLogs.length + ' 根！' };
+            if (data.logicalHour >= 18) return { state: 'done', statusText: '已达成 ✓', footText: '整个下午滴烟未沾，稳如老狗！' };
+            return { state: 'active', statusText: '挑战中', footText: data.logicalHour >= 14 ? '已进入下午禁烟时段，咬牙撑到 18:00！' : '今天 14:00-18:00 管住手别点烟！' };
+          }
+        },
+        {
+          id: 'ch_beat_yesterday',
+          icon: '📉',
+          title: '卷死昨天：今日根数严格少于昨天',
+          desc: '每天比昨天少抽哪怕一根，把烟量一点点往下压！',
+          check: function (data) {
+            const yCnt = data.yesterdayCount;
+            const target = yCnt > 0 ? (yCnt - 1) : 0;
+            if (data.todayCount > target) {
+              return {
+                state: 'failed',
+                statusText: '已破功',
+                footText: yCnt > 0
+                  ? ('今日已抽 ' + data.todayCount + ' 根，没能压过昨天的 ' + yCnt + ' 根！')
+                  : ('昨天 0 根，今天破戒抽了 ' + data.todayCount + ' 根！')
+              };
+            }
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+              return { state: 'done', statusText: '已达成 ✓', footText: yCnt > 0 ? ('昨日 ' + yCnt + ' 根，今日仅 ' + data.todayCount + ' 根，成功卷赢昨天！') : '连续稳住 0 根，太狠了！' };
+            }
+            return {
+              state: 'active',
+              statusText: '挑战中',
+              footText: yCnt > 0
+                ? ('昨日 ' + yCnt + ' 根，今日控在 ≤ ' + target + ' 根通关（当前 ' + data.todayCount + ' 根）')
+                : '昨日全天 0 根，今日继续稳住 0 根即通关！'
+            };
+          }
+        },
+        {
+          id: 'ch_no_repeat_excuse',
+          icon: '🎭',
+          title: '拒绝复读机：同个借口绝不用第二遍',
+          desc: '今天绝不允许用同一个借口连抽两回，打破惯性循环！',
+          check: function (data) {
+            const counts = {};
+            let dupKey = '';
+            let dupCount = 0;
+            data.todayLogs.forEach(function (l) {
+              const k = String(l.trigger_tag || '').trim() || '未记录借口';
+              counts[k] = (counts[k] || 0) + 1;
+              if (counts[k] >= 2 && counts[k] > dupCount) {
+                dupKey = k;
+                dupCount = counts[k];
+              }
+            });
+            if (dupKey) return { state: 'failed', statusText: '已破功', footText: '借口「' + dupKey + '」今天复读了 ' + dupCount + ' 次！' };
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+              return { state: 'done', statusText: '已达成 ✓', footText: '全天借口零重复，没在同一个坑里连摔两回！' };
+            }
+            return { state: 'active', statusText: '挑战中', footText: '今日借口暂未重复，同个借口绝不许用第二遍！' };
+          }
+        },
+        {
+          id: 'ch_no_idle_bored',
+          icon: '📵',
+          title: '戒掉顺手烟：禁用「手欠嘴痒 / 无聊刷手机」',
+          desc: '闲着没事不许顺手点烟，彻底干掉无意识摸烟！',
+          check: function (data) {
+            const hit = data.todayLogs.filter(function (l) {
+              return l.trigger_tag === '手欠嘴痒纯犯贱' || l.trigger_tag === '无聊刷手机顺手点一根';
+            });
+            if (hit.length > 0) return { state: 'failed', statusText: '已破功', footText: '破功借口：「' + hit[0].trigger_tag + '」' };
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+              return { state: 'done', statusText: '已达成 ✓', footText: '成功戒掉无聊顺手摸烟，自制力在线！' };
+            }
+            return { state: 'active', statusText: '挑战中', footText: '目前 0 次触发手欠/无聊烟，闲着就去喝口水！' };
+          }
+        },
+        {
+          id: 'ch_no_emo_stress',
+          icon: '🧊',
+          title: '情绪稳定令：禁用「工作压力 / 红温 / emo」',
+          desc: '今天遇事稳住心态，绝不拿压力、红温或 emo 当借口点烟！',
+          check: function (data) {
+            const hit = data.todayLogs.filter(function (l) {
+              return l.trigger_tag === '工作压力大想续命' || l.trigger_tag === '打游戏红温破防' || l.trigger_tag === '深夜emo装深沉';
+            });
+            if (hit.length > 0) return { state: 'failed', statusText: '已破功', footText: '情绪破防：「' + hit[0].trigger_tag + '」' };
+            if (data.logicalHour >= 21 || data.todayControlLocked || data.todayZeroChecked) {
+              return { state: 'done', statusText: '已达成 ✓', footText: '全天心态稳如泰山，没靠抽烟泄压！' };
+            }
+            return { state: 'active', statusText: '挑战中', footText: '今日 0 次情绪破防抽烟，稳住心态别红温！' };
+          }
+        },
+        {
+          id: 'ch_big_endure_4h',
+          icon: '🛡️',
+          title: '超长待机：今日单次清醒硬扛 ≥ 4 小时',
+          desc: '在清醒状态下连憋 4 个小时不抽，拉满你的耐力上限！',
+          check: function (data) {
+            const sorted = sortLogsAsc(data.todayLogs);
+            let maxGap = 0;
+            for (let i = 1; i < sorted.length; i++) {
+              const prevM = getLogicalDayMinutes(sorted[i - 1], data.today);
+              const g = Math.round((getLogTimestamp(sorted[i]) - getLogTimestamp(sorted[i - 1])) / 60000);
+              if (g < 5) continue;
+              if (prevM < 360 && g >= 180) continue;
+              if (g > maxGap) maxGap = g;
+            }
+            if (sorted.length > 0) {
+              const lastLog = sorted[sorted.length - 1];
+              const lastM = getLogicalDayMinutes(lastLog, data.today);
+              const liveGap = Math.max(0, Math.round((data.now.getTime() - getLogTimestamp(lastLog)) / 60000));
+              if (!(lastM < 360 && liveGap >= 180) && liveGap > maxGap) {
+                maxGap = liveGap;
+              }
+            }
+            if (maxGap >= 240 || (data.todayCount === 0 && data.logicalHour >= 14)) {
+              return { state: 'done', statusText: '已达成 ✓', footText: maxGap >= 240 ? ('今日最长清醒硬扛 ' + formatDurationMins(maxGap) + '，太能憋了！') : '下午 14:00 仍滴烟未沾，耐力满分！' };
+            }
+            if (data.todayCount > data.limit) {
+              return { state: 'failed', statusText: '已破功', footText: '今日已超标且最长间隔仅 ' + (maxGap > 0 ? formatDurationMins(maxGap) : '0 分钟') + '！' };
+            }
+            return { state: 'active', statusText: '挑战中', footText: maxGap > 0 ? ('当前最长清醒扛住 ' + formatDurationMins(maxGap) + '，憋满 4 小时通关！') : '保持滴烟未沾，憋满 4 小时直接通关！' };
+          }
+        },
+        {
+          id: 'ch_resist_once',
+          icon: '🧘',
+          title: '扛瘾硬汉令：完成 1 次「扛 3 分钟」挑战',
+          desc: '烟瘾上来先别急着点 +1，靠敲木鱼或 4-4-4 深呼吸硬扛 3 分钟！',
+          check: function (data) {
+            const winsToday = stateRewards.filter(function (r) {
+              return r.reward_type === 'resist_win' && normalizeDateStr(r.title) === data.today;
+            }).length;
+            if (winsToday >= 1) return { state: 'done', statusText: '已达成 ✓', footText: '今日已完成 ' + winsToday + ' 次 3 分钟扛瘾，真硬汉！' };
+            if (data.todayCount > data.limit) return { state: 'failed', statusText: '已破功', footText: '一次 3 分钟都没扛就直接超标了！' };
+            return { state: 'active', statusText: '挑战中', footText: '烟瘾犯了先点「扛 3 分钟」敲木鱼或深呼吸，撑完即通关！' };
+          }
+        },
+        {
+          id: 'ch_brag_twice',
+          icon: '🌸',
+          title: '憋住邀功令：今日憋住并向然总邀功 2 次',
+          desc: '每忍住一次烟瘾就主动向然总打卡邀功，集满 2 次通关！',
+          check: function (data) {
+            const bragsToday = data.allBrags.filter(function (r) {
+              return normalizeDateStr(r.title) === data.today;
+            }).length;
+            if (bragsToday >= 2) return { state: 'done', statusText: '已达成 ✓', footText: '今日已憋住邀功 ' + bragsToday + ' 次，坐等然总翻牌！' };
+            if (data.todayCount > data.limit) return { state: 'failed', statusText: '已破功', footText: '功还没邀够 2 次就已经超标了！' };
+            return { state: 'active', statusText: '挑战中', footText: '今日已邀功 ' + bragsToday + ' / 2 次，忍住一根就点「向然总邀功」！' };
           }
         }
       ];
@@ -5745,6 +6206,7 @@
       let pendingOps = [];
 
       let lastAddedLogId = null;
+      let lastRenderedTodayCount = null;
       let justUnlockedType = '';
       let currentClaimType = '';
       let currentConfirmAction = null;
@@ -5997,12 +6459,140 @@
         return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
       }
 
+      function getLogTimestamp(log) {
+        const d = normalizeDateStr(log && log.record_date);
+        const t = normalizeTimeStr(log && log.record_time) || '00:00';
+        if (!d) return 0;
+        const dp = d.split('-');
+        const tp = t.split(':');
+        return new Date(
+          parseInt(dp[0], 10),
+          parseInt(dp[1], 10) - 1,
+          parseInt(dp[2], 10),
+          parseInt(tp[0], 10),
+          parseInt(tp[1], 10),
+          0,
+          0
+        ).getTime();
+      }
+
+      function getLogicalDayMinutes(log, logicalDate) {
+        const base = getLogMinutes(log);
+        if (logicalDate && log && log.record_date && log.record_date > logicalDate) {
+          return 1440 + base;
+        }
+        return base;
+      }
+
+      function formatLogDisplayTime(log, logicalDate, asHtml) {
+        const rawT = (log && log.record_time) || '--:--';
+        if (logicalDate && log && log.record_date && log.record_date > logicalDate) {
+          return asHtml
+            ? ('<span class="log-overnight-tag">次日</span>' + escapeHtml(rawT))
+            : ('次日 ' + rawT);
+        }
+        return asHtml ? escapeHtml(rawT) : rawT;
+      }
+
       function sortLogsAsc(logs) {
         return (logs || []).slice().sort(function (a, b) {
-          const dm = getLogMinutes(a) - getLogMinutes(b);
-          if (dm !== 0) return dm;
+          const dt = getLogTimestamp(a) - getLogTimestamp(b);
+          if (dt !== 0) return dt;
           return Number(a.id || 0) - Number(b.id || 0);
         });
+      }
+
+      // 凌晨跨日智能归属：根据凌晨（00:00~05:59）与前后抽烟记录的间隔时间，自动判断归属前一天或当天
+      const OVERNIGHT_CUTOFF_HOUR = 6; // 00:00 ~ 05:59 参与跨日归属判断
+      const OVERNIGHT_CONT_GAP = 270;  // 与前一根间隔 <= 4.5 小时视为前一天熬夜延续
+      const SLEEP_GAP_MINS = 240;      // 间隔 >= 4 小时视为跨夜睡眠空档
+
+      function assignLogicalDates(logs) {
+        const sorted = sortLogsAsc(logs);
+        const logicalDates = new Array(sorted.length);
+
+        for (let i = 0; i < sorted.length; i++) {
+          const log = sorted[i];
+          const ds = log.record_date;
+          const hour = Math.floor(getLogMinutes(log) / 60);
+
+          if (!ds || hour >= OVERNIGHT_CUTOFF_HOUR) {
+            logicalDates[i] = ds;
+            continue;
+          }
+
+          const prevDate = getOffsetDateStr(-1, new Date(ds + 'T12:00:00'));
+          const prevLog = i > 0 ? sorted[i - 1] : null;
+          const prevLogical = i > 0 ? logicalDates[i - 1] : '';
+          const curTs = getLogTimestamp(log);
+          const gapBefore = prevLog ? (curTs - getLogTimestamp(prevLog)) / 60000 : Infinity;
+
+          // 若同一自然日已有更早记录被归为当天早起，则后续记录一律归为当天
+          if (prevLog && prevLog.record_date === ds && prevLogical === ds) {
+            logicalDates[i] = ds;
+            continue;
+          }
+
+          // 1. 与前一天上一根间隔 <= 4.5 小时，明确为前一天熬夜尚未入睡
+          if (prevLog && prevLogical === prevDate && gapBefore <= OVERNIGHT_CONT_GAP) {
+            logicalDates[i] = prevDate;
+            continue;
+          }
+
+          // 2. 对比下一根间隔，判断睡眠空档发生在前还是在后
+          const nextLog = i + 1 < sorted.length ? sorted[i + 1] : null;
+          const gapAfter = nextLog ? (getLogTimestamp(nextLog) - curTs) / 60000 : Infinity;
+          if (gapAfter >= SLEEP_GAP_MINS && (gapBefore < gapAfter || hour < 4)) {
+            logicalDates[i] = prevDate;
+            continue;
+          }
+
+          // 3. 实时无后续记录时，凌晨 00:00~03:59 默认计入前一天，04:00~05:59 且已隔超 4.5 小时计入当天
+          if (!nextLog && hour < 4) {
+            logicalDates[i] = prevDate;
+            continue;
+          }
+
+          logicalDates[i] = ds;
+        }
+
+        const mapByLog = new Map();
+        for (let i = 0; i < sorted.length; i++) {
+          mapByLog.set(sorted[i], logicalDates[i]);
+        }
+        return { sorted: sorted, logicalDates: logicalDates, mapByLog: mapByLog };
+      }
+
+      function resolveLiveLogicalToday(now, assigned) {
+        const calToday = getDateStr(now);
+        const h = now.getHours();
+        if (h >= OVERNIGHT_CUTOFF_HOUR) return calToday;
+        const calYesterday = getOffsetDateStr(-1, now);
+
+        for (let i = assigned.sorted.length - 1; i >= 0; i--) {
+          const l = assigned.sorted[i];
+          if (l.record_date === calToday && assigned.logicalDates[i] === calToday) {
+            return calToday;
+          }
+          if (l.record_date < calYesterday) break;
+        }
+
+        const nowTs = now.getTime();
+        let lastLog = null;
+        let lastLogical = '';
+        for (let i = assigned.sorted.length - 1; i >= 0; i--) {
+          if (getLogTimestamp(assigned.sorted[i]) <= nowTs) {
+            lastLog = assigned.sorted[i];
+            lastLogical = assigned.logicalDates[i];
+            break;
+          }
+        }
+        if (lastLog && lastLogical === calYesterday) {
+          const gapMins = (nowTs - getLogTimestamp(lastLog)) / 60000;
+          if (gapMins <= OVERNIGHT_CONT_GAP) return calYesterday;
+        }
+        if (h < 4) return calYesterday;
+        return calToday;
       }
 
       function normalizeLogRow(raw) {
@@ -6465,19 +7055,22 @@
       // =========================================================================
       function computeAllData() {
         const now = new Date();
-        const today = getDateStr(now);
-        const yesterday = getOffsetDateStr(-1, now);
+        const calToday = getDateStr(now);
+        const assigned = assignLogicalDates(stateLogs);
+        const today = resolveLiveLogicalToday(now, assigned);
+        const todayAnchor = new Date(today + 'T12:00:00');
+        const yesterday = getOffsetDateStr(-1, todayAnchor);
+        const logicalHour = today < calToday ? (24 + now.getHours()) : now.getHours();
         const limit = Math.max(1, Number(stateSettings.daily_limit) || 10);
 
         const dailyLogsMap = {};
-        stateLogs.forEach(function (l) {
-          if (!l || !l.record_date) return;
-          if (!dailyLogsMap[l.record_date]) dailyLogsMap[l.record_date] = [];
-          dailyLogsMap[l.record_date].push(l);
-        });
-        Object.keys(dailyLogsMap).forEach(function (ds) {
-          dailyLogsMap[ds] = sortLogsAsc(dailyLogsMap[ds]);
-        });
+        for (let i = 0; i < assigned.sorted.length; i++) {
+          const l = assigned.sorted[i];
+          const ld = assigned.logicalDates[i] || l.record_date;
+          if (!ld) continue;
+          if (!dailyLogsMap[ld]) dailyLogsMap[ld] = [];
+          dailyLogsMap[ld].push(l);
+        }
 
         const todayLogs = dailyLogsMap[today] || [];
         const todayCount = todayLogs.length;
@@ -6531,9 +7124,9 @@
 
         // 计算控量连胜天数（从昨日往回，若今日 <= limit 且已收官/零烟则包含今日）
         let controlStreak = 0;
-        const startOffset = (todayCount <= limit && (todayZeroChecked || todayControlLocked || now.getHours() >= 20)) ? 0 : -1;
+        const startOffset = (todayCount <= limit && (todayZeroChecked || todayControlLocked || logicalHour >= 20)) ? 0 : -1;
         for (let off = startOffset; off >= -60; off--) {
-          const ds = getOffsetDateStr(off, now);
+          const ds = getOffsetDateStr(off, todayAnchor);
           if (ds < earliestDate) break;
           const cnt = (dailyLogsMap[ds] || []).length;
           if (cnt <= limit) controlStreak++;
@@ -6657,9 +7250,13 @@
 
         const baseData = {
           now: now,
+          calToday: calToday,
           today: today,
+          todayAnchor: todayAnchor,
           yesterday: yesterday,
+          logicalHour: logicalHour,
           limit: limit,
+          assignedLogs: assigned,
           dailyLogsMap: dailyLogsMap,
           todayLogs: todayLogs,
           todayCount: todayCount,
@@ -6730,14 +7327,13 @@
           const arr = data.dailyLogsMap[ds];
           if (ds < data.today && arr.length <= 5) under5Days++;
           if (EXCLUDED_TIME_DATES[ds]) return;
-          const hasMorning = arr.some(function (l) { const m = getLogMinutes(l); return m >= 360 && m < 600; });
+          const hasMorning = arr.some(function (l) { const m = getLogicalDayMinutes(l, ds); return m >= 360 && m < 600; });
           if (!hasMorning) cleanMorningDays++;
-          const hasNight = arr.some(function (l) { return getLogMinutes(l) >= 22 * 60; });
+          const hasNight = arr.some(function (l) { return getLogicalDayMinutes(l, ds) >= 22 * 60; });
           if (!hasNight) cleanNightDays++;
           for (let i = 1; i < arr.length; i++) {
-            const pM = getLogMinutes(arr[i - 1]);
-            const cM = getLogMinutes(arr[i]);
-            const g = cM - pM;
+            const pM = getLogicalDayMinutes(arr[i - 1], ds);
+            const g = Math.round((getLogTimestamp(arr[i]) - getLogTimestamp(arr[i - 1])) / 60000);
             if (g < 5) continue;
             if (pM < 360 && g >= 180) continue;
             if (g > maxAwakeGap) maxAwakeGap = g;
@@ -6980,12 +7576,23 @@
         }
 
         // 今日核心计数卡
-        document.getElementById('today-date-label').textContent = data.today;
+        document.getElementById('today-date-label').textContent = data.today + (data.today < data.calToday ? '（熬夜跨日）' : '');
         document.getElementById('control-streak-pill').textContent = '控量连胜 ' + data.controlStreak + ' 天';
 
         const countEl = document.getElementById('today-count');
+        const countWrapEl = countEl ? countEl.parentElement : null;
+        const isOver = data.todayCount > data.limit;
+        const isWarn = !isOver && data.todayCount >= Math.max(1, data.limit - 1);
         countEl.textContent = String(data.todayCount);
-        countEl.className = 'hero-count' + (data.todayCount > data.limit ? ' over' : (data.todayCount >= Math.max(1, data.limit - 1) ? ' warn' : ''));
+        countEl.className = 'hero-count' + (isOver ? ' over' : (isWarn ? ' warn' : ''));
+        if (countWrapEl) {
+          countWrapEl.classList.toggle('is-over', isOver);
+          countWrapEl.classList.toggle('is-warn', isWarn);
+        }
+        if (lastRenderedTodayCount !== null && lastRenderedTodayCount !== data.todayCount) {
+          triggerClassAnim(countEl, 'pop-anim', 480);
+        }
+        lastRenderedTodayCount = data.todayCount;
 
         // 动态肺部状态条
         const lung = getLungStatusInfo(data.todayCount, data.limit);
@@ -7019,16 +7626,15 @@
         const sinceEl = document.getElementById('since-last-pill');
         if (data.todayLogs.length > 0) {
           const lastLog = data.todayLogs[data.todayLogs.length - 1];
-          const nowMins = data.now.getHours() * 60 + data.now.getMinutes();
-          const diffMins = Math.max(0, nowMins - getLogMinutes(lastLog));
-          sinceEl.textContent = '上一根：' + lastLog.record_time + '（已扛住 ' + formatDurationMins(diffMins) + '）';
+          const diffMins = Math.max(0, Math.round((data.now.getTime() - getLogTimestamp(lastLog)) / 60000));
+          sinceEl.textContent = '上一根：' + formatLogDisplayTime(lastLog, data.today, false) + '（已扛住 ' + formatDurationMins(diffMins) + '）';
         } else {
           sinceEl.textContent = '今日尚未抽烟，继续稳住！';
         }
 
         // 18:00 后同比前一天超速/暴涨警示
         const compareBox = document.getElementById('compare-warn-box');
-        if (data.now.getHours() >= COMPARE_WARN_START_HOUR && data.yesterdayCount > 0 && data.todayCount > data.yesterdayCount) {
+        if (data.logicalHour >= COMPARE_WARN_START_HOUR && data.yesterdayCount > 0 && data.todayCount > data.yesterdayCount) {
           const more = data.todayCount - data.yesterdayCount;
           const isSurge = more >= 2;
           compareBox.className = 'compare-warn-box ' + (isSurge ? 'surge' : 'pace');
@@ -7078,11 +7684,11 @@
         if (!isSup) {
           if (data.todayZeroChecked) {
             zeroArea.innerHTML = '<div class="zero-done-badge">🎉 今日已确认全天零烟打卡！</div>';
-          } else if (data.todayCount === 0 && data.now.getHours() >= 20) {
+          } else if (data.todayCount === 0 && data.logicalHour >= 20) {
             zeroArea.innerHTML = '<button type="button" class="btn-zero-confirm" data-action="confirm-today-zero">确认今日全天零烟 ✓</button>';
           } else if (data.todayControlLocked) {
             zeroArea.innerHTML = '<div class="zero-done-badge">✓ 今日控量已收官锁定（' + data.todayCount + ' 根）</div>';
-          } else if (data.todayCount > 0 && data.todayCount <= data.limit && data.now.getHours() >= 20) {
+          } else if (data.todayCount > 0 && data.todayCount <= data.limit && data.logicalHour >= 20) {
             zeroArea.innerHTML = '<button type="button" class="btn-control-lock" data-action="lock-today-control">今日控量收官锁定（' + data.todayCount + ' 根）✓</button>';
           } else if (data.todayCount <= data.limit) {
             zeroArea.innerHTML = '<div class="control-lock-hint">晚 20:00 后可一键锁定今日零烟 / 控量收官</div>';
@@ -7185,7 +7791,7 @@
             return (
               '<div class="log-item' + (isNew ? ' log-enter-anim' : '') + '">' +
                 '<div class="log-left">' +
-                  '<span class="log-time">' + escapeHtml(l.record_time) + '</span>' +
+                  '<span class="log-time">' + formatLogDisplayTime(l, data.today, true) + '</span>' +
                   '<span class="log-trigger">' + escapeHtml(l.trigger_tag || '未记录借口') + '</span>' +
                 '</div>' +
                 (!isSup ? '<button type="button" class="btn-del-log" data-action="del-log" data-id="' + escapeHtml(l.id) + '">撤销</button>' : '') +
@@ -7371,13 +7977,13 @@
               '<div style="min-width:0; flex:1;">' +
                 '<div class="ach-name">' + escapeHtml(a.name) + '</div>' +
                 '<div class="ach-desc">' + escapeHtml(a.desc) + '</div>' +
-                '<span class="ach-sub">' + (a.unlocked ? '✓ 已点亮' : escapeHtml(a.progress)) + '</span>' +
+                '<div class="ach-sub">' + escapeHtml(a.unlocked ? ('已点亮 · ' + a.progress) : a.progress) + '</div>' +
               '</div>' +
             '</div>'
           );
         }).join('');
 
-        // 3. 抽烟间隔与节奏（自动剔除补录日、<5分钟异常、跨夜睡眠空档）
+        // 3. 抽烟间隔与节奏（按智能跨日逻辑日统计，自动剔除补录日、<5分钟异常、跨夜睡眠空档）
         const allValidGaps = [];
         const todayValidGaps = [];
         const firstMinsList = [];
@@ -7388,25 +7994,22 @@
           if (EXCLUDED_TIME_DATES[ds]) return;
           const arr = data.dailyLogsMap[ds];
           if (!arr.length) return;
-          // 日均第一口剔除凌晨睡前抽烟（优先取 06:00 后的第一口）
-          const daytimeLogs = arr.filter(function (l) { return getLogMinutes(l) >= 360; });
-          if (daytimeLogs.length) firstMinsList.push(getLogMinutes(daytimeLogs[0]));
-          lastMinsList.push(getLogMinutes(arr[arr.length - 1]));
+          const firstDayLog = arr.find(function (l) { return getLogicalDayMinutes(l, ds) >= 360; }) || arr[0];
+          firstMinsList.push(getLogicalDayMinutes(firstDayLog, ds));
+          lastMinsList.push(getLogicalDayMinutes(arr[arr.length - 1], ds));
 
           for (let i = 1; i < arr.length; i++) {
             const prev = arr[i - 1];
             const cur = arr[i];
-            const prevM = getLogMinutes(prev);
-            const curM = getLogMinutes(cur);
-            const g = curM - prevM;
+            const prevM = getLogicalDayMinutes(prev, ds);
+            const g = Math.round((getLogTimestamp(cur) - getLogTimestamp(prev)) / 60000);
             if (g < 5) continue;
-            // 跨夜睡眠识别：凌晨 00:00~05:59 起且间隔 >= 3 小时
             if (prevM < 360 && g >= 180) continue;
             const gapObj = {
               date: ds,
               gap: g,
-              fromTime: prev.record_time,
-              toTime: cur.record_time,
+              fromTime: formatLogDisplayTime(prev, ds, false),
+              toTime: formatLogDisplayTime(cur, ds, false),
               fromId: prev.id,
               toId: cur.id,
               toTrigger: cur.trigger_tag || '未记录借口'
@@ -7428,12 +8031,17 @@
         const avgFirstStr = firstMinsList.length
           ? (function () {
               const m = Math.round(firstMinsList.reduce(function (s, v) { return s + v; }, 0) / firstMinsList.length);
-              return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+              const rem = m % 1440;
+              return pad2(Math.floor(rem / 60)) + ':' + pad2(rem % 60);
             })()
           : '--:--';
         const avgLastStr = lastMinsList.length
           ? (function () {
               const m = Math.round(lastMinsList.reduce(function (s, v) { return s + v; }, 0) / lastMinsList.length);
+              if (m >= 1440) {
+                const rem = m % 1440;
+                return '次日 ' + pad2(Math.floor(rem / 60)) + ':' + pad2(rem % 60);
+              }
               return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
             })()
           : '--:--';
@@ -7490,8 +8098,9 @@
         const periodDateSet = {};
         const countedLogs = [];
         stateLogs.forEach(function (l) {
-          if (EXCLUDED_TIME_DATES[l.record_date]) return;
-          periodDateSet[l.record_date] = true;
+          const ld = (data.assignedLogs && data.assignedLogs.mapByLog.get(l)) || l.record_date;
+          if (EXCLUDED_TIME_DATES[ld] || EXCLUDED_TIME_DATES[l.record_date]) return;
+          periodDateSet[ld] = true;
           countedLogs.push(l);
         });
         const periodDays = Math.max(1, Object.keys(periodDateSet).length);
@@ -7549,7 +8158,7 @@
         const days7 = [];
         let max7 = data.limit;
         for (let i = 6; i >= 0; i--) {
-          const ds = getOffsetDateStr(-i, data.now);
+          const ds = getOffsetDateStr(-i, data.todayAnchor);
           const cnt = (data.dailyLogsMap[ds] || []).length;
           if (cnt > max7) max7 = cnt;
           days7.push({ date: ds, count: cnt, isToday: i === 0 });
@@ -7812,10 +8421,12 @@
 
       function renderGroupedLogsHtml(logs) {
         if (!logs || !logs.length) return '<div class="hist-empty">暂无匹配的历史记录</div>';
+        const assigned = assignLogicalDates(stateLogs);
         const groups = {};
         logs.forEach(function (l) {
-          if (!groups[l.record_date]) groups[l.record_date] = [];
-          groups[l.record_date].push(l);
+          const ld = assigned.mapByLog.get(l) || l.record_date;
+          if (!groups[ld]) groups[ld] = [];
+          groups[ld].push(l);
         });
         const dates = Object.keys(groups).sort().reverse().slice(0, 45);
         return dates.map(function (ds) {
@@ -7831,7 +8442,7 @@
                   '<div class="hist-item">' +
                     '<div class="hist-item-main">' +
                       '<div class="hist-item-top">' +
-                        '<span class="hist-time">' + escapeHtml(l.record_time) + '</span>' +
+                        '<span class="hist-time">' + formatLogDisplayTime(l, ds, true) + '</span>' +
                         '<span class="hist-tag">' + escapeHtml(l.trigger_tag || '未记录借口') + '</span>' +
                       '</div>' +
                     '</div>' +
@@ -7853,9 +8464,8 @@
         return logs.map(function (l, idx) {
           let gapPill = '<span class="hist-gap-pill">首根</span>';
           if (idx > 0) {
-            const prevM = getLogMinutes(logs[idx - 1]);
-            const curM = getLogMinutes(l);
-            const g = curM - prevM;
+            const prevM = getLogicalDayMinutes(logs[idx - 1], dateStr);
+            const g = Math.round((getLogTimestamp(l) - getLogTimestamp(logs[idx - 1])) / 60000);
             if (prevM < 360 && g >= 180) {
               gapPill = '<span class="hist-gap-pill sleep">跨夜睡眠 ' + formatDurationMins(g) + '</span>';
             } else if (g < 5) {
@@ -7874,7 +8484,7 @@
             '<div class="hist-item' + hlCls + '">' +
               '<div class="hist-item-main">' +
                 '<div class="hist-item-top">' +
-                  '<span class="hist-time">' + escapeHtml(l.record_time) + '</span>' +
+                  '<span class="hist-time">' + formatLogDisplayTime(l, dateStr, true) + '</span>' +
                   '<span class="hist-tag">' + escapeHtml(l.trigger_tag || '未记录借口') + '</span>' +
                 '</div>' +
               '</div>' +
@@ -8038,14 +8648,17 @@
         lastAddedLogId = newLog.id;
         pendingOps.push({ kind: 'insert_log', payload: newLog });
 
-        // 若今日此前打过零烟卡，自动作废
+        const assignedAfter = assignLogicalDates(stateLogs);
+        const newLogLogicalDate = assignedAfter.mapByLog.get(newLog) || today;
+
+        // 若该统计日此前打过零烟卡，自动作废
         let voidAlert = '';
         stateRewards.forEach(function (r) {
-          if (r.reward_type === 'zero_checkin' && normalizeDateStr(r.title) === today && r.status !== 'voided') {
+          if (r.reward_type === 'zero_checkin' && normalizeDateStr(r.title) === newLogLogicalDate && r.status !== 'voided') {
             r.status = 'voided';
             r.note = '当日破戒抽烟，零烟打卡自动作废';
             pendingOps.push({ kind: 'update_reward', id: r.id, patch: { status: 'voided', note: r.note } });
-            voidAlert = '⚠️ 今日此前提交的零烟打卡已自动作废！';
+            voidAlert = '⚠️ ' + newLogLogicalDate + ' 此前提交的零烟打卡已自动作废！';
           }
         });
 
@@ -8519,7 +9132,7 @@
         const weekLogs = [];
 
         for (let i = 0; i < 7; i++) {
-          const ds = getOffsetDateStr(-i, data.now);
+          const ds = getOffsetDateStr(-i, data.todayAnchor);
           const arr = data.dailyLogsMap[ds] || [];
           thisWeek += arr.length;
           if (arr.length <= data.limit) passDays++;
@@ -8527,7 +9140,7 @@
           arr.forEach(function (l) { weekLogs.push(l); });
         }
         for (let i = 7; i < 14; i++) {
-          const ds = getOffsetDateStr(-i, data.now);
+          const ds = getOffsetDateStr(-i, data.todayAnchor);
           prevWeek += (data.dailyLogsMap[ds] || []).length;
         }
 
@@ -8573,7 +9186,7 @@
           verdict = '近 7 天狂抽 ' + thisWeek + ' 根，达标仅 ' + passDays + ' 天！肺都熏成黑煤球了，老实领罚吧！';
         }
 
-        const startDateStr = formatShortDate(getOffsetDateStr(-6, data.now));
+        const startDateStr = formatShortDate(getOffsetDateStr(-6, data.todayAnchor));
         const endDateStr = formatShortDate(data.today);
 
         lastWeeklyReportText =
@@ -8922,6 +9535,109 @@
         return base + '?room=' + encodeURIComponent(currentRoom) + '&role=' + roleVal;
       }
 
+      // 补录抽烟记录弹窗（支持自选日期、时间与借口，并实时提示凌晨跨日归属）
+      function updateBackfillOvernightHint() {
+        const hintEl = document.getElementById('backfill-overnight-hint');
+        if (!hintEl) return;
+        const dateVal = normalizeDateStr(document.getElementById('backfill-date').value);
+        const timeVal = normalizeTimeStr(document.getElementById('backfill-time').value);
+        if (!dateVal || !timeVal) {
+          hintEl.classList.add('hidden');
+          return;
+        }
+        const hourNum = parseInt(timeVal.split(':')[0], 10);
+        if (hourNum >= OVERNIGHT_CUTOFF_HOUR) {
+          hintEl.classList.add('hidden');
+          return;
+        }
+        const probe = normalizeLogRow({
+          id: Date.now() + 99999,
+          room_code: currentRoom,
+          record_date: dateVal,
+          record_time: timeVal,
+          hour: hourNum,
+          trigger_tag: ''
+        });
+        const sim = assignLogicalDates(stateLogs.concat([probe]));
+        const ld = sim.mapByLog.get(probe) || dateVal;
+        if (ld !== dateVal) {
+          hintEl.textContent = '🌙 凌晨跨日归属：按前后间隔计算，此记录将自动计入前一天（' + ld + '）统计。';
+        } else {
+          hintEl.textContent = '🌅 凌晨跨日归属：距前一天间隔较长，此记录将计入当天（' + dateVal + '）统计。';
+        }
+        hintEl.classList.remove('hidden');
+      }
+
+      function openBackfillModal() {
+        const now = new Date();
+        const todayStr = getDateStr(now);
+        const dateInp = document.getElementById('backfill-date');
+        const timeInp = document.getElementById('backfill-time');
+        const trigSel = document.getElementById('backfill-trigger');
+
+        dateInp.max = todayStr;
+        dateInp.value = todayStr;
+        timeInp.value = getTimeStr(now);
+        trigSel.innerHTML = TRIGGERS.map(function (t) {
+          return '<option value="' + escapeHtml(t.key) + '"' + (t.key === selectedTrigger ? ' selected' : '') + '>' + escapeHtml(t.key) + '</option>';
+        }).join('');
+        updateBackfillOvernightHint();
+        document.getElementById('modal-backfill').classList.remove('hidden');
+      }
+
+      function submitBackfillModal() {
+        const dateStr = normalizeDateStr(document.getElementById('backfill-date').value);
+        const timeStr = normalizeTimeStr(document.getElementById('backfill-time').value);
+        const trig = String(document.getElementById('backfill-trigger').value || TRIGGERS[0].key).trim();
+
+        if (!dateStr || !timeStr) {
+          showToast('请先选择完整的日期和时间');
+          return;
+        }
+        const hourNum = parseInt(timeStr.split(':')[0], 10);
+        const newLog = normalizeLogRow({
+          id: Date.now(),
+          room_code: currentRoom,
+          record_date: dateStr,
+          record_time: timeStr,
+          hour: isNaN(hourNum) ? 0 : hourNum,
+          trigger_tag: trig
+        });
+        if (!newLog) {
+          showToast('日期或时间格式有误');
+          return;
+        }
+        if (getLogTimestamp(newLog) > Date.now() + 60000) {
+          showToast('不能补录未来的时间哦');
+          return;
+        }
+
+        stateLogs.unshift(newLog);
+        lastAddedLogId = newLog.id;
+        pendingOps.push({ kind: 'insert_log', payload: newLog });
+
+        const assignedAfter = assignLogicalDates(stateLogs);
+        const logicalDate = assignedAfter.mapByLog.get(newLog) || dateStr;
+        stateRewards.forEach(function (r) {
+          if (r.reward_type === 'zero_checkin' && normalizeDateStr(r.title) === logicalDate && r.status !== 'voided') {
+            r.status = 'voided';
+            r.note = '补录记录覆盖零烟打卡，已自动作废';
+            pendingOps.push({ kind: 'update_reward', id: r.id, patch: { status: 'voided', note: r.note } });
+          }
+        });
+
+        saveLocalState();
+        document.getElementById('modal-backfill').classList.add('hidden');
+        renderAll();
+        syncAllWithCloud(true);
+
+        if (logicalDate !== dateStr) {
+          showToast('已补录 ' + dateStr + ' ' + timeStr + '（已自动计入 ' + logicalDate + '）');
+        } else {
+          showToast('已补录 ' + dateStr + ' ' + timeStr);
+        }
+      }
+
       function openDiagModal() {
         const key = getSupabaseKey();
         const keyPrefix = key ? (key.slice(0, 18) + '...') : '未配置';
@@ -8977,6 +9693,12 @@
         document.getElementById('sync-pill').addEventListener('click', openDiagModal);
         document.getElementById('btn-cycle-theme').addEventListener('click', cycleTheme);
         document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+        const heroCountEl = document.getElementById('today-count');
+        if (heroCountEl) {
+          heroCountEl.addEventListener('click', function () {
+            triggerClassAnim(heroCountEl, 'pop-anim', 480);
+          });
+        }
 
         // 底部导航
         document.querySelectorAll('.nav-btn').forEach(function (btn) {
@@ -9102,8 +9824,21 @@
           document.getElementById('modal-history').classList.add('hidden');
         });
 
+        // 补录弹窗
+        document.getElementById('btn-open-backfill').addEventListener('click', openBackfillModal);
+        document.getElementById('btn-backfill-x').addEventListener('click', function () {
+          document.getElementById('modal-backfill').classList.add('hidden');
+        });
+        document.getElementById('btn-backfill-cancel').addEventListener('click', function () {
+          document.getElementById('modal-backfill').classList.add('hidden');
+        });
+        document.getElementById('btn-backfill-submit').addEventListener('click', submitBackfillModal);
+        document.getElementById('backfill-date').addEventListener('change', updateBackfillOvernightHint);
+        document.getElementById('backfill-time').addEventListener('change', updateBackfillOvernightHint);
+        document.getElementById('backfill-time').addEventListener('input', updateBackfillOvernightHint);
+
         // 点击遮罩关闭弹窗（不含红线与扛瘾倒计时）
-        ['modal-confirm', 'modal-feedback', 'modal-claim', 'modal-settings', 'modal-diag', 'modal-history', 'modal-report'].forEach(function (id) {
+        ['modal-confirm', 'modal-feedback', 'modal-claim', 'modal-settings', 'modal-diag', 'modal-history', 'modal-report', 'modal-backfill'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === e.currentTarget) {
               e.currentTarget.classList.add('hidden');
